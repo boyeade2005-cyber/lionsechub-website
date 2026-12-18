@@ -1,73 +1,424 @@
 import type { Programme } from './academy.js';
 
+export interface CurriculumModule {
+  title: string;
+  focus: string;
+  laboratory: string;
+}
+
+export interface ProgrammeFaq {
+  question: string;
+  answer: string;
+}
+
 export interface AcademyProgrammeDetails {
-  delivery: string;
-  entryRequirements: string;
   curriculumOverview: string;
   facultyContext: string;
+  audience: string;
+  entryRequirements: string;
+  delivery: string;
+  weeklyCommitment: string;
+  equipment: string;
+  learningObjectives: readonly string[];
+  modules: readonly CurriculumModule[];
+  practicalProject: string;
+  assessment: string;
+  outcomes: readonly string[];
+  careerPathways: string;
+  certification: string;
+  faqs: readonly ProgrammeFaq[];
 }
 
-const facultyContext =
-  'Academic oversight: Adeboye Alade, Founder & Curriculum & Training Lead. Education and digital-engagement support: Scott Altiparmak, Information Security & Digital Engagement Lead. Specific cohort instructor assignments are confirmed in the admission offer; these profiles do not imply an unapproved assignment.';
-
-export const programmeDetails: Readonly<Record<string, AcademyProgrammeDetails>> = {
-  'cybersecurity-foundations': {
-    delivery: 'Remote live instruction, guided laboratories, assessments and a documented capstone.',
-    entryRequirements: 'No prior cybersecurity experience is required. Admissions confirms device access, schedule and learning goals.',
-    curriculumOverview: 'IT and computing fundamentals, networking, Linux, security fundamentals, guided labs and a capstone portfolio.',
-    facultyContext,
-  },
-  'cybersecurity-technical-fast-track': {
-    delivery: 'Accelerated remote live instruction with guided labs, assessment gates and a practical capstone.',
-    entryRequirements: 'Prior IT, networking and Linux knowledge is verified through the admissions skills assessment.',
-    curriculumOverview: 'Accelerated security fundamentals, network defence, Linux administration, monitoring, guided labs and a capstone.',
-    facultyContext,
-  },
-  'soc-analyst-security-operations': {
-    delivery: 'Remote live instruction with SIEM exercises, alert-triage practice and evidence-led reporting.',
-    entryRequirements: 'Basic computer and networking literacy is recommended; admissions confirms readiness and cohort fit.',
-    curriculumOverview: 'SOC workflows, log sources, SIEM foundations, alert triage, escalation, detection rules and incident documentation.',
-    facultyContext,
-  },
-  'ethical-hacking-penetration-testing': {
-    delivery: 'Remote live instruction and authorised lab work with reporting and remediation-retest practice.',
-    entryRequirements: 'Foundational networking and operating-system knowledge is recommended; all testing remains within authorised labs.',
-    curriculumOverview: 'Scoping, reconnaissance, enumeration, vulnerability identification, controlled exploitation, evidence capture and professional reporting.',
-    facultyContext,
-  },
-  'digital-forensics-incident-response': {
-    delivery: 'Remote live instruction, controlled evidence-handling exercises and incident case-file production.',
-    entryRequirements: 'Basic systems and security literacy is recommended; admissions confirms the learner’s starting point.',
-    curriculumOverview: 'Evidence preservation, acquisition, timeline reconstruction, forensic analysis, incident reporting and recovery coordination.',
-    facultyContext,
-  },
-  'cloud-security-engineering-aws-azure': {
-    delivery: 'Remote live instruction with cloud configuration reviews, identity exercises and hardening playbooks.',
-    entryRequirements: 'Basic networking and cloud familiarity is recommended; admissions confirms the learner’s technical baseline.',
-    curriculumOverview: 'IAM, logging, misconfiguration prevention, secure cloud architecture and repeatable hardening workflows.',
-    facultyContext,
-  },
-  'devsecops-secure-ci-cd-pipelines': {
-    delivery: 'Remote live instruction with secure pipeline exercises, code review and deployment evidence.',
-    entryRequirements: 'Basic software-development or scripting experience is recommended; admissions confirms practical readiness.',
-    curriculumOverview: 'Pipeline security, secrets handling, SAST/DAST workflow, dependency controls and secure deployment practice.',
-    facultyContext,
-  },
-  'python-for-cybersecurity-automation': {
-    delivery: 'Eight-week remote live instruction with guided scripting laboratories, reviews and portfolio evidence.',
-    entryRequirements: 'No advanced programming background is required; admissions confirms computer access and learning goals.',
-    curriculumOverview: 'Python foundations for security tooling, safe file and log handling, repeatable automation patterns, testing and a practical portfolio project.',
-    facultyContext,
-  },
+type Seed = Omit<AcademyProgrammeDetails, 'curriculumOverview' | 'facultyContext' | 'delivery' | 'certification' | 'faqs'> & {
+  delivery?: string;
+  certification?: string;
+  faqs?: readonly ProgrammeFaq[];
 };
 
-export function detailsFor(programme: Programme): AcademyProgrammeDetails {
-  return (
-    programmeDetails[programme.id] ?? {
-      delivery: 'Delivery format and cohort schedule are confirmed when the programme opens for registration.',
-      entryRequirements: 'Entry requirements are confirmed during registration of interest and admissions review.',
-      curriculumOverview: programme.description,
-      facultyContext,
-    }
-  );
+const standardFaqs: readonly ProgrammeFaq[] = [
+  {
+    question: 'Is this an externally accredited qualification?',
+    answer:
+      'No external accreditation is implied. Learners who meet the published attendance and assessment requirements may receive a LionSec Hub certificate of completion.',
+  },
+  {
+    question: 'What does enrolment include?',
+    answer:
+      'The approved programme delivery, learning materials and authorised laboratory exercises described for the selected cohort. Certification exams, hardware and third-party service costs are separate unless the approved offer states otherwise.',
+  },
+];
+
+const seed = (
+  audience: string,
+  entryRequirements: string,
+  weeklyCommitment: string,
+  equipment: string,
+  learningObjectives: readonly string[],
+  modules: readonly CurriculumModule[],
+  practicalProject: string,
+  assessment: string,
+  outcomes: readonly string[],
+  careerPathways: string,
+  extras: Partial<Pick<Seed, 'delivery' | 'certification' | 'faqs'>> = {},
+): Seed => ({
+  audience,
+  entryRequirements,
+  weeklyCommitment,
+  equipment,
+  learningObjectives,
+  modules,
+  practicalProject,
+  assessment,
+  outcomes,
+  careerPathways,
+  ...extras,
+});
+
+const profiles: Readonly<Record<string, Seed>> = {
+  'cybersecurity-foundations': seed('Beginners preparing for a first cybersecurity role or further technical study.', 'No prior cybersecurity experience is required. Basic computer literacy and reliable internet access are needed.', 'Eight to ten hours including live teaching, guided practice and independent review.', 'Modern laptop, browser, text editor and approved virtual lab tools.', ['Explain core security concepts and common attack paths.', 'Use Linux, networking and identity fundamentals in defensive exercises.', 'Document observations and distinguish evidence from assumption.'], [
+    { title: 'Computing and networking foundations', focus: 'Operating systems, TCP/IP, DNS, HTTP and trust boundaries.', laboratory: 'Build an isolated network and document its traffic.' },
+    { title: 'Linux and security operations', focus: 'Shell, permissions, processes, services and logs.', laboratory: 'Harden a Linux host and investigate a synthetic event.' },
+    { title: 'Threats, controls and identity', focus: 'Threat actors, vulnerabilities, authentication and least privilege.', laboratory: 'Map a fictional service to threats and controls.' },
+    { title: 'Evidence and professional practice', focus: 'Incident notes, executive summaries and remediation priorities.', laboratory: 'Produce an evidence pack for a simulated event.' },
+  ], 'Create a security baseline and incident-notification pack for a fictional small organisation.', 'Weekly checks, laboratory evidence, written report and capstone review.', ['Read security diagrams and technical findings.', 'Perform repeatable beginner defensive checks.', 'Communicate risk and next actions.'], 'Preparation for junior security operations, IT support with a security focus and further specialisation.'),
+  'cybersecurity-technical-fast-track': seed('Learners with existing IT, networking or Linux knowledge who need an accelerated security pathway.', 'Working knowledge of TCP/IP, Linux or Windows administration and basic scripting is required. A skills assessment may identify gaps.', 'Nine to twelve hours for labs, assessment gates and capstone work.', 'Laptop capable of running isolated virtual machines, terminal and packet-analysis tooling.', ['Translate systems knowledge into security decisions.', 'Prioritise exposure across hosts, networks, identities and applications.', 'Produce concise technical and executive reporting.'], [
+    { title: 'Security architecture under pressure', focus: 'Assets, trust zones, attack surfaces and threat modelling.', laboratory: 'Prioritise controls in a fictional enterprise network.' },
+    { title: 'Detection and response foundations', focus: 'Telemetry, triage, containment and recovery evidence.', laboratory: 'Investigate a synthetic multi-host incident.' },
+    { title: 'Cloud, application and identity exposure', focus: 'Modern infrastructure control failures and remediation.', laboratory: 'Compare two deployment designs and record the decision.' },
+    { title: 'Technical assessment and briefing', focus: 'Scope, evidence quality, risk language and retesting.', laboratory: 'Deliver a time-boxed assessment of an authorised lab.' },
+  ], 'Assess a fictional hybrid environment and defend a prioritised remediation roadmap.', 'Skills gates, lab evidence, technical report and capstone briefing.', ['Perform structured analysis without relying on tool output alone.', 'Connect control gaps to business risk.', 'Plan remediation and verification.'], 'Preparation for SOC, security engineering, vulnerability-management and technical-GRC roles.'),
+  'soc-analyst-security-operations': seed('Early-career analysts and IT professionals moving into security operations.', 'Basic computer and networking literacy is recommended; vendor-specific SIEM experience is not required.', 'Eight to ten hours of alert analysis, investigation notes and reporting.', 'Laptop, browser-based lab access and approved log datasets.', ['Classify alerts using evidence and confidence.', 'Use a workflow from triage through escalation.', 'Write reproducible case notes.'], [
+    { title: 'SOC workflow and telemetry', focus: 'Roles, queues, severity, log sources and case ownership.', laboratory: 'Build a triage checklist from synthetic events.' },
+    { title: 'Alert triage and investigation', focus: 'False positives, enrichment, timelines and escalation.', laboratory: 'Investigate a suspicious sign-in and decide whether to escalate.' },
+    { title: 'Detection logic and reporting', focus: 'Rule quality, evidence capture and stakeholder communication.', laboratory: 'Tune a fictional rule and compare signal quality.' },
+    { title: 'Shift handover and incident support', focus: 'Handover, containment requests and lessons learned.', laboratory: 'Produce a complete case file and handover.' },
+  ], 'Operate a synthetic SOC queue and document triage, escalation and closure evidence.', 'Alert-triage exercises, case-file review and final incident handover.', ['Apply consistent triage.', 'Write useful escalation messages.', 'Recognise insufficient evidence.'], 'Preparation for SOC analyst, monitoring, incident coordination and detection-support roles.'),
+  'ethical-hacking-penetration-testing': seed('Technical learners studying authorised security testing and professional reporting.', 'Networking, operating-system and web-application fundamentals are recommended. Practical work is confined to authorised labs.', 'Eight to ten hours of lab work, methodology review and report writing.', 'Laptop, isolated lab access, browser tools and approved testing utilities.', ['Define legal and technical testing boundaries.', 'Validate vulnerabilities with proportionate evidence.', 'Write remediation and retest criteria.'], [
+    { title: 'Scope and reconnaissance', focus: 'Rules of engagement, asset discovery and evidence handling.', laboratory: 'Create a test plan with explicit exclusions.' },
+    { title: 'Web, API and infrastructure testing', focus: 'Authentication, access control, input handling and exposure.', laboratory: 'Test an authorised training application.' },
+    { title: 'Risk interpretation and reporting', focus: 'Impact, likelihood, prioritisation and audience-specific findings.', laboratory: 'Turn observations into a client-ready finding.' },
+    { title: 'Remediation and retesting', focus: 'Control changes, regression checks and closure criteria.', laboratory: 'Retest a fixed training weakness.' },
+  ], 'Assess an authorised lab estate and deliver technical findings, executive summary and retest plan.', 'Methodology checks, lab evidence, report quality and presentation.', ['Plan an authorised assessment.', 'Explain findings without overstating severity.', 'Verify remediation.'], 'Preparation for penetration testing, vulnerability assessment, application security and consulting roles.'),
+  'digital-forensics-incident-response': seed('Analysts, IT professionals and investigators developing defensible evidence skills.', 'Basic systems and filesystem knowledge is recommended. Exercises use synthetic evidence only.', 'Eight to ten hours for evidence handling, analysis and case-file production.', 'Laptop with approved forensic tools, storage for lab images and controlled workspace.', ['Preserve evidence integrity.', 'Reconstruct timelines from multiple artefacts.', 'Coordinate containment and recovery without destroying evidence.'], [
+    { title: 'Evidence principles and acquisition', focus: 'Authority, integrity, chain of custody and volatile data.', laboratory: 'Produce a synthetic evidence register.' },
+    { title: 'Filesystem and endpoint artefacts', focus: 'Processes, persistence, browser traces and metadata.', laboratory: 'Extract artefacts and state confidence limits.' },
+    { title: 'Timeline and incident reconstruction', focus: 'Correlation, hypotheses, indicators and alternatives.', laboratory: 'Build a timeline from endpoint and identity evidence.' },
+    { title: 'Reporting and recovery support', focus: 'Findings, uncertainty, containment and recovery handover.', laboratory: 'Deliver a case report and recovery recommendation.' },
+  ], 'Reconstruct a fictional compromise from controlled evidence and produce a defensible case file.', 'Evidence-register checks, artefact analysis, timeline accuracy and report.', ['Maintain evidence discipline.', 'Correlate artefacts into a timeline.', 'Communicate limitations.'], 'Preparation for forensics, incident response, threat investigation and cyber-insurance support roles.'),
+  'siem-detection-engineering': seed('Security analysts and engineers designing, testing and improving detections.', 'Networking, logs and basic scripting are recommended. Prior SIEM vendor experience is useful but not required.', 'Eight to ten hours for detection design, testing and documentation.', 'Laptop, structured logs, text editor and approved query laboratory.', ['Design detections around behaviour and a stated hypothesis.', 'Measure signal quality and blind spots.', 'Treat detection content as maintainable engineering.'], [
+    { title: 'Telemetry and data quality', focus: 'Sources, schemas, normalisation, timestamps and retention.', laboratory: 'Profile a synthetic log pipeline.' },
+    { title: 'Detection logic and threat hypotheses', focus: 'Behavioural patterns, thresholds and context.', laboratory: 'Write a detection for a controlled technique.' },
+    { title: 'Testing and tuning', focus: 'Replay, unit tests, false positives and coverage.', laboratory: 'Test a rule against benign and malicious synthetic events.' },
+    { title: 'Content lifecycle and handover', focus: 'Versioning, ownership, change review and runbooks.', laboratory: 'Package a detection with test evidence.' },
+  ], 'Build a detection pack for a fictional environment with test data and analyst guidance.', 'Rule design, test evidence, tuning decisions and review.', ['Translate hypotheses into detections.', 'Assess quality rather than rule count.', 'Document maintenance.'], 'Preparation for detection engineering, SIEM content, SOC engineering and security automation roles.'),
+  'threat-intelligence-osint': seed('Analysts producing disciplined open-source research for defensive decisions.', 'Strong reading, source-evaluation and report-writing skills are required. No intrusive collection is authorised.', 'Six to eight hours for research, validation and analytical writing.', 'Laptop, browser, research notebook and approved public sources.', ['Separate observation, assessment and judgement.', 'Evaluate and corroborate sources.', 'Produce intelligence tied to a defensive decision.'], [
+    { title: 'Intelligence requirements and sources', focus: 'Questions, collection boundaries, provenance and ethics.', laboratory: 'Turn a fictional question into a collection plan.' },
+    { title: 'Validation and correlation', focus: 'Reliability, indicators, timelines and attribution caution.', laboratory: 'Corroborate a synthetic incident narrative.' },
+    { title: 'Analytical methods', focus: 'Competing hypotheses, links, trends and uncertainty.', laboratory: 'Compare two explanations and state confidence.' },
+    { title: 'Reporting for decision-makers', focus: 'Briefs, technical annexes, caveats and actions.', laboratory: 'Deliver a source-linked intelligence note.' },
+  ], 'Produce a source-linked defensive intelligence brief on a fictional threat scenario.', 'Source evaluation, analytical reasoning, citation quality and brief.', ['Write useful intelligence requirements.', 'Use transparent confidence language.', 'Avoid treating unverified claims as fact.'], 'Preparation for cyber threat intelligence, security research, OSINT and risk analysis roles.'),
+  'web-application-api-security': seed('Developers, testers and practitioners securing modern web applications and APIs.', 'Basic HTTP, web development and authentication concepts are recommended.', 'Seven to nine hours of application review, testing and remediation.', 'Laptop, browser tools, authorised training app and API client.', ['Assess web/API trust boundaries with OWASP-aligned methods.', 'Distinguish exploitable behaviour from noise.', 'Write verifiable fixes.'], [
+    { title: 'Application attack surface', focus: 'HTTP, sessions, authentication, authorisation and data flows.', laboratory: 'Map a training application.' },
+    { title: 'API and access-control testing', focus: 'Object authorisation, rate limits, schemas and tokens.', laboratory: 'Validate an API control in an authorised lab.' },
+    { title: 'Data and browser protections', focus: 'Injection, browser security, secrets and transport.', laboratory: 'Test a safe training target and propose remediation.' },
+    { title: 'Secure remediation workflow', focus: 'Developer communication, regression and retesting.', laboratory: 'Review a patch and confirm the weakness is addressed.' },
+  ], 'Deliver an OWASP-informed assessment and remediation pack for a fictional web/API product.', 'Controlled testing, review, remediation quality and retest evidence.', ['Identify web/API weaknesses.', 'Explain authorisation and data impact.', 'Collaborate with developers.'], 'Preparation for application security, secure development, web testing and product security roles.'),
+  'malware-analysis': seed('Security analysts learning safe malware triage and behavioural analysis.', 'Operating-system, networking and scripting fundamentals are required. Samples are synthetic or instructor-approved and isolated.', 'Eight to ten hours of controlled analysis, documentation and review.', 'Dedicated isolated VM, snapshots and approved analysis tools; no production connectivity.', ['Handle suspicious files safely.', 'Combine static and dynamic observations.', 'Record confidence and limitations.'], [
+    { title: 'Safe analysis environment', focus: 'Isolation, hashes, custody, snapshots and safety.', laboratory: 'Prepare an offline analysis workstation.' },
+    { title: 'Static triage', focus: 'Metadata, strings, imports, packing and file structure.', laboratory: 'Triage a benign training sample.' },
+    { title: 'Behavioural observation', focus: 'Processes, files, registry and network indicators.', laboratory: 'Compare expected and observed sample behaviour.' },
+    { title: 'Reporting and defensive controls', focus: 'Indicators, detection, containment and response.', laboratory: 'Produce a malware-analysis note.' },
+  ], 'Analyse an approved training sample in isolation and produce a defensive report with indicators.', 'Safety checks, observation accuracy, evidence handling and written analysis.', ['Triage safely.', 'Correlate static and dynamic evidence.', 'Give defenders useful indicators.'], 'Preparation for malware triage, threat research, SOC escalation and incident response roles.'),
+  'red-team-operations': seed('Experienced practitioners studying controlled adversary emulation for defensive validation.', 'Networking, systems, identity and penetration-testing fundamentals are required. Practical work remains in authorised labs.', 'Eight to twelve hours for planning, execution, evidence and debrief.', 'Laptop and isolated lab with approved tools; no production targeting.', ['Translate objectives into a safe emulation plan.', 'Control operational risk and preserve evidence.', 'Turn emulation results into defensive improvements.'], [
+    { title: 'Objectives, rules and safety', focus: 'Threat profiles, scope, stop conditions and deconfliction.', laboratory: 'Write rules of engagement for a fictional exercise.' },
+    { title: 'Access and movement concepts', focus: 'Identity, privilege, segmentation and detection opportunity.', laboratory: 'Run a constrained lab path with stop points.' },
+    { title: 'Evidence and detection validation', focus: 'Telemetry, operator notes, blue-team coordination and rollback.', laboratory: 'Compare expected and observed signals.' },
+    { title: 'Debrief and remediation', focus: 'Findings, root causes, control changes and retesting.', laboratory: 'Deliver a threat-informed improvement roadmap.' },
+  ], 'Plan and execute a bounded adversary-emulation exercise against a fictional lab estate.', 'Rules review, lab conduct, evidence quality and remediation briefing.', ['Scope emulation responsibly.', 'Identify detection opportunities.', 'Separate observations from unsupported claims.'], 'Preparation for red-team support, purple-team, threat-emulation and security-validation roles.'),
+  'network-security': seed('Learners needing practical networking knowledge with a security foundation.', 'Basic computer literacy is required; network administration experience is not necessary.', 'Six to eight hours for concepts, labs and documentation.', 'Laptop, packet-capture software and isolated virtual network.', ['Explain how traffic moves through network layers.', 'Identify exposure from weak segmentation and services.', 'Recommend evidence-based network changes.'], [
+    { title: 'Network models and traffic', focus: 'Ethernet, IP, TCP/UDP, DNS, HTTP and routing.', laboratory: 'Capture and explain traffic between isolated hosts.' },
+    { title: 'Services and exposure', focus: 'Ports, protocols, service identity and attack surface.', laboratory: 'Inventory a training network and prioritise exposures.' },
+    { title: 'Segmentation and access control', focus: 'Firewalls, zones, least privilege and remote access.', laboratory: 'Design a segmented network for a fictional organisation.' },
+    { title: 'Monitoring and troubleshooting', focus: 'Baselines, logs, packet evidence and fault reporting.', laboratory: 'Investigate a synthetic connectivity failure.' },
+  ], 'Design and validate a secure network baseline for a fictional small enterprise.', 'Packet-analysis exercises, design review, troubleshooting notes and brief.', ['Read diagrams and captures.', 'Identify high-value network improvements.', 'Explain network risk clearly.'], 'Preparation for network security, infrastructure, SOC and cloud networking roles.'),
+  'threat-hunting-incident-detection': seed('Analysts moving from alert response to hypothesis-driven threat hunting.', 'Experience with logs, endpoint telemetry and scripting is recommended.', 'Eight to ten hours for hypotheses, queries and evidence review.', 'Laptop, approved telemetry dataset and query-capable laboratory.', ['Form testable hunting hypotheses.', 'Correlate endpoint, identity and network evidence.', 'Document coverage and uncertainty.'], [
+    { title: 'Hunt design', focus: 'Questions, hypotheses, expected signals, scope and safety.', laboratory: 'Create a hunt plan for a fictional technique.' },
+    { title: 'Endpoint and identity evidence', focus: 'Process, authentication, persistence and privilege telemetry.', laboratory: 'Trace a synthetic identity-to-endpoint sequence.' },
+    { title: 'Network and behavioural correlation', focus: 'Flows, DNS, baselines and enrichment.', laboratory: 'Correlate observations into a timeline.' },
+    { title: 'From hunt to detection', focus: 'Findings, rule conversion, gaps and handover.', laboratory: 'Convert a hunt into a detection proposal.' },
+  ], 'Conduct a documented hunt across synthetic telemetry and produce a detection improvement plan.', 'Hypothesis quality, query evidence, reasoning and final report.', ['Design reproducible hunts.', 'Distinguish absence of evidence from evidence of absence.', 'Improve coverage.'], 'Preparation for threat hunting, detection engineering and incident-detection roles.'),
+  'ai-security-foundations': seed('Security practitioners and technology leaders needing a precise foundation in AI-system risk.', 'Basic security and software concepts are useful; machine-learning mathematics is not required.', 'Six to eight hours for architecture, threat modelling and controlled exercises.', 'Laptop, browser and synthetic AI diagrams and datasets.', ['Describe models, retrieval, tools, APIs, data pipelines and monitoring separately.', 'Identify lifecycle risks.', 'Propose controls and meaningful oversight.'], [
+    { title: 'AI system architecture', focus: 'Inputs, models, retrieval, APIs, tools, memory, outputs and monitoring.', laboratory: 'Map a fictional assistant and mark trust boundaries.' },
+    { title: 'Threats and misuse cases', focus: 'Prompt injection, leakage, supply chain, abuse and failure.', laboratory: 'Prioritise threats in a synthetic risk register.' },
+    { title: 'Controls and evaluation', focus: 'Identity, authorisation, validation, logging, testing and review.', laboratory: 'Design controls for a high-consequence assistant.' },
+    { title: 'Governance and operations', focus: 'Ownership, incidents, change control and evidence.', laboratory: 'Write an AI security operating checklist.' },
+  ], 'Threat-model a fictional retrieval-augmented assistant and present a control plan that separates model output from system authority.', 'Architecture map, threat model, control rationale and briefing.', ['Explain AI security to engineering and governance audiences.', 'Find risks outside the model.', 'Define evidence before access expands.'], 'Preparation for AI security, product security, technology-risk and governance roles.'),
+  'ai-red-teaming-adversarial-testing': seed('Security testers and AI engineers conducting structured adversarial evaluation.', 'AI Security Foundations or equivalent application-security experience is recommended.', 'Eight to ten hours for scenario design, testing and evidence analysis.', 'Laptop, synthetic AI application and approved evaluation harness.', ['Define AI evaluation objectives.', 'Evaluate model and system behaviour separately.', 'Report reproducible failures and mitigations.'], [
+    { title: 'Evaluation scope and threat model', focus: 'Assets, actors, use cases, abuse cases and boundaries.', laboratory: 'Create an evaluation matrix.' },
+    { title: 'Input and instruction attacks', focus: 'Prompt injection, indirect instructions and refusal behaviour.', laboratory: 'Run controlled tests against a training assistant.' },
+    { title: 'Tool, data and output abuse', focus: 'Tool misuse, leakage, unsafe actions and validation.', laboratory: 'Test policy gates around a fictional tool.' },
+    { title: 'Findings and regression', focus: 'Reproduction, impact, mitigation and retesting.', laboratory: 'Write a report and regression set.' },
+  ], 'Deliver a bounded adversarial evaluation of a synthetic AI application.', 'Test design, safe execution, evidence and remediation retest.', ['Build repeatable AI security tests.', 'Separate model limitations from control failures.', 'Communicate verifiable mitigations.'], 'Preparation for AI red teaming, application security and model evaluation roles.'),
+  'llm-security-prompt-injection-defence': seed('Developers and security practitioners securing language-model applications.', 'Web/API security or AI fundamentals are recommended.', 'Six to eight hours for attack simulation, control design and testing.', 'Laptop and synthetic LLM application with isolated retrieval content.', ['Recognise direct and indirect prompt injection.', 'Protect instructions, retrieved data and tool permissions.', 'Validate outputs and log security decisions.'], [
+    { title: 'Instruction and context boundaries', focus: 'System prompts, user content, retrieved content and untrusted documents.', laboratory: 'Trace instruction precedence.' },
+    { title: 'Prompt injection and leakage', focus: 'Direct attacks, indirect content and data exfiltration.', laboratory: 'Test an authorised training assistant.' },
+    { title: 'Tool and output controls', focus: 'Allow-lists, schemas, validation, isolation and approval.', laboratory: 'Design a tool gateway for a high-risk action.' },
+    { title: 'Monitoring and regression', focus: 'Test suites, incident evidence and model change.', laboratory: 'Build a prompt-boundary regression pack.' },
+  ], 'Harden a synthetic retrieval-and-tool assistant against prompt injection with reproducible tests.', 'Attack-case design, control rationale, regression tests and report.', ['Explain why prompts do not replace APIs or databases.', 'Protect model-adjacent boundaries.', 'Design durable tests.'], 'Preparation for LLM security, application security and AI engineering roles.'),
+  'generative-ai-security-engineering': seed('Engineers deploying generative-AI features who need lifecycle security controls.', 'Software development and API experience is required; machine-learning experience is useful.', 'Eight to ten hours for architecture, implementation and evaluation.', 'Laptop, version-controlled project, synthetic data and approved model or mock interface.', ['Secure data preparation, integration and inference paths.', 'Build secrets, access, validation and monitoring controls.', 'Document security tests in delivery.'], [
+    { title: 'Secure generative architecture', focus: 'Providers, gateways, retrieval, tools, secrets and tenants.', laboratory: 'Review a synthetic architecture and mark controls.' },
+    { title: 'Data and supply chain', focus: 'Provenance, dependencies, model artefacts and access.', laboratory: 'Create a provenance and dependency review.' },
+    { title: 'Runtime controls', focus: 'Rate limits, boundaries, schemas, isolation and logs.', laboratory: 'Apply a control checklist to a mock service.' },
+    { title: 'Evaluation and release', focus: 'Security tests, monitoring, response and change approval.', laboratory: 'Prepare a release gate.' },
+  ], 'Produce a secure design and release checklist for a fictional generative-AI feature.', 'Design review, implementation evidence, test coverage and briefing.', ['Identify lifecycle controls.', 'Build evidence into engineering.', 'State limits and residual risk.'], 'Preparation for AI engineering, platform security and product-assurance roles.'),
+  'machine-learning-security': seed('Security and ML practitioners studying threats to model integrity and data-driven systems.', 'Python and basic machine-learning concepts are recommended.', 'Eight to ten hours for threat analysis, experiments and reporting.', 'Laptop capable of running small synthetic datasets and Python.', ['Explain threats to data, training, models and inference.', 'Design bounded experiments.', 'Recommend integrity and monitoring controls.'], [
+    { title: 'ML lifecycle and trust boundaries', focus: 'Collection, labelling, training, packaging, inference and feedback.', laboratory: 'Map provenance and access risks.' },
+    { title: 'Adversarial and poisoning threats', focus: 'Evasion, poisoning, backdoors, extraction and privacy.', laboratory: 'Run a bounded synthetic experiment.' },
+    { title: 'Model integrity and supply chain', focus: 'Artefacts, dependencies, provenance and reproducibility.', laboratory: 'Design a model release integrity record.' },
+    { title: 'Monitoring and response', focus: 'Drift, abuse signals, incident thresholds and rollback.', laboratory: 'Write a monitoring plan.' },
+  ], 'Evaluate a synthetic ML pipeline for integrity and abuse risks, then propose controls.', 'Experiment design, interpretation, control design and assessment.', ['Describe ML attack surfaces.', 'Avoid overstating small experiments.', 'Connect integrity controls to operations.'], 'Preparation for ML security, data security, AI assurance and research engineering roles.'),
+  'secure-ai-development-mlops': seed('Software and platform engineers responsible for secure AI delivery pipelines.', 'Version control, CI/CD and Python or another language are required.', 'Eight to twelve hours for pipeline design, controls and release evidence.', 'Laptop, local repository, CI-style exercises and synthetic model artefacts.', ['Secure data, model and dependency flows.', 'Apply identity, secrets, scanning and approvals.', 'Make release evidence reproducible.'], [
+    { title: 'MLOps trust boundaries', focus: 'Repositories, datasets, artefacts, registries, runners and targets.', laboratory: 'Map a model pipeline and ownership.' },
+    { title: 'Pipeline identity and secrets', focus: 'Service identities, short-lived credentials and signing.', laboratory: 'Replace an unsafe secret flow.' },
+    { title: 'Testing and supply-chain checks', focus: 'Data validation, dependencies, model checks and policy gates.', laboratory: 'Build release checks.' },
+    { title: 'Runtime and rollback', focus: 'Monitoring, drift, incident response and safe rollback.', laboratory: 'Write a model release runbook.' },
+  ], 'Design a secure MLOps pipeline for a fictional service and defend its release controls.', 'Pipeline architecture, controls, evidence and runbook.', ['Identify AI delivery risks.', 'Use least privilege.', 'Plan rollback and response.'], 'Preparation for MLOps, platform security, AI engineering and secure delivery roles.'),
+  'ai-threat-modelling-risk-assessment': seed('Security analysts and risk professionals assessing AI systems.', 'Threat-modelling or risk-assessment experience is recommended.', 'Six to eight hours for workshops, modelling and treatment.', 'Laptop and synthetic system documentation.', ['Define AI assets, actors and trust boundaries.', 'Prioritise risks with transparent assumptions.', 'Produce an assessment that supports a decision.'], [
+    { title: 'System definition', focus: 'Use cases, actors, data, models, tools and ownership.', laboratory: 'Create a system card and boundary diagram.' },
+    { title: 'Threat and misuse analysis', focus: 'Abuse, failure, privacy, supply chain and operations.', laboratory: 'Build a threat register.' },
+    { title: 'Risk treatment', focus: 'Controls, residual risk, acceptance and monitoring.', laboratory: 'Compare treatment options.' },
+    { title: 'Decision-ready reporting', focus: 'Executive summary, technical annex and limitations.', laboratory: 'Present to a fictional risk committee.' },
+  ], 'Complete a documented AI threat model and risk assessment for a fictional high-consequence workflow.', 'Boundary map, threat register, treatment rationale and briefing.', ['Facilitate an AI risk workshop.', 'Make limitations visible.', 'Connect controls to follow-up.'], 'Preparation for AI risk, security architecture, technology risk and assurance roles.'),
+  'ai-governance-risk-compliance': seed('Governance, legal, risk and security professionals establishing accountable AI practices.', 'Organisational risk, policy or compliance experience is useful.', 'Six to eight hours for policy, control mapping and governance exercises.', 'Laptop and synthetic policy, risk and inventory documents.', ['Define AI governance roles.', 'Map lifecycle risks to controls and evidence.', 'Write policy that reflects capability.'], [
+    { title: 'AI inventory and ownership', focus: 'Use cases, providers, models, data, owners and lifecycle status.', laboratory: 'Create a fictional organisation inventory.' },
+    { title: 'Risk and control mapping', focus: 'NIST AI RMF concepts, controls, evidence and exceptions.', laboratory: 'Map a high-impact use case.' },
+    { title: 'Procurement and third parties', focus: 'Due diligence, contracts, data handling and change.', laboratory: 'Review a supplier questionnaire.' },
+    { title: 'Monitoring and accountability', focus: 'Incidents, complaints, review cadence and reporting.', laboratory: 'Design a governance review pack.' },
+  ], 'Create an AI governance starter pack with inventory, roles, risk register and review cadence.', 'Control mapping, policy quality, evidence design and presentation.', ['Create an AI inventory.', 'Translate principles into controls.', 'Identify when specialist advice is required.'], 'Preparation for AI governance, GRC, procurement assurance and technology risk roles.'),
+  'agentic-ai-ai-agent-security': seed('Engineers and practitioners securing AI agents that invoke tools or alter state.', 'AI application or API security experience is recommended.', 'Six to eight hours for architecture, policy and synthetic scenarios.', 'Laptop and synthetic agent architecture; no production tools are connected.', ['Separate model output from authority.', 'Design identity, permission, approval, memory and audit boundaries.', 'Define intervention and recovery.'], [
+    { title: 'Agent identity and authority', focus: 'Workload identity, delegation, scoped tokens and tenancy.', laboratory: 'Design identities for a fictional support agent.' },
+    { title: 'Tools and approvals', focus: 'Allow-lists, parameter validation, risk tiers and checkpoints.', laboratory: 'Classify three tool calls.' },
+    { title: 'Memory and data governance', focus: 'Context, durable memory, retention and untrusted content.', laboratory: 'Decide what the agent may retain.' },
+    { title: 'Monitoring and emergency control', focus: 'Audit, anomaly signals, revocation, pause and recovery.', laboratory: 'Write an intervention runbook.' },
+  ], 'Build a control map for a fictional agent able to read records and request a high-impact action.', 'Architecture diagram, policy decisions, scenarios and runbook.', ['Identify the control plane outside the model.', 'Apply least privilege.', 'Design meaningful human oversight.'], 'Preparation for agent security, AI platform, application security and governance roles.'),
+  'ai-supply-chain-model-integrity-security': seed('Security, data and platform teams responsible for model, dataset and dependency provenance.', 'Basic software supply-chain and AI lifecycle knowledge is recommended.', 'Six to eight hours for provenance mapping, supplier review and controls.', 'Laptop, synthetic model artefacts and local evidence repository.', ['Map the AI supply chain.', 'Evaluate provenance and integrity evidence.', 'Design acquisition, change and response controls.'], [
+    { title: 'AI supply-chain map', focus: 'Data, models, libraries, providers, registries and dependencies.', laboratory: 'Map a fictional service supply chain.' },
+    { title: 'Provenance and integrity', focus: 'Metadata, hashes, signing, lineage and access.', laboratory: 'Create a model release record.' },
+    { title: 'Supplier and dependency risk', focus: 'Due diligence, change notice and vulnerabilities.', laboratory: 'Review a provider and dependency register.' },
+    { title: 'Incident and recovery', focus: 'Compromise, quarantine, rollback and communication.', laboratory: 'Plan a response to tampering.' },
+  ], 'Produce an evidence-linked AI supply-chain register and incident plan.', 'Supply-chain map, provenance evidence, supplier review and response plan.', ['Trace AI dependencies.', 'Distinguish provenance from trust.', 'Plan containment and rollback.'], 'Preparation for supply-chain, AI platform, procurement assurance and risk roles.'),
+  'cloud-security-engineering-aws-azure': seed('Cloud engineers, administrators and security practitioners securing AWS or Azure-style environments.', 'Networking, identity and basic cloud concepts are recommended.', 'Eight to ten hours for architecture reviews, configuration labs and hardening.', 'Laptop and provider-neutral or sandbox cloud exercises; no production credentials.', ['Design controls around identity, network, data and workload boundaries.', 'Find misconfigurations using evidence.', 'Create repeatable hardening steps.'], [
+    { title: 'Cloud identity and account structure', focus: 'Tenants, accounts, roles, MFA and service identities.', laboratory: 'Review a synthetic identity design.' },
+    { title: 'Network and workload boundaries', focus: 'Segmentation, security groups, ingress and exposure.', laboratory: 'Harden a fictional deployment.' },
+    { title: 'Logging, data and resilience', focus: 'Audit, storage, backup, keys and recovery.', laboratory: 'Write a logging and recovery baseline.' },
+    { title: 'Review and continuous improvement', focus: 'Configuration evidence, exceptions and retesting.', laboratory: 'Deliver a hardening playbook.' },
+  ], 'Assess and harden a fictional cloud workload across identity, network, logging, data and recovery.', 'Configuration reviews, rationale, evidence and architecture briefing.', ['Identify cloud gaps.', 'Prioritise exposure and business impact.', 'Write repeatable verification steps.'], 'Preparation for cloud security, infrastructure security and architecture roles.'),
+  'network-defence-infrastructure-hardening': seed('Infrastructure and security teams strengthening network boundaries and host baselines.', 'Networking and system-administration knowledge is recommended.', 'Seven to nine hours for review, hardening and validation.', 'Laptop and isolated virtual network with approved host images.', ['Create secure network zones and administrative paths.', 'Apply host and service baselines.', 'Validate hardening without disrupting required functions.'], [
+    { title: 'Exposure and trust zones', focus: 'Assets, segmentation, service paths and administrative access.', laboratory: 'Redesign a flat synthetic network.' },
+    { title: 'Host and service hardening', focus: 'Patching, configuration, least privilege and baseline evidence.', laboratory: 'Harden an isolated host.' },
+    { title: 'Monitoring and response', focus: 'Telemetry, authentication logs and change detection.', laboratory: 'Investigate a synthetic policy breach.' },
+    { title: 'Validation and resilience', focus: 'Testing, rollback, recovery and maintenance ownership.', laboratory: 'Run a verification checklist.' },
+  ], 'Produce a network and host-hardening plan with validation and rollback considerations.', 'Design review, lab hardening, checklist and improvement plan.', ['Reduce avoidable exposure.', 'Explain operational trade-offs.', 'Plan maintenance and verification.'], 'Preparation for infrastructure security, network defence and systems roles.'),
+  'identity-access-management-iam': seed('Security, IT and platform professionals designing identity and access controls.', 'Basic directory, authentication and organisational process knowledge is recommended.', 'Six to eight hours for identity modelling, policy and access reviews.', 'Laptop and synthetic directory, application and role data.', ['Model identities, roles and trust.', 'Apply least privilege, MFA, SSO and lifecycle controls.', 'Design accountable access reviews.'], [
+    { title: 'Identity architecture', focus: 'Users, workloads, directories, federation and trust.', laboratory: 'Map identities for a hybrid organisation.' },
+    { title: 'Authentication and federation', focus: 'MFA, SSO, protocols, sessions and recovery.', laboratory: 'Review an SSO design.' },
+    { title: 'Authorisation and privileged access', focus: 'Roles, entitlements, separation and just-in-time access.', laboratory: 'Design a privileged-access policy.' },
+    { title: 'Lifecycle and assurance', focus: 'Joiner-mover-leaver, reviews, evidence and incident response.', laboratory: 'Run a synthetic access review.' },
+  ], 'Design an IAM control model and review process for a fictional organisation.', 'Identity map, policy decisions, access evidence and briefing.', ['Distinguish authentication from authorisation.', 'Design lifecycle controls.', 'Identify operational follow-through.'], 'Preparation for IAM, security engineering, cloud identity and GRC roles.'),
+  'devsecops-secure-ci-cd-pipelines': seed('Developers, DevOps engineers and security practitioners embedding controls into delivery.', 'Source control, builds and deployment workflows are required.', 'Eight to ten hours for pipeline design, testing and remediation.', 'Laptop, local repository, CI-style exercises and synthetic secrets.', ['Integrate security checks usefully.', 'Protect build identities and secrets.', 'Create release evidence and exception paths.'], [
+    { title: 'Pipeline trust boundaries', focus: 'Repositories, runners, artefacts, environments and identities.', laboratory: 'Map a fictional pipeline.' },
+    { title: 'Code, dependency and secret controls', focus: 'Review, SAST, dependency risk and secret detection.', laboratory: 'Fix unsafe pipeline handling.' },
+    { title: 'Infrastructure and release policy', focus: 'IaC, approvals, provenance and rollback.', laboratory: 'Create release gates.' },
+    { title: 'Evidence and operations', focus: 'Findings, ownership, exceptions and improvement.', laboratory: 'Deliver a secure-pipeline runbook.' },
+  ], 'Harden a fictional CI/CD pipeline from commit through tested deployment evidence.', 'Pipeline controls, evidence, remediation decisions and handover.', ['Place controls at useful boundaries.', 'Protect pipeline identities.', 'Make exceptions owned and time-bounded.'], 'Preparation for DevSecOps, product security and platform engineering roles.'),
+  'container-kubernetes-security': seed('Platform engineers and practitioners securing containerised workloads and Kubernetes-style orchestration.', 'Linux, networking and container basics are recommended.', 'Six to eight hours for image, cluster and runtime exercises.', 'Laptop capable of local container exercises; no production cluster access.', ['Identify image, registry, cluster and workload boundaries.', 'Apply least privilege and isolation.', 'Build runtime monitoring and response.'], [
+    { title: 'Images and registries', focus: 'Base images, dependencies, provenance, scanning and signing.', laboratory: 'Review a synthetic image.' },
+    { title: 'Cluster identity and policy', focus: 'RBAC, service accounts, admission, namespaces and secrets.', laboratory: 'Reduce permissions in a cluster design.' },
+    { title: 'Network and workload isolation', focus: 'Network policies, resources, service exposure and runtime.', laboratory: 'Segment a training deployment.' },
+    { title: 'Runtime response', focus: 'Telemetry, drift, quarantine and recovery.', laboratory: 'Write a compromised-workload response.' },
+  ], 'Secure a fictional container platform from image creation through runtime recovery.', 'Architecture review, policy design, isolation exercise and runbook.', ['Assess cloud-native risk.', 'Apply least privilege.', 'Plan runtime evidence and containment.'], 'Preparation for cloud-native security, platform engineering and runtime-security roles.'),
+  'zero-trust-security-architecture': seed('Architects and teams applying Zero Trust principles to modern enterprise services.', 'Enterprise networking, identity or security-architecture experience is recommended.', 'Seven to nine hours for modelling and control design.', 'Laptop and synthetic enterprise service, identity and device inventory.', ['Apply explicit verification and least privilege.', 'Connect identity, device, workload and data policy.', 'Create a phased architecture and measurement plan.'], [
+    { title: 'Trust assumptions and policy', focus: 'Resources, subjects, context, decisions and enforcement.', laboratory: 'Replace a legacy trust assumption.' },
+    { title: 'Identity, devices and workloads', focus: 'MFA, posture, service identity and continuous evaluation.', laboratory: 'Design access decisions for three contexts.' },
+    { title: 'Data and application protection', focus: 'Application policy, data classification and sessions.', laboratory: 'Protect a synthetic high-value workflow.' },
+    { title: 'Roadmap and measures', focus: 'Migration, dependencies, exceptions and outcomes.', laboratory: 'Create a phased roadmap.' },
+  ], 'Create a Zero Trust transition roadmap with explicit policy decisions and measurable outcomes.', 'Architecture map, policy rationale, migration sequence and briefing.', ['Explain Zero Trust as an operating model.', 'Connect controls to decisions.', 'Prioritise migration.'], 'Preparation for security architecture, IAM, cloud security and enterprise-risk roles.'),
+  'industrial-control-systems-ot-security': seed('Security and engineering professionals working with operational technology environments.', 'Networking and security fundamentals are recommended. Exercises use diagrams and synthetic process data.', 'Eight to ten hours for architecture, risk and resilience.', 'Laptop and isolated OT diagrams or simulator data.', ['Distinguish IT and OT priorities.', 'Assess safety, availability, segmentation and suppliers.', 'Plan proportionate monitoring and recovery.'], [
+    { title: 'OT architecture and consequence', focus: 'Process, safety, availability, zones, conduits and ownership.', laboratory: 'Map a fictional plant network.' },
+    { title: 'Exposure and segmentation', focus: 'Remote access, vendor paths, legacy protocols and boundaries.', laboratory: 'Prioritise improvements without interrupting process.' },
+    { title: 'Monitoring and incident response', focus: 'Indicators, change control, safety and evidence.', laboratory: 'Plan a synthetic anomaly response.' },
+    { title: 'Continuity and recovery', focus: 'Manual operation, restoration order, testing and lessons.', laboratory: 'Write an OT recovery decision tree.' },
+  ], 'Develop a safety-conscious OT security and recovery plan for a fictional industrial process.', 'Architecture review, consequence analysis, segmentation and recovery exercise.', ['Identify OT trade-offs.', 'Respect safety and availability.', 'Communicate risk across disciplines.'], 'Preparation for OT security, critical-infrastructure and engineering-assurance roles.'),
+  'linux-systems-security-administration': seed('Administrators and learners developing Linux hardening and operational skills.', 'Basic computer literacy is required; previous Linux experience is helpful.', 'Six to eight hours for administration, hardening and troubleshooting.', 'Laptop with isolated Linux VM and approved command-line tools.', ['Administer Linux safely and repeatably.', 'Apply access, service, patching and logging controls.', 'Troubleshoot while preserving evidence.'], [
+    { title: 'Linux operations', focus: 'Filesystem, users, processes, packages, services and shell.', laboratory: 'Complete an administration task set.' },
+    { title: 'Host hardening', focus: 'Permissions, SSH, services, updates and evidence.', laboratory: 'Harden an isolated host.' },
+    { title: 'Logging and detection', focus: 'Authentication, system logs, audit records and alerts.', laboratory: 'Investigate a synthetic host event.' },
+    { title: 'Recovery and automation', focus: 'Backups, restore checks, scripts and change control.', laboratory: 'Automate a safe baseline check.' },
+  ], 'Build, harden and document an isolated Linux service for a fictional organisation.', 'Administration tasks, hardening evidence, troubleshooting and baseline.', ['Operate Linux safely.', 'Use logs in investigations.', 'Automate checks without hiding failures.'], 'Preparation for Linux administration, infrastructure security and SOC roles.'),
+  'security-operations-automation': seed('SOC analysts and engineers designing safe automation for repetitive operations.', 'Security operations and basic scripting knowledge is recommended.', 'Seven to nine hours for workflow design, testing and exception handling.', 'Laptop, synthetic alerts and sandbox workflow environment.', ['Choose bounded automation tasks.', 'Design approvals, errors and rollback.', 'Measure response improvement rather than automation volume.'], [
+    { title: 'Automation candidates', focus: 'Repetition, risk, inputs, outputs and failure modes.', laboratory: 'Select safe candidates from a SOC queue.' },
+    { title: 'Playbooks and integrations', focus: 'Triggers, enrichment, APIs, authentication and minimisation.', laboratory: 'Design a bounded enrichment playbook.' },
+    { title: 'Approvals and resilience', focus: 'Human checkpoints, retries, idempotency and exceptions.', laboratory: 'Add approval and recovery.' },
+    { title: 'Testing and measurement', focus: 'Test cases, audit evidence and false actions.', laboratory: 'Evaluate a playbook against synthetic cases.' },
+  ], 'Design and test a safe playbook that enriches alerts without uncontrolled high-impact action.', 'Workflow design, failure analysis, tests and operations handover.', ['Select automation responsibly.', 'Build human and technical controls.', 'Measure analyst outcomes.'], 'Preparation for security automation, SOAR, SOC engineering and platform-security roles.'),
+  'quantum-computing-security-foundations': seed('Security professionals and leaders needing a grounded introduction to quantum-computing risk.', 'General security literacy is sufficient; no physics background is required.', 'Six to eight hours for concepts, cryptographic analysis and migration exercises.', 'Laptop and browser; demonstrations use classical simulations and diagrams.', ['Explain what a CRQC would threaten.', 'Distinguish quantum computing, PQC and QKD.', 'Prioritise preparation by data lifetime and dependency risk.'], [
+    { title: 'Quantum concepts for security', focus: 'Qubits, gates, measurement, scale and error correction.', laboratory: 'Interpret a classical educational simulation.' },
+    { title: 'Cryptographic exposure', focus: 'Public-key assumptions, symmetric margins and signatures.', laboratory: 'Map dependencies in a fictional service.' },
+    { title: 'Migration signals', focus: 'Harvest-now-decrypt-later, lifetimes, certificates and suppliers.', laboratory: 'Prioritise a migration backlog.' },
+    { title: 'Preparation choices', focus: 'PQC, agility, QKD boundaries and governance.', laboratory: 'Present an executive decision note.' },
+  ], 'Create an educational quantum-readiness briefing for a fictional organisation.', 'Concept checks, dependency map, prioritisation and briefing.', ['Describe the threat proportionately.', 'Separate PQC, QKD and hardware.', 'Identify practical first steps.'], 'Preparation for quantum-security awareness, cryptographic planning and technology-risk roles.'),
+  'post-quantum-cryptography-foundations': seed('Security engineers and architects learning post-quantum standards and terminology.', 'Public-key cryptography and protocol concepts are recommended.', 'Six to eight hours for standards study and compatibility exercises.', 'Laptop, standards references and isolated test environment.', ['Distinguish KEMs, signatures and symmetric primitives.', 'Explain ML-KEM, ML-DSA and SLH-DSA.', 'Identify interoperability considerations.'], [
+    { title: 'Threat model and terminology', focus: 'CRQC, harvest-now-decrypt-later, key establishment and signatures.', laboratory: 'Classify cryptographic use cases.' },
+    { title: 'NIST PQC standards', focus: 'FIPS 203 ML-KEM, FIPS 204 ML-DSA and FIPS 205 SLH-DSA.', laboratory: 'Choose primitives for illustrative cases.' },
+    { title: 'Protocols and implementation', focus: 'Hybrid approaches, certificates, libraries and testing.', laboratory: 'Document an interoperability test plan.' },
+    { title: 'Migration governance', focus: 'Inventory, ownership, exceptions and supplier questions.', laboratory: 'Create a readiness register.' },
+  ], 'Prepare a standards-informed migration note mapping fictional use cases to KEM and signature options.', 'Standards interpretation, mapping, test plan and migration note.', ['Use PQC terminology precisely.', 'Distinguish key establishment from signatures.', 'Identify engineering questions.'], 'Preparation for cryptographic engineering, architecture and post-quantum planning roles.'),
+  'pqc-engineering-migration': seed('Security and platform engineers leading post-quantum discovery and migration planning.', 'Applied cryptography, systems engineering and change-management experience is recommended.', 'Eight to twelve hours for inventory, architecture and testing.', 'Laptop, inventory templates and isolated compatibility tools.', ['Build a cryptographic inventory.', 'Prioritise by data lifetime and operational risk.', 'Design pilots, rollback and evidence.'], [
+    { title: 'Cryptographic discovery', focus: 'Algorithms, protocols, certificates, libraries, hardware and suppliers.', laboratory: 'Create a CBOM-style inventory.' },
+    { title: 'Risk and sequencing', focus: 'Data lifetime, coupling, ownership and constraints.', laboratory: 'Prioritise a migration backlog.' },
+    { title: 'Hybrid and interoperability design', focus: 'Negotiation, certificates, performance and failure.', laboratory: 'Write a compatibility matrix.' },
+    { title: 'Migration governance', focus: 'Pilot, rollback, monitoring, exceptions and reporting.', laboratory: 'Deliver a phased roadmap.' },
+  ], 'Design a post-quantum migration roadmap for a fictional enterprise.', 'Inventory quality, prioritisation, test design and architecture review.', ['Turn discovery into an owned plan.', 'Find dependencies before change.', 'Define rollout and rollback evidence.'], 'Preparation for cryptographic migration, architecture and platform-risk roles.'),
+  'applied-cryptography-cryptographic-engineering': seed('Engineers selecting, integrating and reviewing cryptographic controls.', 'Programming and discrete-mathematics familiarity is recommended.', 'Eight to ten hours for protocol analysis, review and testing.', 'Laptop, approved cryptographic libraries and isolated test code.', ['Select primitives by security goal.', 'Recognise implementation failure modes.', 'Review keys, randomness and protocols.'], [
+    { title: 'Security goals and primitives', focus: 'Confidentiality, integrity, authenticity, hashes, MACs and signatures.', laboratory: 'Choose primitives for fictional requirements.' },
+    { title: 'Keys and lifecycle', focus: 'Generation, storage, rotation, compromise and destruction.', laboratory: 'Model an application key lifecycle.' },
+    { title: 'Protocols and implementation', focus: 'Nonces, randomness, errors, side channels and misuse.', laboratory: 'Review controlled cryptographic code.' },
+    { title: 'Verification and operations', focus: 'Test vectors, interoperability, monitoring and response.', laboratory: 'Create a cryptographic test plan.' },
+  ], 'Review and improve a fictional service’s cryptographic design from goals through verification.', 'Design review, code analysis, test vectors and engineering memo.', ['Match cryptography to goals.', 'Spot integration mistakes.', 'Design operational key controls.'], 'Preparation for cryptographic engineering, product security and protocol-review roles.'),
+  'qkd-fundamentals-architecture': seed('Researchers and advanced learners exploring quantum-key-distribution architecture.', 'Cryptography, networking and introductory quantum concepts are recommended. This is a research programme.', 'Six to eight hours for reading, simulation and discussion.', 'Laptop and simulation or diagramming tools; no QKD hardware is supplied.', ['Explain QKD objectives and assumptions.', 'Distinguish QKD from PQC and authentication.', 'Evaluate implementation and operational limits.'], [
+    { title: 'QKD concepts and protocols', focus: 'Quantum states, measurement, BB84-style ideas and sifting.', laboratory: 'Simulate an educational protocol.' },
+    { title: 'Channels and threat models', focus: 'Optical links, detectors, noise, eavesdropping and side channels.', laboratory: 'Compare ideal and impaired channels.' },
+    { title: 'Authentication and integration', focus: 'Classical authentication, key management and trust.', laboratory: 'Draw a QKD integration boundary.' },
+    { title: 'Research evaluation', focus: 'Performance, cost, operations and evidence quality.', laboratory: 'Write a limitations-led research note.' },
+  ], 'Produce a research brief evaluating a QKD architecture for a fictional use case.', 'Simulation notes, architecture analysis, sources and presentation.', ['Explain QKD limits.', 'Identify deployment questions.', 'Compare QKD and PQC by use case.'], 'Preparation for quantum communications, cryptography and technology assurance roles.', { delivery: 'Research-led remote seminars, supervised reading, technical exercises and a documented research output.' }),
+  'quantum-communications-network-security': seed('Advanced learners and researchers studying security boundaries in future quantum networks.', 'Networking, cryptography and quantum-communication fundamentals are required.', 'Six to eight hours for architecture, threat modelling and research writing.', 'Laptop and simulation or diagramming tools; no live network access.', ['Map quantum and classical control planes.', 'Identify authentication, routing, key-management and availability risks.', 'State research assumptions and open questions.'], [
+    { title: 'Network model and trust boundaries', focus: 'Nodes, links, repeaters, classical channels and control services.', laboratory: 'Threat-model a fictional network segment.' },
+    { title: 'Key and identity management', focus: 'Authentication, provisioning, revocation and audit.', laboratory: 'Design a key-material lifecycle.' },
+    { title: 'Availability and side channels', focus: 'Loss, noise, denial and implementation leakage.', laboratory: 'Evaluate a synthetic failure scenario.' },
+    { title: 'Research roadmap', focus: 'Measurement, evidence, reproducibility and constraints.', laboratory: 'Prepare a research question and plan.' },
+  ], 'Develop a security architecture note for a fictional quantum-communications network.', 'Threat model, architecture, assumptions and presentation.', ['Separate network claims from laboratory assumptions.', 'Secure both quantum and classical components.', 'Frame evaluable research questions.'], 'Preparation for quantum-network research, cryptography and advanced architecture roles.', { delivery: 'Research-led remote seminars, supervised reading, technical exercises and a documented research output.' }),
+  'cryptographic-agility-enterprise-migration': seed('Enterprise architects and security teams planning algorithm and certificate changes.', 'Security architecture, certificates and change-management experience is recommended.', 'Six to eight hours for inventory, policy and transition planning.', 'Laptop, synthetic certificate and application inventory.', ['Define cryptographic agility operationally.', 'Find hard-coded and coupled dependencies.', 'Design safe change, rollback and monitoring.'], [
+    { title: 'Dependency discovery', focus: 'Algorithms, certificates, APIs, libraries, devices, suppliers and owners.', laboratory: 'Build an agility inventory.' },
+    { title: 'Policy and abstraction', focus: 'Configuration, negotiation, interfaces and exceptions.', laboratory: 'Refactor a synthetic dependency boundary.' },
+    { title: 'Transition testing', focus: 'Compatibility, performance, rollback and monitoring.', laboratory: 'Create an upgrade test matrix.' },
+    { title: 'Operating the change', focus: 'Ownership, lifecycle, measures and supplier governance.', laboratory: 'Deliver an agility roadmap.' },
+  ], 'Create an enterprise cryptographic-agility roadmap with dependencies, tests and ownership.', 'Inventory, architecture review, test plan and roadmap.', ['Explain agility beyond a new algorithm.', 'Find coupled dependencies.', 'Design transition evidence.'], 'Preparation for enterprise architecture, migration and platform-security roles.'),
+  'hardware-security-secure-key-management': seed('Security engineers and administrators responsible for hardware-backed keys.', 'Cryptography, operating-system and infrastructure fundamentals are recommended.', 'Seven to nine hours for key lifecycle and operational exercises.', 'Laptop and simulated HSM or secure-element workflows; no real keys.', ['Explain hardware-backed key trade-offs.', 'Design a controlled key lifecycle.', 'Build evidence for access, rotation and recovery.'], [
+    { title: 'Hardware trust boundaries', focus: 'HSMs, secure elements, tamper assumptions and operators.', laboratory: 'Map a key-management architecture.' },
+    { title: 'Key lifecycle and roles', focus: 'Generation, import, use, rotation, backup, recovery and destruction.', laboratory: 'Write a dual-control ceremony plan.' },
+    { title: 'Application integration', focus: 'APIs, certificates, service identity and errors.', laboratory: 'Review a mock HSM integration.' },
+    { title: 'Audit and resilience', focus: 'Logs, approvals, compromise, recovery and suppliers.', laboratory: 'Create a key-management audit pack.' },
+  ], 'Design a secure key-management service for a fictional application.', 'Architecture review, lifecycle design, ceremony and audit pack.', ['Choose hardware controls by threat.', 'Document ownership and recovery.', 'Design reviewable evidence.'], 'Preparation for key management, HSM operations, platform security and cryptographic engineering roles.'),
+  'quantum-safe-infrastructure-architecture': seed('Architects and researchers exploring infrastructure patterns for quantum resilience.', 'Security architecture and post-quantum foundations are recommended. This is a research programme.', 'Six to eight hours for scenario design and research evaluation.', 'Laptop, architecture diagrams and synthetic infrastructure records.', ['Map quantum-vulnerable dependencies.', 'Design transition patterns with rollback.', 'State research assumptions and limits.'], [
+    { title: 'Infrastructure exposure', focus: 'Protocols, certificates, VPNs, service meshes, devices and lifetimes.', laboratory: 'Create a quantum-exposure map.' },
+    { title: 'Transition patterns', focus: 'Hybrid approaches, boundary services and interoperability.', laboratory: 'Compare two migration patterns.' },
+    { title: 'Operations and suppliers', focus: 'Change windows, vendor evidence, monitoring and rollback.', laboratory: 'Write a transition risk register.' },
+    { title: 'Research evaluation', focus: 'Measures, open questions, reproducibility and governance.', laboratory: 'Prepare a roadmap proposal.' },
+  ], 'Develop a research-backed quantum-safe infrastructure roadmap for a fictional organisation.', 'Dependency map, transition comparison, methods and roadmap.', ['Identify early planning dependencies.', 'Evaluate operational constraints.', 'Separate research from deployment.'], 'Preparation for security architecture, quantum readiness and infrastructure research roles.', { delivery: 'Research-led remote seminars, supervised reading, technical exercises and a documented research output.' }),
+  'governance-risk-compliance-grc': seed('Security, risk and business professionals building practical governance and evidence programmes.', 'No advanced technical background is required; organisational-process experience is useful.', 'Six to eight hours for control mapping, evidence and risk communication.', 'Laptop and synthetic policies, assets, risks and evidence.', ['Connect risks to owners and controls.', 'Build fulfilable evidence requests.', 'Report residual risk without overstating compliance.'], [
+    { title: 'Risk language and scope', focus: 'Assets, threats, impact, likelihood, appetite and ownership.', laboratory: 'Write a business-service risk statement.' },
+    { title: 'Controls and evidence', focus: 'Policies, procedures, measures, testing and evidence quality.', laboratory: 'Map a control to evidence and owner.' },
+    { title: 'Third parties and exceptions', focus: 'Supplier risk, expiry, compensating controls and escalation.', laboratory: 'Review a supplier exception.' },
+    { title: 'Reporting and improvement', focus: 'Dashboards, reviews, remediation and executive communication.', laboratory: 'Prepare a risk committee pack.' },
+  ], 'Create a GRC starter pack with scope, risk register, control map and evidence plan.', 'Risk quality, control mapping, evidence review and executive report.', ['Write decision-useful risk statements.', 'Distinguish existence from effectiveness.', 'Make ownership visible.'], 'Preparation for GRC, security-risk and assurance roles.'),
+  'iso-27001-implementation-readiness': seed('Teams preparing an information-security management system for implementation and readiness.', 'Organisational process and security familiarity are useful. No certification or audit result is guaranteed.', 'Six to eight hours for scope, risk, controls and evidence.', 'Laptop and synthetic ISMS documents, asset lists and evidence.', ['Define ISMS scope and interested parties.', 'Connect risk treatment to evidence.', 'Prepare a realistic readiness backlog.'], [
+    { title: 'Scope and context', focus: 'Organisation, boundaries, assets and leadership responsibilities.', laboratory: 'Draft an ISMS scope.' },
+    { title: 'Risk assessment and treatment', focus: 'Method, owners, treatment and statement of applicability.', laboratory: 'Assess three synthetic risks.' },
+    { title: 'Control operation and evidence', focus: 'Policies, procedures, technical measures and records.', laboratory: 'Build an evidence matrix.' },
+    { title: 'Readiness and improvement', focus: 'Internal review, corrective action and management review.', laboratory: 'Deliver a readiness-gap report.' },
+  ], 'Prepare an ISO/IEC 27001 implementation-readiness pack, clearly separating education from certification.', 'Scope review, risk treatment, evidence matrix and readiness presentation.', ['Describe an ISMS.', 'Connect risk treatment to evidence.', 'Identify gaps without claiming certification.'], 'Preparation for ISMS coordination, security governance and audit-support roles.'),
+  'cybersecurity-risk-management': seed('Managers and practitioners making repeatable cyber-risk decisions.', 'General business and security literacy is sufficient.', 'Six to eight hours for workshops, prioritisation and reporting.', 'Laptop and synthetic business services, assets and scenarios.', ['Frame cyber risk around outcomes.', 'Prioritise treatment transparently.', 'Track decisions, owners and residual risk.'], [
+    { title: 'Business context and assets', focus: 'Critical services, dependencies, impact and appetite.', laboratory: 'Map a fictional business service.' },
+    { title: 'Threat and vulnerability analysis', focus: 'Scenarios, weakness, likelihood, uncertainty and evidence.', laboratory: 'Create a scenario risk assessment.' },
+    { title: 'Treatment choices', focus: 'Reduce, transfer, avoid, accept, compensate and sequence.', laboratory: 'Compare treatment options.' },
+    { title: 'Governance and reporting', focus: 'Ownership, measures, review and escalation.', laboratory: 'Prepare a risk decision record.' },
+  ], 'Deliver a cyber-risk assessment and treatment roadmap with decision ownership.', 'Risk statements, prioritisation, treatment plan and executive communication.', ['Make assumptions explicit.', 'Choose feasible treatment.', 'Track review and remediation.'], 'Preparation for cyber-risk, security management, GRC and resilience roles.'),
+  'data-protection-privacy-security': seed('Security, privacy and product teams translating data-protection requirements into controls.', 'Basic information-security and data-lifecycle knowledge is recommended; legal advice is outside scope.', 'Six to eight hours for data mapping, controls and privacy-risk exercises.', 'Laptop and synthetic data flows, processing records and system designs.', ['Map personal-data flows and access.', 'Connect privacy principles to security.', 'Identify when specialist legal advice is required.'], [
+    { title: 'Data inventory and lifecycle', focus: 'Collection, use, storage, sharing, retention and deletion.', laboratory: 'Map a fictional customer-data flow.' },
+    { title: 'Access and protection controls', focus: 'Least privilege, encryption, minimisation, logs and backup.', laboratory: 'Design sensitive-store controls.' },
+    { title: 'Rights, incidents and suppliers', focus: 'Requests, breach response, processors and transfers.', laboratory: 'Plan a synthetic incident workflow.' },
+    { title: 'Privacy engineering and review', focus: 'Design decisions, testing, records and improvement.', laboratory: 'Deliver a privacy-security memo.' },
+  ], 'Create a privacy-aware security control plan for a fictional service.', 'Data mapping, control rationale, incident exercise and review memo.', ['Connect data flows to controls.', 'Avoid unsupported legal conclusions.', 'Build evidence for decisions.'], 'Preparation for privacy engineering, data protection, GRC and security architecture roles.'),
+  'digital-financial-fraud-cybercrime-intelligence': seed('Analysts studying digital financial-fraud patterns and defensive intelligence.', 'Security, investigation or financial-operations literacy is useful. Exercises use fictional data.', 'Six to eight hours for scenario analysis and reporting.', 'Laptop and synthetic transaction, identity and case datasets.', ['Recognise indicators without treating a signal as proof.', 'Separate intelligence, investigation and payment decisions.', 'Produce proportionate recommendations.'], [
+    { title: 'Fraud scenarios and controls', focus: 'Account takeover, social engineering, beneficiary and transaction abuse.', laboratory: 'Map a fictional fraud scenario.' },
+    { title: 'Evidence and intelligence', focus: 'Identity, device, transaction, behavioural and external signals.', laboratory: 'Correlate synthetic evidence with confidence.' },
+    { title: 'Risk review and intervention', focus: 'Holds, step-up checks, human review and audit.', laboratory: 'Decide which transactions require review.' },
+    { title: 'Reporting and lessons learned', focus: 'Cases, control gaps, trends and remediation.', laboratory: 'Deliver a fraud-intelligence briefing.' },
+  ], 'Analyse a fictional fraud case series and produce a control-improvement brief without automated payment decisions.', 'Case analysis, evidence, intervention rationale and briefing.', ['Use cautious indicator language.', 'Connect intelligence to controls.', 'Preserve human accountability.'], 'Preparation for fraud analysis, financial security and cybercrime-intelligence roles.'),
+  'third-party-supply-chain-security': seed('Procurement, security and risk teams assessing supplier dependencies.', 'Business-risk and security fundamentals are recommended.', 'Six to eight hours for mapping, due diligence and remediation.', 'Laptop and synthetic supplier questionnaires, contracts and dependencies.', ['Identify material dependencies.', 'Ask evidence-based questions.', 'Manage exceptions, incidents and exit considerations.'], [
+    { title: 'Dependency and criticality mapping', focus: 'Services, data, access, concentration and business impact.', laboratory: 'Map suppliers for a fictional service.' },
+    { title: 'Due diligence and evidence', focus: 'Controls, assurance reports, contracts and limitations.', laboratory: 'Evaluate a supplier evidence pack.' },
+    { title: 'Ongoing oversight', focus: 'Change, vulnerability notices, access reviews and performance.', laboratory: 'Design a review cadence.' },
+    { title: 'Incident and exit planning', focus: 'Notification, containment, continuity and substitution.', laboratory: 'Write a supplier incident playbook.' },
+  ], 'Produce a third-party risk register and oversight plan for critical suppliers.', 'Criticality map, evidence review, oversight and incident exercise.', ['Identify supplier risks.', 'Evaluate evidence carefully.', 'Plan oversight and exit options.'], 'Preparation for third-party risk, procurement assurance, GRC and resilience roles.'),
+  'business-continuity-cyber-resilience': seed('Business, technology and security teams preparing for cyber disruption.', 'Basic business-process and technology knowledge is recommended.', 'Six to eight hours for dependency, recovery and exercise design.', 'Laptop and synthetic service, dependency and recovery data.', ['Connect services to technology dependencies.', 'Set recovery priorities and assumptions.', 'Design exercises that produce improvements.'], [
+    { title: 'Critical services and dependencies', focus: 'Impact, time sensitivity, suppliers, people, data and technology.', laboratory: 'Build a dependency map.' },
+    { title: 'Recovery strategy', focus: 'RTO, RPO, workarounds, backups and restoration order.', laboratory: 'Choose a recovery sequence.' },
+    { title: 'Cyber incident continuity', focus: 'Containment, communications, decisions and evidence.', laboratory: 'Run a tabletop scenario.' },
+    { title: 'Exercise and improvement', focus: 'Objectives, observations, actions and retest.', laboratory: 'Write an improvement plan.' },
+  ], 'Design and exercise a cyber-resilience plan linked to business priorities.', 'Dependency map, tabletop, recovery rationale and improvement plan.', ['Prioritise recovery by consequence.', 'Balance containment and continuity.', 'Turn exercises into owned actions.'], 'Preparation for resilience, continuity, incident coordination and technology-risk roles.'),
+  'cybersecurity-for-non-technical-professionals': seed('Leaders and professionals making decisions about information, suppliers and digital services.', 'No technical background is required.', 'Four to six hours of scenarios, discussion and action planning.', 'Laptop or mobile device and scenario materials.', ['Recognise common cyber-risk patterns.', 'Improve account, data and supplier practices.', 'Escalate concerns with useful context.'], [
+    { title: 'How digital risk reaches business', focus: 'Accounts, data, suppliers, devices and human decisions.', laboratory: 'Map risk in a fictional workday.' },
+    { title: 'Phishing and social engineering', focus: 'Signals, verification, reporting and impersonation.', laboratory: 'Assess synthetic messages.' },
+    { title: 'Access, data and devices', focus: 'MFA, sharing, updates, travel and remote work.', laboratory: 'Improve fictional team practices.' },
+    { title: 'Incident decisions', focus: 'First actions, escalation, communication and learning.', laboratory: 'Run a short tabletop.' },
+  ], 'Create a practical cyber-risk action plan and practise a social-engineering response.', 'Scenario decisions, action plan and tabletop participation.', ['Ask better risk questions.', 'Use safer information practices.', 'Escalate suspicious events accurately.'], 'Useful for managers, founders, operations, finance, HR and procurement roles.'),
+  'python-for-cybersecurity-automation': seed('Beginners and security practitioners learning Python for safe, repeatable automation.', 'No advanced programming background is required; basic computer literacy is essential.', 'Eight to ten hours across the eight-week programme.', 'Laptop, Python 3, code editor, terminal and synthetic files/logs.', ['Write readable Python for security tasks.', 'Handle files, structured data and logs safely.', 'Test and document automation tools.'], [
+    { title: 'Python foundations', focus: 'Types, control flow, functions, modules and errors.', laboratory: 'Build a safe log summariser.' },
+    { title: 'Files, data and validation', focus: 'CSV/JSON, paths, parsing and defensive input handling.', laboratory: 'Normalise a synthetic asset inventory.' },
+    { title: 'Security automation patterns', focus: 'HTTP clients, hashes, subprocess boundaries and rate limits.', laboratory: 'Create a bounded indicator utility.' },
+    { title: 'Testing and portfolio project', focus: 'Unit tests, documentation, packaging and review.', laboratory: 'Deliver a tested automation project.' },
+  ], 'Build a documented Python utility that processes synthetic security data with validation and tests.', 'Weekly coding, review, tests and portfolio demonstration.', ['Read and improve small scripts.', 'Build automation that fails safely.', 'Explain assumptions and limits.'], 'Preparation for security automation, SOC tooling, junior development and technical-support roles.'),
+  'secure-software-development': seed('Developers and engineering leads embedding security into the software lifecycle.', 'Programming, version control and basic web or service development are required.', 'Eight to ten hours for design review, coding and security testing.', 'Laptop, version-controlled codebase and approved local testing tools.', ['Translate threats into secure design.', 'Use validation, access, secrets and dependency practices.', 'Make review and remediation part of delivery.'], [
+    { title: 'Secure design and threat modelling', focus: 'Assets, trust boundaries, misuse cases and requirements.', laboratory: 'Threat-model a fictional service.' },
+    { title: 'Implementation controls', focus: 'Validation, encoding, authentication, authorisation and errors.', laboratory: 'Fix controlled weaknesses.' },
+    { title: 'Dependencies and delivery', focus: 'Secrets, third parties, review, testing and pipeline gates.', laboratory: 'Create a secure-release checklist.' },
+    { title: 'Verification and response', focus: 'Security tests, logging, vulnerability handling and lessons.', laboratory: 'Deliver a remediation and regression pack.' },
+  ], 'Secure a fictional service from design through release and document residual risks.', 'Threat model, secure coding, review evidence and release briefing.', ['Make requirements actionable.', 'Recognise implementation weaknesses.', 'Create evidence for handover.'], 'Preparation for secure software, application security and product-security roles.'),
+  'application-security-secure-code-review': seed('Developers and application-security practitioners performing structured code review.', 'Programming and version-control experience are required.', 'Six to eight hours for review, validation and remediation.', 'Laptop, code editor, training repository and approved static tools.', ['Review code against a threat model.', 'Validate findings and avoid speculation.', 'Write fixes and regression tests.'], [
+    { title: 'Review scope and data flow', focus: 'Entry points, sensitive data, trust boundaries and requirements.', laboratory: 'Map a training service.' },
+    { title: 'Input, identity and authorisation', focus: 'Validation, injection, sessions, access and privilege.', laboratory: 'Find and validate controlled weaknesses.' },
+    { title: 'Secrets and dependencies', focus: 'Credentials, libraries, configuration and supply chain.', laboratory: 'Review a dependency and secret change.' },
+    { title: 'Finding quality and regression', focus: 'Reproduction, impact, remediation and tests.', laboratory: 'Deliver a report with regression cases.' },
+  ], 'Complete a secure code review with validated findings, fixes and regression tests.', 'Review accuracy, finding quality, remediation and report.', ['Review security-sensitive code.', 'Prioritise without exaggeration.', 'Collaborate on verification.'], 'Preparation for application security, secure development and code-review roles.'),
+  'mobile-application-security': seed('Developers, testers and analysts assessing Android and iOS application risks.', 'Web/application security and mobile-development concepts are recommended.', 'Seven to nine hours for architecture, storage and testing.', 'Laptop, approved emulator or training app and local test data.', ['Assess mobile trust boundaries and flows.', 'Review authentication, storage, transport and platform controls.', 'Write remediation and retest guidance.'], [
+    { title: 'Mobile architecture and attack surface', focus: 'Client, API, platform, permissions, deep links and updates.', laboratory: 'Map a fictional mobile app.' },
+    { title: 'Data and identity controls', focus: 'Storage, tokens, authentication, authorisation and privacy.', laboratory: 'Review a synthetic data flow.' },
+    { title: 'Transport and runtime testing', focus: 'Network controls, configuration, tampering and logging.', laboratory: 'Test an authorised training app.' },
+    { title: 'Reporting and remediation', focus: 'Risk, platform fixes, regression and release gates.', laboratory: 'Deliver a mobile assessment.' },
+  ], 'Assess a fictional mobile application and API and produce a release-verification plan.', 'Architecture map, controlled tests, findings and retest plan.', ['Identify mobile attack surfaces.', 'Protect client, platform and API boundaries.', 'Communicate testable fixes.'], 'Preparation for mobile security, application security and product-security roles.'),
+  'hardware-embedded-systems-security': seed('Engineers and practitioners learning firmware and embedded-device security foundations.', 'Programming, electronics or systems knowledge is recommended. Exercises use simulators or approved devices.', 'Seven to nine hours for architecture, firmware and lifecycle exercises.', 'Laptop and approved emulator or training hardware; no operational devices.', ['Map hardware, firmware, interface and update boundaries.', 'Identify embedded attack surfaces.', 'Design secure update, key and recovery controls.'], [
+    { title: 'Embedded attack surface', focus: 'Boot, firmware, debug, sensors, communications and physical access.', laboratory: 'Map a fictional device.' },
+    { title: 'Firmware and identity', focus: 'Secure boot, device identity, keys, storage and diagnostics.', laboratory: 'Review a synthetic boot design.' },
+    { title: 'Updates and supply chain', focus: 'Signing, rollback, manufacturing and vulnerability response.', laboratory: 'Design an update lifecycle.' },
+    { title: 'Resilience and verification', focus: 'Failure modes, recovery, testing and maintenance.', laboratory: 'Prepare a device-security test plan.' },
+  ], 'Create a security architecture and lifecycle plan for a fictional embedded device.', 'Threat map, architecture review, update design and verification plan.', ['Identify device trust boundaries.', 'Design update and key controls.', 'Recognise when specialist testing is required.'], 'Preparation for embedded security, product security, hardware assurance and IoT roles.'),
+};
+
+function defaultDelivery(programme: Programme) {
+  return programme.status === 'research'
+    ? 'Research-led remote seminars, supervised reading, technical exercises and a documented research output.'
+    : 'Remote live instruction, guided laboratory work, written feedback and a documented practical project.';
 }
+
+function defaultCertification(programme: Programme) {
+  return programme.status === 'research'
+    ? 'A research participation or completion record may be issued for approved work. This is not a peer-reviewed publication or external qualification.'
+    : 'Learners who meet the published attendance and assessment requirements may receive a LionSec Hub certificate of completion. No external accreditation is implied.';
+}
+
+export function detailsFor(programme: Programme): AcademyProgrammeDetails {
+  const selected = profiles[programme.id];
+  if (!selected) throw new Error(`Missing editorial curriculum profile for ${programme.id}`);
+  return {
+    ...selected,
+    curriculumOverview: programme.description,
+    facultyContext:
+      'Adeboye Alade provides curriculum and training leadership for LionSec Hub. Cohort teaching arrangements are communicated with each confirmed cohort.',
+    delivery: selected.delivery ?? defaultDelivery(programme),
+    certification: selected.certification ?? defaultCertification(programme),
+    faqs: [...(selected.faqs ?? []), ...standardFaqs],
+  };
+}
+
+export const programmeProfileCount = Object.keys(profiles).length;

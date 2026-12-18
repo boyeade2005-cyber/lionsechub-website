@@ -27,7 +27,7 @@ export const january2027Campaign = {
   ],
   earlyBird: {
     enabled: false,
-    label: 'Early-bird pricing is not active; the approved invoice confirms the amount payable.',
+    label: 'The invoice confirms the amount payable.',
   },
 } as const;
 

@@ -1,7 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Corporate from '../../../layouts/Corporate.astro';
-import heritage from '../../../content/heritage.json';
 import Hero from '../../../components/Hero.astro';
 import CountryCurrency from '../../../components/academy/CountryCurrency.astro';
 import ProgrammeCard from '../../../components/academy/ProgrammeCard.astro';
@@ -14,7 +13,6 @@ export const getStaticPaths = (() =>
     props: { programme },
   }))) satisfies GetStaticPaths;
 const { programme } = Astro.props;
-const curriculum = (heritage.curricula as Record<string, string>)[programme.id];
 const details = detailsFor(programme);
 const january2027Confirmed =
   programme.status === 'available' &&
@@ -55,36 +53,55 @@ const january2027Confirmed =
           <p>{details.entryRequirements}</p>
         </article>
         <article>
-          <h3>Faculty context</h3>
-          <p>{details.facultyContext}</p>
+          <h3>Recommended commitment</h3>
+          <p>{details.weeklyCommitment}</p>
+        </article>
+        <article>
+          <h3>Required equipment</h3>
+          <p>{details.equipment}</p>
         </article>
       </div>
     </section>
-    {
-      curriculum ? (
-        <section class="heritage-curriculum">
-          <>
-            <h2>Curriculum and practical outcomes</h2>
-            <div set:html={curriculum} />
-          </>
-        </section>
-      ) : (
-        <section>
-          <>
-            <h2>Curriculum</h2>
-            <p>{details.curriculumOverview}</p>
-            <p>A detailed syllabus is pending academic review or publication.</p>
-          </>
-        </section>
-      )
-    }
+    <section class="heritage-curriculum" aria-labelledby="curriculum-heading">
+      <h2 id="curriculum-heading">Curriculum and practical outcomes</h2>
+      <p class="lede">{details.audience}</p>
+      <h3>Learning objectives</h3>
+      <ul>{details.learningObjectives.map((objective) => <li>{objective}</li>)}</ul>
+      <div class="heritage-grid">
+        {details.modules.map((module, index) => (
+          <article class="heritage-card">
+            <span class="eyebrow">Module {String(index + 1).padStart(2, '0')}</span>
+            <h3>{module.title}</h3>
+            <p>{module.focus}</p>
+            <strong>Laboratory activity</strong>
+            <p>{module.laboratory}</p>
+          </article>
+        ))}
+      </div>
+      <div class="heritage-grid">
+        <article class="heritage-card"><h3>Practical project</h3><p>{details.practicalProject}</p></article>
+        <article class="heritage-card"><h3>Assessment approach</h3><p>{details.assessment}</p></article>
+        <article class="heritage-card"><h3>Expected learning outcomes</h3><ul>{details.outcomes.map((outcome) => <li>{outcome}</li>)}</ul></article>
+        <article class="heritage-card"><h3>Potential career pathways</h3><p>{details.careerPathways}</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="certification-heading">
+      <h2 id="certification-heading">Certification and enrolment</h2>
+      <p>{details.certification}</p>
+      <p>Tuition, payment plans and country availability are shown above. The final payable amount is confirmed before any payment is requested.</p>
+    </section>
+    <section aria-labelledby="programme-faq-heading">
+      <h2 id="programme-faq-heading">Frequently asked questions</h2>
+      <div class="heritage-curriculum">
+        {details.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+      </div>
+    </section>
     <section>
       <h2>Next steps</h2>
       {
         programme.id === 'cybersecurity-technical-fast-track' && (
           <p>
-            Prior IT, Linux and networking knowledge is verified through the
-            admissions skills assessment.
+            Prior IT, Linux and networking knowledge is recommended for this accelerated programme. A short skills check may identify topics to revise before classes begin.
           </p>
         )
       }
@@ -96,7 +113,7 @@ const january2027Confirmed =
             </a>
           </li>
         )}
-        {programme.status !== 'available' && <li><a href="/academy/admissions">Admissions guidance</a></li>}<li>
+        {programme.status !== 'available' && <li><a href="/academy/admissions">Programme enquiry</a></li>}<li>
           <a href="/academy/tuition">Tuition policy</a>
         </li>{
           Object.hasOwn(plans, programme.id) && (

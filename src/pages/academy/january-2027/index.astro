@@ -14,8 +14,14 @@ import {
 
 const campaign = january2027Campaign;
 const selectedProgrammes = campaignProgrammes(campaign);
-const phase = campaignPhase(campaign);
+const configuredPhase = campaignPhase(campaign);
+const phase = !campaign.earlyBird.enabled && configuredPhase === 'early_bird' ? 'standard' : configuredPhase;
 const registrationOpen = campaignRegistrationOpen(campaign);
+const countdownTarget = phase === 'before_open'
+  ? campaign.registrationOpensAt
+  : phase === 'early_bird' && campaign.earlyBird.enabled
+    ? campaign.earlyBirdClosesAt
+    : campaign.registrationClosesAt;
 const description =
   'Register for the LionSec Academy January 2027 intake across cybersecurity, AI security, cloud security, ISO readiness and secure engineering.';
 const pageUrl = new URL('/academy/january-2027', Astro.site ?? Astro.url).href;
@@ -59,13 +65,7 @@ const courseSchema = selectedProgrammes.map((programme) => ({
                 ? 'Classes are in session'
                 : 'Registration has closed'}
       </strong>
-      <span data-campaign-countdown data-countdown-target={
-        phase === 'before_open'
-          ? campaign.registrationOpensAt
-          : phase === 'early_bird'
-            ? campaign.earlyBirdClosesAt
-            : campaign.registrationClosesAt
-      }>
+      <span data-campaign-countdown data-countdown-target={countdownTarget}>
         Calculating campaign timing…
       </span>
     </div>
@@ -77,11 +77,11 @@ const courseSchema = selectedProgrammes.map((programme) => ({
       <h2 id="campaign-timeline-title">A clear route from registration to class.</h2>
       <div class="campaign-timeline-grid">
         <article><span>01</span><h3>Registration opens</h3><p>{campaignDeadlineCopy(campaign.registrationOpensAt)}</p></article>
-        <article><span>02</span><h3>Early bird closes</h3><p>{campaignDeadlineCopy(campaign.earlyBirdClosesAt)}</p><small>{campaign.earlyBird.label}</small></article>
-        <article><span>03</span><h3>Standard registration closes</h3><p>{campaignDeadlineCopy(campaign.registrationClosesAt)}</p></article>
-        <article><span>04</span><h3>Classes commence</h3><p>{campaignDeadlineCopy(campaign.classesCommenceAt)}</p></article>
+        {campaign.earlyBird.enabled && <article><span>02</span><h3>Early bird closes</h3><p>{campaignDeadlineCopy(campaign.earlyBirdClosesAt)}</p><small>{campaign.earlyBird.label}</small></article>}
+        <article><span>{campaign.earlyBird.enabled ? '03' : '02'}</span><h3>Standard registration closes</h3><p>{campaignDeadlineCopy(campaign.registrationClosesAt)}</p></article>
+        <article><span>{campaign.earlyBird.enabled ? '04' : '03'}</span><h3>Classes commence</h3><p>{campaignDeadlineCopy(campaign.classesCommenceAt)}</p></article>
       </div>
-      <p class="campaign-international-note" data-campaign-local-time>
+      <p class="campaign-international-note" data-campaign-local-time data-registration-opens={campaign.registrationOpensAt} data-registration-closes={campaign.registrationClosesAt}>
         Times are published in Africa/Lagos (WAT, UTC+1). Your browser can show local equivalents below.
       </p>
     </div>
@@ -91,7 +91,7 @@ const courseSchema = selectedProgrammes.map((programme) => ({
     <div class="shell">
       <p class="eyebrow">Confirmed for this intake</p>
       <h2 id="campaign-programmes-title">Choose the capability you want to carry forward.</h2>
-      <p class="lede">The campaign list is explicit and configurable. It does not activate programmes that have not been confirmed for this intake.</p>
+      <p class="lede">These programmes are confirmed for the January intake. Each programme page explains its learning objectives, practical work and enrolment route.</p>
       <div class="campaign-programme-grid">
         {selectedProgrammes.map((programme) => (
           <article class="campaign-programme-card">
@@ -99,7 +99,7 @@ const courseSchema = selectedProgrammes.map((programme) => ({
             <h3>{programme.title}</h3>
             <p>{programme.description}</p>
             <strong>{formatMoney(programme.baseMinor, 'NGN')}</strong>
-            <small>{programme.weeks} weeks · NGN guidance; approved invoice confirms final terms</small>
+            <small>{programme.weeks} weeks · published NGN tuition; the final invoice confirms settlement terms</small>
             <a class="text-link" href={'/academy/january-2027/register?programme=' + programme.id}>Register for this programme →</a>
           </article>
         ))}
@@ -112,10 +112,10 @@ const courseSchema = selectedProgrammes.map((programme) => ({
       <div>
         <p class="eyebrow">Express registration</p>
         <h2 id="registration-title">Start with a registration reference.</h2>
-        <p class="lede">No account is required. Submit your details, review the tuition guidance and payment plan, then receive instructions for an approved invoice.</p>
+        <p class="lede">No account is required. Submit your details and review the tuition guidance and payment plan. The confirmation page explains the next step without treating an enquiry as payment or enrolment.</p>
         <ul class="campaign-assurance-list">
-          <li>Registration received acknowledgement sent automatically when email is configured.</li>
-          <li>Manual transfer instructions are shown only for an applicable registration and approved invoice.</li>
+          <li>You receive an acknowledgement after the submission service accepts your details.</li>
+          <li>Payment instructions are shown only when a genuine invoice and applicable settlement details are available.</li>
           <li>Receipt screenshots never grant access; a finance operator must confirm bank credit.</li>
         </ul>
       </div>
@@ -166,7 +166,11 @@ const courseSchema = selectedProgrammes.map((programme) => ({
   tick();
   window.setInterval(tick, 1000);
   if (localNote) {
-    localNote.textContent = `Your browser time: registration opens ${formatter.format(new Date('${campaign.registrationOpensAt}'))}; standard registration closes ${formatter.format(new Date('${campaign.registrationClosesAt}'))}. Published campaign time is Africa/Lagos (WAT, UTC+1).`;
+    const registrationOpens = new Date(localNote.dataset.registrationOpens ?? '');
+    const registrationCloses = new Date(localNote.dataset.registrationCloses ?? '');
+    if (!Number.isNaN(registrationOpens.valueOf()) && !Number.isNaN(registrationCloses.valueOf())) {
+      localNote.textContent = `Your browser time: registration opens ${formatter.format(registrationOpens)}; standard registration closes ${formatter.format(registrationCloses)}. Published campaign time is Africa/Lagos (WAT, UTC+1).`;
+    }
   }
   if (state && document.documentElement.lang === 'ar') state.dir = 'rtl';
 </script>

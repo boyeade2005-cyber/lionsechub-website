@@ -86,7 +86,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
     );
     if (plan.value === 'Request a custom schedule') {
       const item = document.createElement('li');
-      item.textContent = 'Admissions will confirm an approved schedule before payment.';
+      item.textContent = 'The Academy team will confirm the schedule before payment.';
       planReview.append(item);
     }
     if (quote && !quote.eligible) button.disabled = true;
@@ -114,12 +114,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
     .then(async (config: { admissions?: boolean; siteKey?: string | null }) => {
       if (!config.admissions || !config.siteKey) {
         status.textContent =
-          'Registration enquiry is ready. Payment is not verified or collected on this form.';
+          'Enquiry mode is ready. No payment is due at this stage.';
+        button.textContent = 'Send my enquiry';
         button.disabled = false;
         return;
       }
       formspreeMode = false;
       button.disabled = true;
+      button.textContent = 'Complete registration';
       if (!window.turnstile)
         await new Promise<void>((resolve, reject) => {
           const script = document.createElement('script');
@@ -152,7 +154,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
       formspreeMode = true;
       button.disabled = false;
       status.textContent =
-        'Registration enquiry is ready. Payment is not verified or collected on this form.';
+        'Enquiry mode is ready. No payment is due at this stage.';
+      button.textContent = 'Send my enquiry';
     });
 
   form.addEventListener('submit', async (event) => {
@@ -178,7 +181,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
         await submitToFormspree(formData);
         completedSubmission = identity;
         status.innerHTML =
-          '<strong>Registration enquiry received.</strong> Your programme, country and payment plan were sent successfully. Payment has not been verified and course access has not been granted. LionSec Hub will respond by email.';
+          '<strong>Thank you for your interest in LionSec Hub Academy.</strong> We have received your enquiry and will contact you with programme availability and the next steps. No payment is due at this stage.';
       } else {
         const payload = {
           ...values,
@@ -222,7 +225,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
           ? 'Please leave the hidden verification field empty and retry.'
           : error instanceof Error && error.message === 'registration_closed'
             ? 'January 2027 registration is closed.'
-            : 'Registration could not be sent. No payment is due. Please retry or contact admissions.';
+            : 'We could not send your registration. No payment is due. Please check your details and retry, or send an enquiry through the Academy contact route.';
       button.disabled = false;
     } finally {
       busy = false;

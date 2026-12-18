@@ -11,7 +11,7 @@ const open = campaignRegistrationOpen(january2027Campaign);
     <Breadcrumbs current="Register" parent={{ href: '/academy/january-2027', label: 'January 2027 intake' }} />
     <p class="eyebrow">LionSec Academy · January 2027</p>
     <h1>{open ? 'Register without creating an account.' : 'January 2027 registration'}</h1>
-    <p class="lede">{open ? 'Complete the guest registration below. Your registration is accepted for payment review and the next step is shown after a valid registration reference.' : 'This intake is no longer accepting registrations. Contact admissions for the next confirmed campaign.'}</p>
+    <p class="lede">{open ? 'Complete the guest registration below. No account is required. We will acknowledge your submission and show the next step only when the registration service confirms it.' : 'This intake is no longer accepting registrations. Send an enquiry for the next confirmed campaign.'}</p>
   </header>
   <div class="shell content-stack">
     {open ? <CampaignRegistrationForm /> : <p class="campaign-closed-note">Registration is closed. No payment is due.</p>}
