@@ -1,0 +1,207 @@
+---
+import Corporate from '../layouts/Corporate.astro';
+import Hero from '../components/Hero.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import EnterpriseCTA from '../components/enterprise/EnterpriseCTA.astro';
+import engineering from '../assets/global/workshop.jpg';
+import IntroductionVideo from '../components/IntroductionVideo.astro';
+import DeliveryGlobe from '../components/visuals/DeliveryGlobe.astro';
+import { navigation } from '../content/site';
+import { programmes } from '../data/academy';
+import CampaignAnnouncement from '../components/academy/CampaignAnnouncement.astro';
+import { campaignRegistrationOpen, january2027Campaign } from '../data/campaigns';
+const availableProgrammes = programmes.filter(({ status }) => status === 'available').length;
+const januaryRegistrationOpen = campaignRegistrationOpen(january2027Campaign);
+const intro =
+  'LionSec Hub is an independent cybersecurity and advanced security engineering practice working across cyber defence, AI security, quantum-safe resilience, secure digital infrastructure and applied research. We support authorized security engagements and collaborate with organizations addressing complex digital trust challenges internationally.';
+---
+
+<Corporate title="Engineering Security Beyond the Known" description={intro}>
+  <section class="home-hero with-atmosphere" id="home">
+    <div class="shell hero-grid">
+      <Hero
+        title="Engineering Security Beyond the Known."
+        label="Global cybersecurity & advanced technology"
+        description={intro}
+      >
+        <div class="actions">
+          <a class="button primary" href="/proposal">Request a Proposal</a><a
+            class="button"
+            href="/services">Explore Our Capabilities</a
+          >
+        </div>
+      </Hero>
+      <figure class="hero-image">
+        <ResponsiveImage
+          src={engineering}
+          alt="Engineers collaborating around industrial equipment"
+          priority
+        /><figcaption class="hero-caption">
+          Engineering for consequential systems<span
+            >Cyber defence · AI assurance · Cryptographic resilience</span
+          >
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <CampaignAnnouncement />
+  <section class="campaign-home-section gateway-section" aria-labelledby="january-intake-title">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">LionSec Academy · January 2027</p>
+        <h2 id="january-intake-title">Start the year with capability you can demonstrate.</h2>
+        <p class="lede">A confirmed selection of professional programmes, with clear dates and guest registration. No artificial enrolment claims and no payment request on the registration form.</p>
+        <div class="actions"><a class="button primary" href="/academy/january-2027">View January 2027 intake</a>{januaryRegistrationOpen ? <a href="/academy/january-2027/register">Register without an account →</a> : <a href="/academy/january-2027">Review intake status →</a>}</div>
+      </div>
+      <div class="campaign-home-panel">
+        <span class="campaign-home-panel-number">01</span>
+        <strong>Monday · 11 January 2027</strong>
+        <span>Classes commence · Africa/Lagos</span>
+        <small>Early-bird incentives remain disabled pending founder approval.</small>
+      </div>
+    </div>
+  </section>
+  <section class="gateway-section home-capabilities" id="capabilities">
+    <div class="shell">
+      <p class="eyebrow">Flagship capabilities</p>
+      <h2>Security engineering for systems that carry consequence.</h2>
+      <div class="home-capability-grid">
+        <a href="/service-cyber-defence"><span>01</span><strong>Advanced cyber defence</strong><em>Detection, response and recovery priorities shaped by evidence.</em></a>
+        <a href="/industry-energy"><span>02</span><strong>Critical infrastructure</strong><em>Resilience across operational technology, continuity and safety.</em></a>
+        <a href="/service-financial-intelligence"><span>03</span><strong>Financial security engineering</strong><em>Transaction integrity, identity controls and compromise resilience.</em></a>
+        <a href="/service-secure-engineering"><span>04</span><strong>Secure digital infrastructure</strong><em>Cloud, application and identity boundaries built for change.</em></a>
+        <a href="/service-ai-security"><span>05</span><strong>AI security and assurance</strong><em>Governance, model safeguards and accountable agent workflows.</em></a>
+        <a href="/quantum-security"><span>06</span><strong>Quantum-safe resilience</strong><em>Cryptographic discovery, agility and migration planning.</em></a>
+      </div>
+    </div>
+  </section>
+  <section class="frontier gateway-section" id="quantum">
+    <span id="intelligence"></span>
+    <div class="shell">
+      <p class="eyebrow">Flagship technologies</p>
+      <h2>Protect what comes next.</h2>
+      <div class="frontier-pair">
+        <a class="frontier-link quantum-link" href="/quantum-security"
+          ><strong>Quantum security</strong><span
+            >Plan the transition to quantum-resilient cryptography.</span
+          ><span aria-hidden="true">↗</span></a
+        >
+        <a class="frontier-link agent-link" href="/agentic-ai-security"
+          ><strong>Agentic AI security</strong><span
+            >Engineer identity, policy and approvals around autonomous systems.</span
+          ><span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+  </section>
+  <section class="editorial gateway-section" id="services">
+    <span id="start-here"></span>
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Enterprise engagements</p>
+        <h2>Build resilience where failure matters.</h2>
+        <p class="lede">
+          Scope advisory and engineering work around the systems, risks and
+          decisions that matter to your organization.
+        </p>
+        <a href="/services">Explore enterprise solutions ↗</a>
+      </div>
+      <nav aria-label="Corporate divisions">
+        <ul class="link-list">
+          {
+            navigation
+              .filter(({ href }) => href !== '/services')
+              .map(({ label, href }) => (
+                <li id={href.slice(1)}>
+                  <a href={href}>
+                    {label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </nav>
+      <span id="global"></span><span id="tracks"></span><span id="apply" hidden
+      ></span>
+    </div>
+  </section>
+  <section class="gateway-section">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Engineering demonstration</p><h2>
+          How a cryptographic migration unfolds.
+        </h2>
+      </div>
+      <div>
+        <p class="lede">
+          Inspect discovery, prioritization and transition decisions in a
+          representative enterprise scenario.
+        </p><a class="button" href="/quantum-security/migration#demonstration"
+          >Explore the migration walkthrough</a
+        >
+      </div>
+    </div>
+  </section>
+  <section class="gateway-section frontier">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Global reach. Accountable delivery.</p><h2>
+          Work across borders.<br />Build on evidence.
+        </h2><p>
+          Remote-first engagements begin with authorized scope, measurable
+          deliverables and clear ownership. Our proof-first culture connects
+          engineering work to decisions you can defend.
+        </p><div class="actions">
+          <a class="button" href="/global">Explore global delivery</a><a
+            href="/trust">Delivery principles →</a
+          >
+        </div>
+      </div><DeliveryGlobe />
+    </div>
+  </section>
+  <section class="gateway-section editorial home-pathways" id="pathways">
+    <div class="shell">
+      <p class="eyebrow">Research, technology and learning</p>
+      <h2>Choose the pathway that fits your next decision.</h2>
+      <div class="home-pathway-grid">
+        <a href="/research"><strong>Applied research</strong><span>Reviewed directions in digital trust, quantum resilience and secure infrastructure.</span><b>Explore research ↗</b></a>
+        <a href="/technologies"><strong>Technology initiatives</strong><span>Concepts such as QuantumGuard, AgentShield and CryptoSight, clearly marked as under development.</span><b>View the ecosystem ↗</b></a>
+        <a href="/ventures/montevia"><strong>Montevia</strong><span>A security-first financial technology venture under development, not a live financial service.</span><b>Discover Montevia ↗</b></a>
+        <a href="/academy"><strong>LionSec Academy</strong><span>{programmes.length} programmes, with {availableProgrammes} currently available for applications.</span><b>Explore learning ↗</b></a>
+      </div>
+    </div>
+  </section>
+  <section class="gateway-section editorial">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">People who build security</p><h2>
+          Different paths.<br />Shared purpose.
+        </h2><p>
+          Meet our founder, explore practical education and discover how we
+          connect technical ambition with evidence of capability.
+        </p><div class="actions">
+          <a class="button" href="/leadership">Leadership</a><a href="/academy"
+            >LionSec Academy →</a
+          >
+        </div>
+      </div><IntroductionVideo />
+    </div>
+  </section>
+  <div id="contact"><span id="quote"></span><EnterpriseCTA /></div>
+</Corporate>
+
+<script>
+  const hero = document.querySelector('.with-atmosphere');
+  if (hero && 'IntersectionObserver' in window) {
+    let inView = false;
+    const update = () =>
+      hero.toggleAttribute('data-ambient-active', inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    observer.observe(hero);
+    document.addEventListener('visibilitychange', update);
+  }
+</script>

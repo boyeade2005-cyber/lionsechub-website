@@ -1,0 +1,15 @@
+:root {
+  --ink: #020a13;
+  --surface: #081625;
+  --gold: #ffc857;
+  --muted-gold: #c5a66b;
+  --text: #f2f5f9;
+  --muted: #a8b5c7;
+  --security: #6ee7b7;
+  --paper: #f5f7fa;
+  --paper-ink: #142332;
+  --paper-muted: #405166;
+  --line: #2b3c50;
+  --gutter: clamp(1.15rem, 4.6vw, 5rem);
+  --shell: 83rem;
+}

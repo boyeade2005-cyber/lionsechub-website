@@ -1,0 +1,8 @@
+---
+import type { Page } from '../../content/site';
+const { page } = Astro.props as { page: Page };
+---
+
+<article class="publication">
+  <h3><a href={page.path}>{page.title}</a></h3><p>{page.intro}</p>
+</article>

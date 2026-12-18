@@ -1,0 +1,113 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ResponsiveImage from '../ResponsiveImage.astro';
+import electronics from '../../assets/electronics-lab.jpg';
+---
+
+<div class="quantum-flagship">
+  <header class="quantum-hero">
+    <div class="shell">
+      <Breadcrumbs current="Quantum security" />
+      <div class="quantum-hero-grid">
+        <div>
+          <p class="eyebrow">Flagship discipline · cryptographic resilience</p>
+          <h1>Design trust for a post-quantum world.</h1>
+          <p class="quantum-hero-lede">Quantum risk is a migration problem before it is a hardware problem. Discover where public-key cryptography, data lifetimes, certificates and suppliers meet—and make change repeatable.</p>
+          <div class="actions"><a class="button primary" href="#readiness">Run the readiness assessment</a><a class="button" href="#roadmap">View the 2035 roadmap</a></div>
+        </div>
+        <figure class="quantum-core-visual" data-quantum-visual>
+          <svg viewBox="0 0 520 520" role="img" aria-labelledby="quantum-visual-title quantum-visual-desc">
+            <title id="quantum-visual-title">Illustrative cryogenic quantum system</title>
+            <desc id="quantum-visual-desc">A static editorial visualization of concentric cryogenic layers and a central quantum state. It is not a photograph or a hardware claim.</desc>
+            <circle class="quantum-ring quantum-ring-outer" cx="260" cy="260" r="214" /><circle class="quantum-ring quantum-ring-mid" cx="260" cy="260" r="156" /><circle class="quantum-ring quantum-ring-inner" cx="260" cy="260" r="92" /><circle class="quantum-state" cx="260" cy="260" r="25" /><path class="quantum-axis" d="M260 30V490M30 260H490" /><g class="quantum-particles"><circle cx="128" cy="122" r="5" /><circle cx="388" cy="146" r="4" /><circle cx="142" cy="382" r="4" /><circle cx="402" cy="366" r="5" /></g>
+            <text x="260" y="248" text-anchor="middle">STATE</text><text x="260" y="275" text-anchor="middle">CONTROL</text>
+          </svg>
+          <figcaption>Original static/WebGL-ready illustration · editorial concept, not a LionSec facility or research result.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <section class="quantum-threat gateway-section" id="threat" aria-labelledby="quantum-threat-title">
+    <div class="shell quantum-split">
+      <div><p class="eyebrow">Why organisations should care</p><h2 id="quantum-threat-title">Harvest now. Decrypt later.</h2><p class="lede">Encrypted traffic and stored data can be collected today even when a capable quantum computer is not available today. The exposure is shaped by confidentiality lifetime, public-key dependencies and how long a replacement takes.</p><p>This is not a prediction of a deployment date. It is a reason to inventory, prioritize, test and govern the transition while systems still have room to change.</p></div>
+      <div><figure class="quantum-editorial-image"><ResponsiveImage src={electronics} alt="Technician examining electronics at a laboratory workbench" /><figcaption>Editorial laboratory image · the photograph does not depict LionSec-owned infrastructure.</figcaption></figure><div class="quantum-timeline" aria-label="Harvest now decrypt later sequence"><div><span>01</span><strong>Capture</strong><small>Encrypted information is retained by an adversary.</small></div><div><span>02</span><strong>Wait</strong><small>Data remains valuable across a long confidentiality horizon.</small></div><div><span>03</span><strong>Transition</strong><small>Migration must complete before future decryption becomes practical.</small></div></div></div>
+    </div>
+  </section>
+
+  <section class="editorial gateway-section" aria-labelledby="quantum-architecture-title">
+    <div class="shell">
+      <div class="section-heading"><p class="eyebrow">Cryptographic dependency map</p><h2 id="quantum-architecture-title">Find the trust boundaries before changing the primitive.</h2></div>
+      <div class="quantum-dependency-diagram" role="img" aria-label="Data, protocols, cryptographic libraries, certificates and suppliers connected by a migration control plane">
+        <div><span>Long-lived data</span><b>→</b><span>Protocols</span><b>→</b><span>Libraries</span><b>→</b><span>Certificates</span><b>→</b><span>Suppliers</span></div>
+        <strong>Cryptographic inventory + policy + evidence</strong>
+        <small>Migration control plane · owner · profile · test · rollback</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="gateway-section" aria-labelledby="sector-title">
+    <div class="shell">
+      <p class="eyebrow">Interactive sector explorer</p><h2 id="sector-title">The same cryptographic question has different operational consequences.</h2>
+      <div class="sector-explorer" data-sector-explorer>
+        <div class="sector-tabs" role="tablist" aria-label="Sector exposure"><button role="tab" aria-selected="true" data-sector-tab="banking">Banking</button><button role="tab" aria-selected="false" data-sector-tab="healthcare">Healthcare</button><button role="tab" aria-selected="false" data-sector-tab="energy">Energy</button><button role="tab" aria-selected="false" data-sector-tab="government">Government</button></div>
+        <div class="sector-panels"><article data-sector-panel="banking"><strong>Priority lens</strong><p>Transaction trust, customer identity, certificates, signing and supplier dependencies.</p><span>Evidence to seek · asset owner, protocol profile, certificate lifecycle and recovery path.</span></article><article data-sector-panel="healthcare" hidden><strong>Priority lens</strong><p>Long-lived clinical records, connected devices, identity and information-sharing boundaries.</p><span>Evidence to seek · confidentiality horizon, device update path and data-exchange inventory.</span></article><article data-sector-panel="energy" hidden><strong>Priority lens</strong><p>Operational continuity, industrial protocols, remote access and safety-linked control systems.</p><span>Evidence to seek · IT/OT boundary, vendor lifecycle, rollback and recovery constraints.</span></article><article data-sector-panel="government" hidden><strong>Priority lens</strong><p>Mission data, public services, procurement and long-lived classified or sensitive information.</p><span>Evidence to seek · supplier commitments, ownership, data lifetime and migration governance.</span></article></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quantum-roadmap editorial gateway-section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="shell"><p class="eyebrow">LionSec Quantum Security 2035</p><h2 id="roadmap-title">A strategic research roadmap, not a completed programme.</h2><p class="lede">The roadmap distinguishes public standards and guidance from planned LionSec research directions. No partnership, deployment or research result is implied.</p><div class="roadmap-grid"><article><span>Now → 2027</span><h3>Discover</h3><p>Build inventory methods, confidentiality-lifetime questions and supplier evidence patterns.</p><small>Planned research direction</small></article><article><span>2028 → 2030</span><h3>Pilot</h3><p>Study interoperability, hybrid profiles, certificate constraints and rollback evidence in representative synthetic environments.</p><small>Planned research direction</small></article><article><span>2031 → 2034</span><h3>Prioritize</h3><p>Align high-priority migration activity with current public guidance and measured organizational readiness.</p><small>Strategy reference · not a guarantee</small></article><article><span>2035</span><h3>Operate</h3><p>Assess whether cryptographic change has become repeatable, observable and governed across the estate.</p><small>Target horizon · not a completion claim</small></article></div></div>
+  </section>
+
+  <section class="gateway-section" id="readiness" aria-labelledby="readiness-title">
+    <div class="shell readiness-layout">
+      <div><p class="eyebrow">Educational readiness assessment</p><h2 id="readiness-title">How prepared is the organisation to start?</h2><p class="lede">Answer eight high-level questions without entering confidential infrastructure details. The calculation is indicative education, not formal certification, audit or an assurance opinion.</p><div class="readiness-output" data-readiness-output aria-live="polite"><strong>Complete the questions to see an indicative result.</strong></div><div class="actions"><button class="button" type="button" data-readiness-print disabled>Print summary</button><button class="button" type="button" data-readiness-download disabled>Download summary</button></div></div>
+      <form class="readiness-form" data-readiness-form>
+        <ol>
+          <li><label>Cryptographic inventory<select data-readiness-question data-label="Cryptographic inventory"><option value="0">No current inventory</option><option value="1">Partial inventory</option><option value="2">Owned and maintained inventory</option></select></label></li>
+          <li><label>Confidentiality lifetime<select data-readiness-question data-label="Confidentiality lifetime"><option value="0">Not assessed</option><option value="1">Some data classes assessed</option><option value="2">Long-lived data prioritized</option></select></label></li>
+          <li><label>Digital certificates and signatures<select data-readiness-question data-label="Certificates and signatures"><option value="0">Dependencies are unknown</option><option value="1">Some certificate/signing paths are known</option><option value="2">Lifecycle and owners are documented</option></select></label></li>
+          <li><label>Supplier dependencies<select data-readiness-question data-label="Supplier dependencies"><option value="0">No supplier readiness view</option><option value="1">Supplier questions are being prepared</option><option value="2">Supplier commitments are tracked</option></select></label></li>
+          <li><label>Cryptographic agility<select data-readiness-question data-label="Cryptographic agility"><option value="0">Changes require bespoke replacement</option><option value="1">Some abstractions or profiles exist</option><option value="2">Policy and provider changes are testable</option></select></label></li>
+          <li><label>Governance and ownership<select data-readiness-question data-label="Governance"><option value="0">No named owner</option><option value="1">Informal ownership exists</option><option value="2">Decision rights and exceptions are documented</option></select></label></li>
+          <li><label>Migration planning<select data-readiness-question data-label="Migration planning"><option value="0">No roadmap</option><option value="1">Initial roadmap exists</option><option value="2">Prioritized roadmap with pilots and rollback</option></select></label></li>
+          <li><label>Workforce readiness<select data-readiness-question data-label="Workforce readiness"><option value="0">No training plan</option><option value="1">Awareness is beginning</option><option value="2">Roles and learning path are assigned</option></select></label></li>
+        </ol>
+      </form>
+    </div>
+  </section>
+
+  <section class="editorial gateway-section" aria-labelledby="quantum-sources-title">
+    <div class="shell"><p class="eyebrow">Sources and dates</p><h2 id="quantum-sources-title">Read the standards and migration guidance directly.</h2><ul class="source-list"><li><a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved">NIST · FIPS 203, 204 and 205 approval</a><span>13 August 2024</span></li><li><a href="https://csrc.nist.gov/pubs/ir/2025/8547/final">NIST IR 8547 · Transition to Post-Quantum Cryptography Standards</a><span>2025 final publication</span></li><li><a href="https://www.ncsc.gov.uk/blogs/post-quantum-updates-to-our-tls-guidance">UK NCSC · Post-quantum updates to TLS guidance</a><span>15 October 2026</span></li><li><a href="https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography">Australian Signals Directorate · Acting now on PQC</a><span>2026 guidance update</span></li><li><a href="https://www.cisa.gov/sites/default/files/2023-08/Quantum%20Readiness_Final_CLEAR_508c%20%283%29.pdf">CISA · Quantum-readiness migration factsheet</a><span>17 August 2023</span></li></ul></div>
+  </section>
+</div>
+
+<script>
+  const sectorTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-sector-tab]')];
+  const sectorPanels = [...document.querySelectorAll<HTMLElement>('[data-sector-panel]')];
+  for (const tab of sectorTabs) tab.addEventListener('click', () => { for (const item of sectorTabs) item.setAttribute('aria-selected', String(item === tab)); for (const panel of sectorPanels) panel.hidden = panel.dataset.sectorPanel !== tab.dataset.sectorTab; });
+
+  const readinessForm = document.querySelector<HTMLFormElement>('[data-readiness-form]');
+  const readinessOutput = document.querySelector<HTMLElement>('[data-readiness-output]');
+  const printButton = document.querySelector<HTMLButtonElement>('[data-readiness-print]');
+  const downloadButton = document.querySelector<HTMLButtonElement>('[data-readiness-download]');
+  let summary = '';
+  const calculate = () => {
+    if (!readinessForm || !readinessOutput) return;
+    const questions = [...readinessForm.querySelectorAll<HTMLSelectElement>('[data-readiness-question]')];
+    const total = questions.reduce((sum, question) => sum + Number(question.value), 0);
+    const maximum = questions.length * 2;
+    const score = Math.round((total / maximum) * 100);
+    const category = score < 35 ? 'Foundational' : score < 70 ? 'Preparing' : 'Mobilized';
+    const gaps = questions.filter((question) => Number(question.value) === 0).map((question) => question.dataset.label ?? 'Unassessed area');
+    const recommendations = gaps.length ? 'Prioritize: ' + gaps.join(', ') + '.' : 'Maintain the inventory, test migration profiles and review supplier evidence regularly.';
+    summary = `LionSec Quantum readiness assessment\nIndicative score: ${score}/100\nCategory: ${category}\n${recommendations}\n\nEducational only: not certification, audit or an assurance opinion.`;
+    readinessOutput.innerHTML = `<strong>${score}/100 · ${category}</strong><p>${recommendations}</p><small>Transparent calculation: each answer contributes 0, 1 or 2 points; score = points ÷ ${maximum} × 100.</small>`;
+    if (printButton) printButton.disabled = false;
+    if (downloadButton) downloadButton.disabled = false;
+  };
+  readinessForm?.addEventListener('change', calculate);
+  printButton?.addEventListener('click', () => window.print());
+  downloadButton?.addEventListener('click', () => { const blob = new Blob([summary], { type: 'text/plain;charset=utf-8' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'lionsec-quantum-readiness-summary.txt'; link.click(); URL.revokeObjectURL(link.href); });
+</script>

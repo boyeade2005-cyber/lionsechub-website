@@ -1,0 +1,66 @@
+---
+import type { Page } from '../../content/site';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ResponsiveImage from '../ResponsiveImage.astro';
+import collaboration from '../../assets/collaboration.jpg';
+const { page } = Astro.props as { page: Page };
+const research = page.path === '/research';
+---
+
+<header class:list={['division-hero', { 'research-hero': research }]}>
+  <div class="shell">
+    <Breadcrumbs current={page.title} />
+    <div class="split">
+      <div>
+        <p class="eyebrow">
+          {research ? 'Research and engineering' : 'Technology initiatives'}
+        </p>
+        <h1>{page.title}</h1><p class="lede">{page.intro}</p>
+        <a
+          class="button primary"
+          href={research ? '/research/partnerships' : '/quantum-security'}
+          >{research ? 'Discuss collaboration' : 'Explore quantum security'}</a
+        >
+      </div>
+      {
+        research ? (
+          <ResponsiveImage
+            src={collaboration}
+            alt="Professionals reviewing work together"
+            priority
+          />
+        ) : (
+          <div class="technology-index">
+            <>
+              <a href="/quantum-security">Quantum Security ↗</a>
+              <a href="/agentic-ai-security">Agentic AI Security ↗</a>
+              <a href="/post-quantum-cryptography">
+                Post-Quantum Cryptography ↗
+              </a>
+            </>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>
+<section class:list={['gateway-section', { editorial: research }]}>
+  <div class="shell division-index">
+    <h2>{research ? 'Research destinations' : 'Concepts and ventures'}</h2>
+    {
+      (page.links ?? []).map((link) => (
+        <article>
+          <>
+            <div>
+              <h3>
+                <a href={link.path}>{link.title}</a>
+              </h3>
+              {link.status && <span class="status">{link.status}</span>}
+            </div>
+            <p>{link.intro}</p>
+          </>
+        </article>
+      ))
+    }
+  </div>
+</section>

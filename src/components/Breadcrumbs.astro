@@ -1,0 +1,22 @@
+---
+interface Props {
+  current: string;
+  parent?: { href: string; label: string };
+}
+const { current, parent } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a><span aria-hidden="true">/</span>
+  {
+    parent && (
+      <>
+        <>
+          <a href={parent.href}>{parent.label}</a>
+          <span aria-hidden="true">/</span>
+        </>
+      </>
+    )
+  }
+  <span aria-current="page">{current}</span>
+</nav>

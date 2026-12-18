@@ -1,0 +1,15 @@
+---
+import Corporate from '../../../layouts/Corporate.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CampaignPaymentForm from '../../../components/academy/CampaignPaymentForm.astro';
+---
+
+<Corporate title="January 2027 payment instructions" description="Protected manual transfer instructions and receipt submission for an approved LionSec Hub registration invoice.">
+  <header class="shell inner-hero">
+    <Breadcrumbs current="Payment instructions" parent={{ href: '/academy/january-2027', label: 'January 2027 intake' }} />
+    <p class="eyebrow">Protected checkout · NGN</p>
+    <h1>Review the approved invoice before transferring.</h1>
+    <p class="lede">Payment details are fetched only for a valid registration with an approved invoice. The receipt review process does not automatically confirm bank credit.</p>
+  </header>
+  <div class="shell content-stack"><CampaignPaymentForm /></div>
+</Corporate>

@@ -1,0 +1,47 @@
+---
+import type { navigation } from '../../data/navigation';
+import { t, localeFromPath } from '../../lib/i18n';
+const copy = t(localeFromPath(Astro.url.pathname));
+const { group } = Astro.props as { group: (typeof navigation)[number] };
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const active =
+  current === group.href ||
+  current.startsWith(group.href + '/') ||
+  group.links.some(
+    ({ path }) => current === path || current.startsWith(path + '/'),
+  );
+---
+
+<div class="nav-item">
+  <a
+    class:list={['nav-title', { active }]}
+    href={group.href}
+    aria-current={current === group.href ? 'page' : undefined}
+    >{copy[group.label.toLowerCase() as keyof typeof copy] ?? group.label}</a
+  >
+  <details class="nav-group">
+    <summary aria-label={'Show ' + group.label + ' links'}
+      ><span class="visually-hidden">Show {group.label} links</span></summary
+    >
+    <div class="menu-panel">
+      <a href={group.href}
+        >Explore {group.label.toLowerCase()}
+        <span aria-hidden="true">↗</span></a
+      >
+      <ul>
+        {
+          group.links.map(({ path, title }) => (
+            <li>
+              <a
+                aria-current={current === path ? 'page' : undefined}
+                href={path}
+              >
+                {title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </details>
+</div>

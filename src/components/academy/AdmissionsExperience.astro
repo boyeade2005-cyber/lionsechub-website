@@ -1,0 +1,45 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ApplicationForm from '../forms/ApplicationForm.astro';
+---
+
+<header class="portfolio-hero">
+  <div class="shell">
+    <Breadcrumbs
+      current="Academy admissions"
+      parent={{ href: '/academy', label: 'Academy' }}
+    /><div class="split">
+      <div>
+        <p class="eyebrow">LionSec Academy</p><h1>Academy admissions</h1><p
+          class="lede"
+        >
+          Choose a learning pathway and confirm eligibility and cohort
+          availability with admissions.
+        </p><a class="button primary" href="/academy">Explore programmes</a>
+      </div><aside class="admissions-note">
+        <h2>Technical Fast-Track</h2><p>
+          Prior IT, Linux and networking knowledge is verified through the
+          admissions skills assessment.
+        </p>
+      </aside>
+    </div>
+  </div>
+</header>
+<div class="shell proposal-grid gateway-section">
+  <section>
+    <h2>Apply to LionSec Academy</h2><ApplicationForm />
+  </section>
+  <aside>
+    <h2>Before applying</h2><ol>
+      <li>
+        Review the programme’s duration, entry conditions and availability.
+      </li><li>
+        Ask about the agreed cohort and confirm the tuition and payment
+        schedule.
+      </li><li>
+        Apply to any published professional programme or send a research
+        enquiry when your interest is research-led.
+      </li>
+    </ol><a href="/academy/tuition">Review tuition information</a>
+  </aside>
+</div>

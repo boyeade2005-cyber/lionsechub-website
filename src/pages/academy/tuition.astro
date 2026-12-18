@@ -1,0 +1,37 @@
+---
+import Corporate from '../../layouts/Corporate.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CountryCurrency from '../../components/academy/CountryCurrency.astro';
+const description =
+  'Compare published Academy tuition by country and review payment terms.';
+---
+
+<Corporate title="Academy tuition" description={description}>
+  <header class="shell inner-hero">
+    <Breadcrumbs current="Academy tuition" /><Hero
+      title="Academy tuition"
+      label="LionSec Academy"
+      description={description}
+    />
+  </header>
+  <div class="shell content-stack">
+    <CountryCurrency />
+    <section>
+      <h2>Clear tuition. Confirmed terms.</h2><p>
+        Select a country to update the displayed tuition currency when a
+        verified quote is available. Your admission offer confirms taxes,
+        payment terms and the final charge.
+      </p><p>
+        Examination fees, certification costs, hardware and internet access are
+        excluded. Confirm cohort availability and billing details before
+        payment.
+      </p>
+    </section>
+    <ul class="link-list">
+      <li><a href="/academy">Browse programme tuition</a></li><li>
+        <a href="/academy/payment-plans">View installment schedules</a>
+      </li>
+    </ul>
+  </div>
+</Corporate>

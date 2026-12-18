@@ -1,0 +1,172 @@
+---
+import Corporate from '../../../layouts/Corporate.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Hero from '../../../components/Hero.astro';
+import CampaignRegistrationForm from '../../../components/academy/CampaignRegistrationForm.astro';
+import { formatMoney } from '../../../lib/pricing';
+import {
+  campaignDeadlineCopy,
+  campaignPhase,
+  campaignProgrammes,
+  campaignRegistrationOpen,
+  january2027Campaign,
+} from '../../../data/campaigns';
+
+const campaign = january2027Campaign;
+const selectedProgrammes = campaignProgrammes(campaign);
+const phase = campaignPhase(campaign);
+const registrationOpen = campaignRegistrationOpen(campaign);
+const description =
+  'Register for the LionSec Academy January 2027 intake across cybersecurity, AI security, cloud security, ISO readiness and secure engineering.';
+const pageUrl = new URL('/academy/january-2027', Astro.site ?? Astro.url).href;
+const courseSchema = selectedProgrammes.map((programme) => ({
+  '@type': 'Course',
+  name: programme.title,
+  description: programme.description,
+  provider: { '@type': 'Organization', name: 'LionSec Hub', url: new URL('/', Astro.site ?? Astro.url).href },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'NGN',
+    price: programme.baseMinor / 100,
+    availability: 'https://schema.org/InStock',
+    url: pageUrl + '?programme=' + programme.id,
+  },
+}));
+---
+
+<Corporate title="January 2027 Academy intake" description={description}>
+  <header class="shell inner-hero campaign-hero">
+    <Breadcrumbs current="January 2027 intake" parent={{ href: '/academy', label: 'Academy' }} />
+    <Hero
+      title="January 2027 intake"
+      label="LionSec Academy · registration campaign"
+      description="Build practical capability for the systems, identities and decisions that carry consequence. Registration is open for a confirmed selection of professional programmes."
+    >
+      <div class="actions">
+        <a class="button primary" href={phase === 'early_bird' || phase === 'standard' ? '#registration' : '#campaign-timeline'}>{phase === 'early_bird' || phase === 'standard' ? 'Register without an account' : 'Review intake status'}</a>
+        <a class="button" href="#programmes">View confirmed programmes</a>
+      </div>
+    </Hero>
+    <div class="campaign-status" data-campaign-status={phase}>
+      <strong data-campaign-state>
+        {phase === 'early_bird'
+          ? 'Registration is open'
+          : phase === 'standard'
+            ? 'Standard registration is open'
+            : phase === 'before_open'
+              ? 'Registration opens soon'
+              : phase === 'in_session'
+                ? 'Classes are in session'
+                : 'Registration has closed'}
+      </strong>
+      <span data-campaign-countdown data-countdown-target={
+        phase === 'before_open'
+          ? campaign.registrationOpensAt
+          : phase === 'early_bird'
+            ? campaign.earlyBirdClosesAt
+            : campaign.registrationClosesAt
+      }>
+        Calculating campaign timing…
+      </span>
+    </div>
+  </header>
+
+  <section class="campaign-timeline gateway-section" aria-labelledby="campaign-timeline-title">
+    <div class="shell">
+      <p class="eyebrow">Campaign calendar · {campaign.timeZoneLabel}</p>
+      <h2 id="campaign-timeline-title">A clear route from registration to class.</h2>
+      <div class="campaign-timeline-grid">
+        <article><span>01</span><h3>Registration opens</h3><p>{campaignDeadlineCopy(campaign.registrationOpensAt)}</p></article>
+        <article><span>02</span><h3>Early bird closes</h3><p>{campaignDeadlineCopy(campaign.earlyBirdClosesAt)}</p><small>{campaign.earlyBird.label}</small></article>
+        <article><span>03</span><h3>Standard registration closes</h3><p>{campaignDeadlineCopy(campaign.registrationClosesAt)}</p></article>
+        <article><span>04</span><h3>Classes commence</h3><p>{campaignDeadlineCopy(campaign.classesCommenceAt)}</p></article>
+      </div>
+      <p class="campaign-international-note" data-campaign-local-time>
+        Times are published in Africa/Lagos (WAT, UTC+1). Your browser can show local equivalents below.
+      </p>
+    </div>
+  </section>
+
+  <section class="editorial gateway-section" id="programmes" aria-labelledby="campaign-programmes-title">
+    <div class="shell">
+      <p class="eyebrow">Confirmed for this intake</p>
+      <h2 id="campaign-programmes-title">Choose the capability you want to carry forward.</h2>
+      <p class="lede">The campaign list is explicit and configurable. It does not activate programmes that have not been confirmed for this intake.</p>
+      <div class="campaign-programme-grid">
+        {selectedProgrammes.map((programme) => (
+          <article class="campaign-programme-card">
+            <span class="campaign-programme-number">{String(selectedProgrammes.indexOf(programme) + 1).padStart(2, '0')}</span>
+            <h3>{programme.title}</h3>
+            <p>{programme.description}</p>
+            <strong>{formatMoney(programme.baseMinor, 'NGN')}</strong>
+            <small>{programme.weeks} weeks · NGN guidance; approved invoice confirms final terms</small>
+            <a class="text-link" href={'/academy/january-2027/register?programme=' + programme.id}>Register for this programme →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="gateway-section campaign-registration-section" id="registration" aria-labelledby="registration-title">
+    <div class="shell campaign-registration-grid">
+      <div>
+        <p class="eyebrow">Express registration</p>
+        <h2 id="registration-title">Start with a registration reference.</h2>
+        <p class="lede">No account is required. Submit your details, review the tuition guidance and payment plan, then receive instructions for an approved invoice.</p>
+        <ul class="campaign-assurance-list">
+          <li>Registration received acknowledgement sent automatically when email is configured.</li>
+          <li>Manual transfer instructions are shown only for an applicable registration and approved invoice.</li>
+          <li>Receipt screenshots never grant access; a finance operator must confirm bank credit.</li>
+        </ul>
+      </div>
+      {registrationOpen ? <CampaignRegistrationForm /> : <p class="campaign-closed-note">Registration for this intake is closed. No payment is due. Review the Academy catalogue or contact admissions about the next confirmed campaign.</p>}
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'LionSec Hub January 2027 Academy intake',
+    url: pageUrl,
+    itemListElement: courseSchema.map((course, index) => ({ '@type': 'ListItem', position: index + 1, item: course })),
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site ?? Astro.url).href },
+      { '@type': 'ListItem', position: 2, name: 'Academy', item: new URL('/academy', Astro.site ?? Astro.url).href },
+      { '@type': 'ListItem', position: 3, name: 'January 2027 intake', item: pageUrl },
+    ],
+  })} />
+</Corporate>
+
+<script>
+  const countdown = document.querySelector<HTMLElement>('[data-campaign-countdown]');
+  const state = document.querySelector<HTMLElement>('[data-campaign-state]');
+  const localNote = document.querySelector<HTMLElement>('[data-campaign-local-time]');
+  const formatter = new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'full',
+    timeStyle: 'short',
+  });
+  const target = countdown?.dataset.countdownTarget;
+  const tick = () => {
+    if (!countdown || !target) return;
+    const remaining = Date.parse(target) - Date.now();
+    if (remaining <= 0) {
+      countdown.textContent = 'The campaign timing has just changed. Refresh for the latest state.';
+      return;
+    }
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    countdown.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s remaining · ${formatter.format(new Date(target))} local time`;
+  };
+  tick();
+  window.setInterval(tick, 1000);
+  if (localNote) {
+    localNote.textContent = `Your browser time: registration opens ${formatter.format(new Date('${campaign.registrationOpensAt}'))}; standard registration closes ${formatter.format(new Date('${campaign.registrationClosesAt}'))}. Published campaign time is Africa/Lagos (WAT, UTC+1).`;
+  }
+  if (state && document.documentElement.lang === 'ar') state.dir = 'rtl';
+</script>

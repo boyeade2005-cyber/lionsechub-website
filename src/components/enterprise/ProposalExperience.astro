@@ -1,0 +1,41 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+import Enquiry from '../forms/Enquiry.astro';
+---
+
+<header class="portfolio-hero proposal-hero">
+  <div class="shell">
+    <Breadcrumbs current="Request a Proposal" /><p class="eyebrow">
+      Enterprise engagements
+    </p><h1>Request a Proposal</h1><p class="lede">
+      Tell us what you need to protect and what a successful engagement would
+      achieve.
+    </p>
+  </div>
+</header>
+<div class="shell proposal-grid gateway-section">
+  <section aria-labelledby="proposal-form-title">
+    <h2 id="proposal-form-title">Describe your project</h2><Enquiry
+      label="Request a proposal"
+      subject="Enterprise proposal"
+    />
+  </section>
+  <aside aria-labelledby="proposal-next-title">
+    <h2 id="proposal-next-title">What happens next</h2><ol>
+      <li>
+        <strong>Review fit and scope.</strong> Establish the systems, outcomes and
+        authorization requirements.
+      </li>
+      <li>
+        <strong>Confirm the engagement.</strong> Discuss constraints, written scope
+        and commercial terms.
+      </li>
+      <li>
+        <strong>Agree on evidence handling.</strong> Use an approved channel for
+        sensitive materials after scope is confirmed.
+      </li>
+    </ol><p>
+      <a href="/trust">Read the engagement and integrity principles</a>
+    </p>
+  </aside>
+</div>

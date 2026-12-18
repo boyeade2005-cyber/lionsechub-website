@@ -1,0 +1,9 @@
+{
+  "name": "lionsec-windows-build-support",
+  "private": true,
+  "version": "1.0.0",
+  "optionalDependencies": {
+    "@bruits/satteri-wasm32-wasi": "0.10.5",
+    "@astrojs/compiler-binding-wasm32-wasi": "0.6.0"
+  }
+}

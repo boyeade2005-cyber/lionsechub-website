@@ -1,0 +1,144 @@
+---
+import type { Page } from '../../content/site';
+import { experiences } from '../../content/experiences';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ResponsiveImage from '../ResponsiveImage.astro';
+import EngineeringWalkthrough from '../visuals/EngineeringWalkthrough.astro';
+import engineering from '../../assets/engineering.jpg';
+import collaboration from '../../assets/collaboration.jpg';
+import electronics from '../../assets/electronics-lab.jpg';
+import hardware from '../../assets/hardware-lab.jpg';
+import finance from '../../assets/financial-analysis.jpg';
+const { page } = Astro.props as { page: Page };
+const experience = experiences[page.path]!;
+const photographs = {
+  shield: [
+    electronics,
+    'A technician examining a printed circuit board',
+    'Willquezada',
+  ],
+  standards: [
+    hardware,
+    'A technician using a microscope at an electronics workbench',
+    'Jacob Yavin',
+  ],
+  agility: [
+    collaboration,
+    'Professionals reviewing work together',
+    'Tima Miroshnichenko',
+  ],
+  migration: [
+    electronics,
+    'A technician examining a printed circuit board',
+    'Willquezada',
+  ],
+  agent: [
+    engineering,
+    'A technology professional at a laptop',
+    'Christina Morillo',
+  ],
+  finance: [
+    finance,
+    'An accountant reviewing financial documents',
+    'Mikhail Nilov',
+  ],
+} as const;
+const [photo, alt] = photographs[experience.theme];
+---
+
+<div class:list={['technical-experience', 'experience-' + experience.theme]}>
+  <header class="experience-hero">
+    <div class="shell">
+      <Breadcrumbs
+        current={page.title}
+        parent={experience.theme === 'finance'
+          ? { href: '/ventures', label: 'Ventures' }
+          : page.path.startsWith('/quantum-security/')
+            ? { href: '/quantum-security', label: 'Quantum security' }
+            : { href: '/technologies', label: 'Technologies' }}
+      />
+      <div class="experience-grid">
+        <div>
+          <p class="eyebrow">{experience.kicker}</p>
+          <h1>{page.title}</h1>
+          <p class="experience-headline">{experience.headline}</p>
+          <p class="lede">{page.intro}</p>
+          <div class="actions">
+            <a class="button primary" href="/proposal">Request a Proposal</a><a
+              class="button"
+              href="#demonstration">View walkthrough</a
+            >
+          </div>
+        </div>
+        <figure class="experience-architecture">
+          <figcaption>{page.title} architecture</figcaption>
+          <ol>{experience.diagram.map((item) => <li>{item}</li>)}</ol>
+        </figure>
+      </div>
+    </div>
+  </header>
+  <section class="editorial gateway-section">
+    <div class="shell experience-editorial">
+      <div>
+        <p class="eyebrow">Engineering methodology</p><h2>
+          Design considerations
+        </h2><p>{experience.focus}</p>
+        {
+          page.sections?.map(([heading, copy]) => (
+            <div>
+              <>
+                <h3>{heading}</h3>
+                <p>{copy}</p>
+              </>
+            </div>
+          ))
+        }
+      </div>
+      <figure class="editorial-image">
+        <ResponsiveImage src={photo} alt={alt} />
+      </figure>
+    </div>
+  </section>
+  <div class="shell gateway-section">
+    <EngineeringWalkthrough
+      title={page.title + ' in practice'}
+      steps={experience.steps}
+    />
+  </div>
+  <section class="gateway-section frontier">
+    <div class="shell split">
+      <div>
+        <p class="eyebrow">Research context</p><h2>
+          Questions for validation
+        </h2><p>{experience.research}</p><a
+          href={experience.theme === 'finance'
+            ? '/research/partnerships'
+            : '/research'}>Explore research and partnerships</a
+        >
+      </div>
+      <div>
+        {
+          experience.theme === 'standards' && (
+            <a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved">
+              Read the published NIST standards
+            </a>
+          )
+        }
+        {
+          page.links && (
+            <ul class="link-list">
+              {page.links.map(({ path, title }) => (
+                <li>
+                  <a href={path}>
+                    {title}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</div>

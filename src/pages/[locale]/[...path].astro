@@ -1,0 +1,38 @@
+---
+import Corporate from '../../layouts/Corporate.astro';
+import LocalizedExperience from '../../components/LocalizedExperience.astro';
+import type { Locale } from '../../lib/i18n';
+export function getStaticPaths() {
+  const enabled = process.env.ENABLE_TRANSLATION_PREVIEW === 'true';
+  const approved = (process.env.APPROVED_LOCALES ?? 'en').split(',');
+  return ['fr', 'ar']
+    .filter((locale) => enabled || approved.includes(locale))
+    .flatMap((locale) =>
+      [
+        undefined,
+        'academy',
+        'academy/admissions',
+        'privacy',
+        'initiatives/gulf-technology',
+      ].map((path) => ({
+        params: { locale, path },
+        props: { locale: locale as Locale, path: path ?? '' },
+      })),
+    );
+}
+const { locale, path } = Astro.props;
+const title =
+  path === 'initiatives/gulf-technology'
+    ? 'LionSec Gulf Technology Initiative'
+    : locale === 'fr'
+      ? 'Cybersécurité et technologies avancées'
+      : 'الأمن السيبراني والتقنيات المتقدمة';
+---
+
+<Corporate
+  title={title}
+  description={locale === 'fr'
+    ? 'Ingénierie de sécurité, formation et recherche appliquée.'
+    : 'هندسة الأمن والتعليم والبحث التطبيقي.'}
+  ><LocalizedExperience locale={locale} path={path} /></Corporate
+>

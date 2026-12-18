@@ -1,0 +1,21 @@
+---
+import Corporate from '../layouts/Corporate.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Hero from '../components/Hero.astro';
+import CountryCurrency from '../components/academy/CountryCurrency.astro';
+const description =
+  'Set the billing country used for Academy availability and tuition guidance.';
+---
+
+<Corporate title="Country preferences" description={description}
+  ><header class="shell inner-hero">
+    <Breadcrumbs current="Country preferences" /><Hero
+      title="Country preferences"
+      description={description}
+    />
+  </header><div class="shell content-stack">
+    <CountryCurrency /><p>
+      Your browser saves the selected billing country when storage is available.
+    </p><a href="/academy">Browse programme prices</a>
+  </div></Corporate
+>

@@ -1,0 +1,12 @@
+---
+import { navigation } from '../../data/navigation';
+import MegaMenu from './MegaMenu.astro';
+---
+
+<details class="mobile-nav">
+  <summary>Menu</summary><nav aria-label="Mobile navigation">
+    <a class="button primary" href="/proposal">Request a Proposal</a>
+
+    {navigation.map((group) => <MegaMenu group={group} />)}
+  </nav>
+</details>

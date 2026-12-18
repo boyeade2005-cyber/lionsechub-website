@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Corporate from '../../../layouts/Corporate.astro';
+import heritage from '../../../content/heritage.json';
+import Hero from '../../../components/Hero.astro';
+import CountryCurrency from '../../../components/academy/CountryCurrency.astro';
+import ProgrammeCard from '../../../components/academy/ProgrammeCard.astro';
+import { programmes, categories, plans } from '../../../data/academy';
+import { detailsFor } from '../../../data/academy-details';
+import { january2027Campaign } from '../../../data/campaigns';
+export const getStaticPaths = (() =>
+  programmes.map((programme) => ({
+    params: { id: programme.id },
+    props: { programme },
+  }))) satisfies GetStaticPaths;
+const { programme } = Astro.props;
+const curriculum = (heritage.curricula as Record<string, string>)[programme.id];
+const details = detailsFor(programme);
+const january2027Confirmed =
+  programme.status === 'available' &&
+  new Set<string>(january2027Campaign.confirmedProgrammeIds).has(programme.id);
+---
+
+<Corporate title={programme.title} description={programme.description}>
+  <header class="shell inner-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><a href="/academy"
+        >Academy</a
+      ><span aria-hidden="true">/</span><span aria-current="page"
+        >{programme.title}</span
+      >
+    </nav>
+    <Hero
+      title={programme.title}
+      label={categories[programme.category]}
+      description={programme.description}
+    />
+  </header>
+  <div class="shell content-stack">
+    <section>
+      <h2>Programme and tuition</h2><ProgrammeCard
+        programme={programme}
+        detail
+      />
+    </section><CountryCurrency />
+    <section class="programme-details" aria-labelledby="programme-details-heading">
+      <h2 id="programme-details-heading">How this programme works</h2>
+      <div class="heritage-grid">
+        <article>
+          <h3>Delivery format</h3>
+          <p>{details.delivery}</p>
+        </article>
+        <article>
+          <h3>Entry requirements</h3>
+          <p>{details.entryRequirements}</p>
+        </article>
+        <article>
+          <h3>Faculty context</h3>
+          <p>{details.facultyContext}</p>
+        </article>
+      </div>
+    </section>
+    {
+      curriculum ? (
+        <section class="heritage-curriculum">
+          <>
+            <h2>Curriculum and practical outcomes</h2>
+            <div set:html={curriculum} />
+          </>
+        </section>
+      ) : (
+        <section>
+          <>
+            <h2>Curriculum</h2>
+            <p>{details.curriculumOverview}</p>
+            <p>A detailed syllabus is pending academic review or publication.</p>
+          </>
+        </section>
+      )
+    }
+    <section>
+      <h2>Next steps</h2>
+      {
+        programme.id === 'cybersecurity-technical-fast-track' && (
+          <p>
+            Prior IT, Linux and networking knowledge is verified through the
+            admissions skills assessment.
+          </p>
+        )
+      }
+      <ul class="link-list">
+        {january2027Confirmed && (
+          <li>
+            <a href={'/academy/january-2027/register?programme=' + programme.id}>
+              Register for the January 2027 intake
+            </a>
+          </li>
+        )}
+        <li><a href="/academy/admissions">Admissions guidance</a></li><li>
+          <a href="/academy/tuition">Tuition policy</a>
+        </li>{
+          Object.hasOwn(plans, programme.id) && (
+            <li>
+              <a href="/academy/payment-plans">
+                Approved installment schedules
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </section>
+  </div>
+</Corporate>

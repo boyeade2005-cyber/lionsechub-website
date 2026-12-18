@@ -1,0 +1,228 @@
+{
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/academy.html",
+      "destination": "/academy",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/quantum-security.html",
+      "destination": "/quantum-security",
+      "permanent": true
+    },
+    {
+      "source": "/data-protection.html",
+      "destination": "/data-protection",
+      "permanent": true
+    },
+    {
+      "source": "/service-cyber-defence.html",
+      "destination": "/service-cyber-defence",
+      "permanent": true
+    },
+    {
+      "source": "/service-ai-security.html",
+      "destination": "/service-ai-security",
+      "permanent": true
+    },
+    {
+      "source": "/service-offensive-security.html",
+      "destination": "/service-offensive-security",
+      "permanent": true
+    },
+    {
+      "source": "/service-defence.html",
+      "destination": "/service-defence",
+      "permanent": true
+    },
+    {
+      "source": "/service-financial-intelligence.html",
+      "destination": "/service-financial-intelligence",
+      "permanent": true
+    },
+    {
+      "source": "/service-grc.html",
+      "destination": "/service-grc",
+      "permanent": true
+    },
+    {
+      "source": "/service-secure-engineering.html",
+      "destination": "/service-secure-engineering",
+      "permanent": true
+    },
+    {
+      "source": "/industries.html",
+      "destination": "/industries",
+      "permanent": true
+    },
+    {
+      "source": "/industry-banking.html",
+      "destination": "/industry-banking",
+      "permanent": true
+    },
+    {
+      "source": "/industry-defence.html",
+      "destination": "/industry-defence",
+      "permanent": true
+    },
+    {
+      "source": "/industry-government.html",
+      "destination": "/industry-government",
+      "permanent": true
+    },
+    {
+      "source": "/industry-telecoms.html",
+      "destination": "/industry-telecoms",
+      "permanent": true
+    },
+    {
+      "source": "/industry-energy.html",
+      "destination": "/industry-energy",
+      "permanent": true
+    },
+    {
+      "source": "/industry-healthcare.html",
+      "destination": "/industry-healthcare",
+      "permanent": true
+    },
+    {
+      "source": "/industry-enterprise.html",
+      "destination": "/industry-enterprise",
+      "permanent": true
+    },
+    {
+      "source": "/proposal.html",
+      "destination": "/proposal",
+      "permanent": true
+    },
+    {
+      "source": "/careers.html",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/research.html",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/curriculum.html",
+      "destination": "/curriculum",
+      "permanent": true
+    },
+    {
+      "source": "/trust.html",
+      "destination": "/trust",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/student-privacy.html",
+      "destination": "/student-privacy",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; connect-src 'self' https://challenges.cloudflare.com; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; upgrade-insecure-requests;"
+        }
+      ]
+    },
+    {
+      "source": "/assets/docs/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/(fr|ar)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

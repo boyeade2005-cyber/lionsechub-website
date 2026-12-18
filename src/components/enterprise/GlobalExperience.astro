@@ -1,0 +1,659 @@
+---
+import type { GlobalPage } from '../../data/global-pages';
+import ResponsiveImage from '../ResponsiveImage.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import PersonProfile from './PersonProfile.astro';
+import { founder, faculty, scott, facultyDisciplines } from '../../data/people';
+import DeliveryGlobe from '../visuals/DeliveryGlobe.astro';
+import TechnologyEcosystem from '../visuals/TechnologyEcosystem.astro';
+import ApplicationForm from '../forms/ApplicationForm.astro';
+import CompanyStory from './CompanyStory.astro';
+import learning from '../../assets/global/collaboration.jpg';
+import research from '../../assets/global/research-engineers.jpg';
+import international from '../../assets/global/international-business.jpg';
+import control from '../../assets/global/engineering-control.jpg';
+const { page } = Astro.props as { page: GlobalPage };
+const photo =
+  page.kind === 'community'
+    ? learning
+    : page.kind === 'faculty'
+      ? research
+      : ['gulf', 'investors', 'partnerships'].includes(page.kind)
+        ? international
+        : control;
+const regions = [
+  [
+    'North America',
+    'Cloud security, AI assurance and enterprise resilience. Scope delivery windows and data access before an engagement.',
+  ],
+  [
+    'Europe',
+    'Cryptographic discovery, post-quantum migration and privacy-aware engineering. Confirm regulatory and contractual requirements.',
+  ],
+  [
+    'Middle East',
+    'Potential partnerships in sovereign AI assurance, critical infrastructure and local cybersecurity capability.',
+  ],
+  [
+    'Asia-Pacific',
+    'Secure engineering, infrastructure assurance and professional learning across varied technology environments.',
+  ],
+  [
+    'Oceania',
+    'Remote collaboration in cyber defence, secure development and quantum readiness, with agreed time-zone coverage.',
+  ],
+  [
+    'Africa',
+    'Enterprise security and professional development, supported by LionSec Hub’s Nigerian corporate registration.',
+  ],
+];
+const priorities = [
+  [
+    'Quantum-safe infrastructure',
+    'Map cryptographic dependencies, identify long-lived confidential information and plan phased post-quantum transitions with rollback evidence.',
+  ],
+  [
+    'Sovereign and agentic AI',
+    'Define data boundaries, model access, agent identities, tool permissions, human approval and auditable decisions.',
+  ],
+  [
+    'Cities, energy and critical systems',
+    'Develop segmentation, authorized assessment and recovery methodologies that respect operational technology constraints.',
+  ],
+  [
+    'Financial security engineering',
+    'Explore transaction intelligence, protected-balance concepts and cryptographic resilience through Montevia’s proposed architecture.',
+  ],
+  [
+    'Local talent and employment',
+    'Propose instructor development, capstone programmes and skills transfer. Hiring and facilities depend on funded, approved agreements.',
+  ],
+  [
+    'Applied research and intellectual property',
+    'Scope jointly governed experiments, publication rights, licensing and ownership before research begins.',
+  ],
+];
+---
+
+{
+  page.kind === 'founder' ? (
+    <CompanyStory />
+  ) : (
+    <header class="portfolio-hero">
+      <div class="shell">
+        <>
+          <Breadcrumbs current={page.group} />
+          <div class="editorial-duo">
+            <div>
+              <>
+                <p class="eyebrow">{page.group}</p>
+                <h1>{page.title}</h1>
+                <p class="lede">{page.intro}</p>
+                <a
+                  class="button primary"
+                  href={page.kind === 'investors' ? '#enquiry' : '/proposal'}
+                >
+                  {page.kind === 'investors'
+                    ? 'Discuss an investment'
+                    : 'Discuss your requirements'}
+                </a>
+              </>
+            </div>
+            {!['leadership', 'ecosystem', 'pathways', 'foundry', 'scott'].includes(
+              page.kind,
+            ) && (
+              <figure class="page-photo">
+                <ResponsiveImage
+                  src={photo}
+                  alt={
+                    page.kind === 'community'
+                      ? 'Learners discussing technical work'
+                      : page.kind === 'faculty'
+                        ? 'Two engineers discussing a practical experiment'
+                        : 'Professionals collaborating in a technical or business environment'
+                  }
+                  priority
+                />
+              </figure>
+            )}
+          </div>
+        </>
+      </div>
+    </header>
+  )
+}
+{
+  page.kind === 'leadership' && (
+    <section class="shell gateway-section">
+      <>
+        <PersonProfile person={founder} />
+        <PersonProfile person={scott} />
+        <div class="split gateway-section">
+          <>
+            <div>
+              <>
+                <h2>Leadership grounded in evidence.</h2>
+                <p>
+                  Corporate decisions connect scope, technical risk and delivery
+                  responsibility. Proposed products and research are clearly
+                  distinguished from operational services.
+                </p>
+              </>
+            </div>
+            <div>
+              <>
+                <h3>Building the next team</h3>
+                <p>
+                  Future personnel profiles require verified responsibilities,
+                  an approved biography and publication consent.
+                </p>
+                <a href="/faculty">Faculty and technical mentorship →</a>
+              </>
+            </div>
+          </>
+        </div>
+      </>
+    </section>
+  )
+}
+{
+  page.kind === 'scott' && (
+    <section class="shell gateway-section">
+      <PersonProfile person={scott} />
+      <p class="photo-disclosure">
+        Scott's profile is published with founder authorization. His role focuses on cybersecurity education, practical technical development, technical content, international digital engagement and student outreach.
+      </p>
+    </section>
+  )
+}
+{
+  page.kind === 'faculty' && (
+    <>
+      <>
+        <section class="shell gateway-section">
+          <div class="profile-stack">
+            {faculty.map((person) => <PersonProfile person={person} />)}
+          </div>
+        </section>
+        <section class="shell gateway-section">
+          <div class="split">
+            <>
+              <div>
+                <>
+                  <p class="eyebrow">Faculty disciplines</p>
+                  <h2>Depth across the security lifecycle.</h2>
+                  <p>
+                    Published profiles below represent verified personnel. Cohort-level
+                    instructor assignments are confirmed with the admission offer;
+                    unverified historical names remain in the approval register.
+                  </p>
+                </>
+              </div>
+              <ul class="discipline-list">
+                {facultyDisciplines.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            </>
+          </div>
+        </section>
+        <section class="editorial gateway-section">
+          <div class="shell split">
+            <>
+              <div>
+                <>
+                  <h2>Teach from experience.</h2>
+                  <p>
+                    We welcome discussions with practitioners and academic
+                    collaborators across North America, Europe, the Middle East,
+                    Asia-Pacific, Australia and Africa.
+                  </p>
+                </>
+              </div>
+              <div>
+                <>
+                  <h3>Instructor review</h3>
+                  <p>
+                    Share your professional portfolio, a proposed subject,
+                    teaching approach and availability. Review includes
+                    technical evidence, a sample learning exercise and
+                    safeguarding expectations.
+                  </p>
+                  <a class="button" href="/partnerships">
+                    Propose an education partnership
+                  </a>
+                </>
+              </div>
+            </>
+          </div>
+        </section>
+      </>
+    </>
+  )
+}
+{
+  page.kind === 'global' && (
+    <>
+      <>
+        <section class="shell gateway-section split">
+          <>
+            <div>
+              <>
+                <h2>A delivery model that travels.</h2>
+                <ol class="learning-principles">
+                  <>
+                    <li>
+                      <div>
+                        <>
+                          <h3>Confirm the context</h3>
+                          <p>
+                            Jurisdiction, authorization, systems, language, time
+                            zone and data-handling requirements shape scope.
+                          </p>
+                        </>
+                      </div>
+                    </li>
+                    <li>
+                      <div>
+                        <>
+                          <h3>Agree the evidence</h3>
+                          <p>
+                            Define deliverables, review checkpoints, access
+                            controls and acceptance criteria before work begins.
+                          </p>
+                        </>
+                      </div>
+                    </li>
+                    <li>
+                      <div>
+                        <>
+                          <h3>Transfer the capability</h3>
+                          <p>
+                            Use documented findings, engineering walkthroughs
+                            and practical learning to support continuity.
+                          </p>
+                        </>
+                      </div>
+                    </li>
+                  </>
+                </ol>
+              </>
+            </div>
+            <DeliveryGlobe />
+          </>
+        </section>
+        <section class="shell gateway-section">
+          <>
+            <div class="region-panels">
+              {regions.map(([name, text]) => (
+                <article>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                  {name === 'Middle East' && (
+                    <a href="/global/middle-east">Regional initiative →</a>
+                  )}
+                </article>
+              ))}
+            </div>
+            <p>
+              These are prospective delivery markets. They do not represent
+              physical LionSec offices or staffed operations.
+            </p>
+          </>
+        </section>
+      </>
+    </>
+  )
+}
+{
+  page.kind === 'gulf' && (
+    <>
+      <>
+        <section class="shell gateway-section">
+          <>
+            <div class="split">
+              <>
+                <div>
+                  <>
+                    <p class="eyebrow">LionSec Gulf Technology Initiative</p>
+                    <h2>Technology transfer with accountable engineering.</h2>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <p class="lede">
+                      A proposed platform for investment, regional partnerships,
+                      national capability development and research
+                      collaboration.
+                    </p>
+                    <p>
+                      Local employment, joint ventures, licensing and research
+                      programmes would follow agreed funding, due diligence,
+                      approvals and jurisdiction-specific requirements. No
+                      government endorsement, contract or regional office is
+                      claimed.
+                    </p>
+                  </>
+                </div>
+              </>
+            </div>
+            <div class="region-panels gateway-section">
+              {priorities.map(([title, text]) => (
+                <article>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        </section>
+        <section class="editorial gateway-section">
+          <div class="shell split">
+            <>
+              <div>
+                <>
+                  <h2>Regional relevance.</h2>
+                  <p>
+                    Saudi Arabia’s National Cybersecurity Strategy links cyber
+                    resilience with Vision 2030 and national talent development.
+                    The UAE’s Digital Economy Strategy sets a direction for
+                    digital economic growth. LionSec’s proposed contribution is
+                    security engineering and skills development within these
+                    broader priorities.
+                  </p>
+                  <a href="https://nca.gov.sa/en/national-cybersecurity-strategy/">
+                    Saudi National Cybersecurity Authority ↗
+                  </a>
+                  <br />
+                  <a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/finance-and-economy/digital-economy-strategy">
+                    UAE Digital Economy Strategy ↗
+                  </a>
+                </>
+              </div>
+              <div>
+                <>
+                  <h3>From interest to an investable scope</h3>
+                  <ol>
+                    <>
+                      <li>
+                        Define the problem, jurisdiction and sponsoring
+                        organization.
+                      </li>
+                      <li>
+                        Agree technical diligence and the evidence required.
+                      </li>
+                      <li>
+                        Separate operational services from proposed product
+                        development.
+                      </li>
+                      <li>
+                        Document governance, ownership, transfer and commercial
+                        terms.
+                      </li>
+                    </>
+                  </ol>
+                  <a class="button" href="/investors">
+                    Investor relations
+                  </a>
+                </>
+              </div>
+            </>
+          </div>
+        </section>
+        <nav
+          class="shell actions gateway-section"
+          aria-label="Regional destinations"
+        >
+          <>
+            <a href="/global/saudi-arabia">Saudi Arabia</a>
+            <a href="/global/uae">United Arab Emirates</a>
+            <a href="/initiatives/gulf-technology">
+              LionSec Gulf Technology Initiative
+            </a>
+            <a href="/ventures/montevia">Montevia</a>
+          </>
+        </nav>
+      </>
+    </>
+  )
+}
+{
+  page.kind === 'community' && (
+    <>
+      <>
+        <section class="shell gateway-section">
+          <div class="region-panels">
+            {[
+              [
+                'Practical learning',
+                'Work in authorized environments, document failures and explain how controls change risk.',
+              ],
+              [
+                'Mentorship and review',
+                'Use feedback to improve engineering judgement, communication and reproducibility.',
+              ],
+              [
+                'International collaboration',
+                'Learn across experiences and time zones with clear expectations, respectful discussion and consent-based sharing.',
+              ],
+            ].map(([title, text]) => (
+              <article>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section class="editorial gateway-section">
+          <div class="shell split">
+            <>
+              <div>
+                <>
+                  <h2>Projects with proof.</h2>
+                  <p>
+                    Project publication requires an approved artifact, a clear
+                    author agreement and a privacy review. No student
+                    identities, testimonials or confidential records are
+                    published by default.
+                  </p>
+                </>
+              </div>
+              <div>
+                <>
+                  <h3>What a strong portfolio can show</h3>
+                  <ul>
+                    <>
+                      <li>
+                        A detection investigation with reproducible evidence.
+                      </li>
+                      <li>
+                        A secure automation script with tests and a threat
+                        model.
+                      </li>
+                      <li>
+                        A cryptographic dependency inventory and migration
+                        rationale.
+                      </li>
+                      <li>
+                        An agent permission boundary with adversarial test
+                        cases.
+                      </li>
+                    </>
+                  </ul>
+                  <a href="/academy/career-foundry">Career Foundry →</a>
+                </>
+              </div>
+            </>
+          </div>
+        </section>
+      </>
+    </>
+  )
+}
+{
+  ['pathways', 'foundry'].includes(page.kind) && (
+    <section class="shell gateway-section">
+      <div class="editorial-duo">
+        <>
+          <div>
+            <>
+              <h2>
+                {page.kind === 'pathways'
+                  ? 'Choose a role. Build the foundations.'
+                  : 'A portfolio is an engineering argument.'}
+              </h2>
+              <ol class="learning-principles">
+                {[
+                  [
+                    'Assess your starting point',
+                    'Review computer, networking, Linux and programming fundamentals. Technical Fast-Track requires prior knowledge verified through admissions.',
+                  ],
+                  [
+                    'Follow a role-based roadmap',
+                    'SOC and detection, offensive assessment, cloud and identity, governance, secure development or emerging cryptographic research.',
+                  ],
+                  [
+                    'Build proof of work',
+                    'Complete authorized labs, document methods, produce a capstone and practice explaining tradeoffs.',
+                  ],
+                  [
+                    'Prepare for professional conversations',
+                    'Develop a clear CV, a verifiable portfolio and interview narratives. Employment outcomes are not guaranteed.',
+                  ],
+                ].map(([title, text]) => (
+                  <li>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div class="actions">
+                <>
+                  <a class="button primary" href="/academy">
+                    Explore programmes
+                  </a>
+                  <a href="/academy/payment-plans">Installment schedules →</a>
+                </>
+              </div>
+            </>
+          </div>
+          <figure>
+            <ResponsiveImage
+              src={learning}
+              alt="Learners reviewing their work together"
+            />
+          </figure>
+        </>
+      </div>
+    </section>
+  )
+}
+{
+  ['investors', 'partnerships'].includes(page.kind) && (
+    <>
+      <>
+        <section class="shell gateway-section">
+          <div class="region-panels">
+            <>
+              <article>
+                <>
+                  <p class="eyebrow">Current commercial direction</p>
+                  <h2>Services &amp; education</h2>
+                  <p>
+                    Proposal-based security engagements and Academy programmes
+                    provide a commercial foundation. Each scope and cohort is
+                    confirmed individually.
+                  </p>
+                </>
+              </article>
+              <article>
+                <>
+                  <p class="eyebrow">Proposed technologies</p>
+                  <h2>A research-led ecosystem</h2>
+                  <p>
+                    QuantumGuard, AgentShield, CryptoSight, Sentinel and Nexus
+                    are development directions. Evidence, technical maturity and
+                    commercial readiness must be evaluated individually.
+                  </p>
+                  <a href="/technologies">Explore development status →</a>
+                </>
+              </article>
+              <article>
+                <>
+                  <p class="eyebrow">Strategic venture</p>
+                  <h2>Montevia</h2>
+                  <p>
+                    A security-native financial infrastructure venture under
+                    development. It is not a licensed bank and does not provide
+                    live financial services here.
+                  </p>
+                  <a href="/ventures/montevia">Venture architecture →</a>
+                </>
+              </article>
+            </>
+          </div>
+        </section>
+        <section class="editorial gateway-section">
+          <div class="shell split">
+            <>
+              <div>
+                <>
+                  <h2>A disciplined diligence process.</h2>
+                  <p>
+                    Begin with mission, founder experience, a scoped commercial
+                    opportunity and an evidence request. Confidential materials
+                    follow an agreed handling process.
+                  </p>
+                  <a href="/leadership/adeboye-alade">Founder profile →</a>
+                </>
+              </div>
+              <ol>
+                <>
+                  <li>Strategic alignment and proposed contribution.</li>
+                  <li>Technical and commercial diligence.</li>
+                  <li>Research, IP and licensing boundaries.</li>
+                  <li>Governance, funding milestones and review criteria.</li>
+                </>
+              </ol>
+            </>
+          </div>
+        </section>
+        <section class="shell gateway-section proposal-grid" id="enquiry">
+          <>
+            <div>
+              <>
+                <h2>Start a confidential enquiry.</h2>
+                <p>
+                  Send a brief introduction. Do not upload confidential records;
+                  a secure exchange can be arranged after review.
+                </p>
+                <ApplicationForm kind="investor" />
+              </>
+            </div>
+            <aside>
+              <>
+                <h3>Areas for discussion</h3>
+                <ul>
+                  <>
+                    <li>Strategic investment</li>
+                    <li>Regional joint ventures</li>
+                    <li>Research collaboration</li>
+                    <li>Technology licensing</li>
+                    <li>Commercial and education partnerships</li>
+                  </>
+                </ul>
+                <p>
+                  There are no published investment returns, customer claims or
+                  funding achievements.
+                </p>
+              </>
+            </aside>
+          </>
+        </section>
+      </>
+    </>
+  )
+}
+{page.kind === 'ecosystem' && <TechnologyEcosystem />}

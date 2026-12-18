@@ -1,0 +1,105 @@
+---
+import Corporate from '../../layouts/Corporate.astro';
+import AcademyIntroduction from '../../components/academy/AcademyIntroduction.astro';
+import CountryCurrency from '../../components/academy/CountryCurrency.astro';
+import CampaignAnnouncement from '../../components/academy/CampaignAnnouncement.astro';
+
+import ProgrammeCard from '../../components/academy/ProgrammeCard.astro';
+import { categories, programmes } from '../../data/academy';
+const intro =
+  'Professional education in cybersecurity, AI security, secure engineering and post-quantum readiness.';
+---
+
+<Corporate title="Academy" description={intro}
+  ><CampaignAnnouncement /><AcademyIntroduction /><div class="shell content-stack" id="catalogue">
+    <CountryCurrency />
+    <header class="catalogue-heading">
+      <p class="eyebrow">The full catalogue</p>
+      <h2>Build the capability your next role demands.</h2>
+      <p>
+        Explore every published pathway across cyber defence, AI security, cloud
+        engineering, ISO readiness and secure software. Tuition updates from the
+        selected country when a verified quote is available.
+      </p>
+      <div class="catalogue-highlights" aria-label="Catalogue highlights">
+        <span><strong>{programmes.filter((p) => p.status !== 'research').length}</strong> professional programmes</span>
+        <span><strong>{categories.length}</strong> capability tracks</span>
+        <span><strong>Local</strong> currency guidance</span>
+      </div>
+    </header>
+    <div class="catalogue-search">
+      <label for="programme-query">Search programmes</label><input
+        type="search"
+        id="programme-query"
+        aria-describedby="programme-count"
+      /><p id="programme-count" role="status"></p>
+    </div><span id="cybersecurity"></span><span id="prog-foundations"
+    ></span><span id="prog-fasttrack"></span><span id="payment"></span><span
+      id="apply"></span><p>
+      Tuition excludes certification and exam costs, hardware and internet
+      access. Available programmes depend on cohort capacity.
+    </p>{
+      categories.map((category, index) => (
+        <details data-programme-category open>
+          <>
+            <summary>
+              <h2>{category}</h2>
+            </summary>
+            <div class="programme-grid">
+              {programmes
+                .filter((programme) => programme.category === index)
+                .map((programme) => (
+                  <ProgrammeCard programme={programme} />
+                ))}
+            </div>
+          </>
+        </details>
+      ))
+    }
+  </div></Corporate
+>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#programme-query');
+  const report = document.querySelector('#programme-count');
+  const groups = [
+    ...document.querySelectorAll<HTMLElement>('[data-programme-category]'),
+  ];
+  const cards = groups.flatMap((group) => [
+    ...group.querySelectorAll<HTMLElement>('[data-programme-card]'),
+  ]);
+  let entries: { card: HTMLElement; text: string }[] | undefined;
+  if (search && report) {
+    search.closest<HTMLElement>('.catalogue-search')?.removeAttribute('hidden');
+    const filter = () => {
+      entries ??= cards.map((card) => ({
+        card,
+        text: card.textContent?.toLowerCase() ?? '',
+      }));
+      const terms = search.value
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      for (const { card, text } of entries) {
+        const hidden = !terms.every((term) => text.includes(term));
+        if (card.hidden !== hidden) card.hidden = hidden;
+        if (!card.hidden) count++;
+      }
+      for (const [index, group] of groups.entries()) {
+        group.hidden = !group.querySelector(
+          '[data-programme-card]:not([hidden])',
+        );
+        (group as HTMLDetailsElement).open =
+          terms.length > 0 ? !group.hidden : index === 0;
+      }
+      report.textContent = count
+        ? count + (count === 1 ? ' programme' : ' programmes')
+        : 'No programmes match your search.';
+    };
+    search.addEventListener('input', filter);
+    if (search.value.trim()) filter();
+    else report.textContent = cards.length + ' programmes';
+  }
+</script>

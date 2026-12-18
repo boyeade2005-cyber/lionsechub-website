@@ -1,0 +1,34 @@
+---
+interface Props {
+  title: string;
+  steps: readonly (readonly [string, string, string])[];
+}
+const { title, steps } = Astro.props;
+---
+
+<section
+  class="engineering-walkthrough"
+  id="demonstration"
+  aria-labelledby="walkthrough-title"
+>
+  <p class="eyebrow">Engineering walkthrough</p>
+  <h2 id="walkthrough-title">{title}</h2>
+  <p>Choose a stage to inspect the input, decision and evidence.</p>
+  <ol class="engineering-flow">
+    {
+      steps.map(([label, input, evidence], index) => (
+        <li>
+          <details open={index === 0}>
+            <summary>{label}</summary>
+            <>
+              <p>{input}</p>
+              <p>
+                <strong>Evidence to retain</strong> {evidence}
+              </p>
+            </>
+          </details>
+        </li>
+      ))
+    }
+  </ol>
+</section>

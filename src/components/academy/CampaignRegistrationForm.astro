@@ -1,0 +1,135 @@
+---
+import CountryCurrency from './CountryCurrency.astro';
+import { campaignProgrammes, january2027Campaign } from '../../data/campaigns';
+import { plans } from '../../data/academy';
+import { formatMoney } from '../../lib/pricing';
+
+const campaignProgrammesList = campaignProgrammes(january2027Campaign);
+const firstProgramme = campaignProgrammesList[0];
+---
+
+<form
+  class="campaign-registration"
+  data-campaign-registration
+  data-campaign-id={january2027Campaign.id}
+  novalidate
+>
+  <p class="form-status" data-registration-status role="status" tabindex="-1">
+    Registration is ready. Complete the form to receive a registration reference.
+  </p>
+  <input type="hidden" name="campaign" value={january2027Campaign.id} />
+  <fieldset>
+    <legend>01 · Your details</legend>
+    <div class="field-row">
+      <label
+        >Full name<input name="name" autocomplete="name" maxlength="100" required
+      /></label>
+      <label
+        >Email address<input
+          type="email"
+          name="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+      /></label>
+    </div>
+    <div class="field-row">
+      <label
+        >WhatsApp number<input
+          type="tel"
+          name="whatsapp"
+          autocomplete="tel"
+          maxlength="32"
+          placeholder="+234 …"
+          required
+      /></label>
+      <label
+        >Experience level <span class="optional">(optional)</span><select
+          name="experience"
+        >
+          <option value="">Select if useful</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="professional">Professional</option>
+        </select></label
+      >
+    </div>
+    <CountryCurrency />
+  </fieldset>
+  <fieldset>
+    <legend>02 · Programme and payment plan</legend>
+    <label
+      >Programme<select name="programme" data-registration-programme required>
+        {
+          campaignProgrammesList.map((programme) => (
+            <option value={programme.id} data-base-tuition={programme.baseMinor}>
+              {programme.title}
+            </option>
+          ))
+        }
+      </select></label
+    >
+    <a class="text-link" data-registration-programme-link href={
+      '/academy/programmes/' + firstProgramme?.id
+    }>Review programme details</a>
+    <label
+      >Payment plan<select name="plan" data-registration-plan required>
+        <option value="Full payment">Full payment</option>
+        {
+          Object.keys(plans[firstProgramme?.id as keyof typeof plans] ?? {}).map(
+            (label) => <option value={label}>{label}</option>,
+          )
+        }
+        <option value="Request a custom schedule">Request a custom schedule</option>
+      </select></label
+    >
+    <div class="registration-quote" aria-live="polite">
+      <p class="eyebrow">Current tuition guidance</p>
+      <strong
+        data-registration-tuition
+        data-tuition={firstProgramme?.baseMinor}
+        data-programme={firstProgramme?.id}
+        data-default-tuition={
+          firstProgramme ? formatMoney(firstProgramme.baseMinor, 'NGN') : ''
+        }
+      >{firstProgramme ? formatMoney(firstProgramme.baseMinor, 'NGN') : '—'}</strong>
+      <ol data-registration-plan-review></ol>
+      <p data-registration-quote-note>
+        The approved invoice confirms the settlement currency, taxes, payment
+        terms and any outstanding balance before payment.
+      </p>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>03 · Acknowledgements</legend>
+    <label
+      >Anything else we should know? <span class="optional">(optional)</span><textarea
+        name="message"
+        maxlength="2000"
+        rows="4"
+      ></textarea></label
+    >
+    <p>
+      No account is required. Registration is received for review; it does not
+      by itself confirm payment, admission or course access.
+    </p>
+    <p>
+      Refund terms: any approved refund or cancellation follows the applicable
+      Academy terms and the approved invoice. No payment is due on this form.
+    </p>
+    <label class="consent"
+      ><input name="consent" type="checkbox" required /> I acknowledge the
+      <a href="/terms">terms</a> and <a href="/privacy">privacy notice</a>.</label
+    >
+  </fieldset>
+  <div data-turnstile></div>
+  <button class="button primary" type="submit">Receive registration reference</button>
+  <p class="form-footnote">
+    Never send a PIN, OTP, password or card credentials. Payment instructions
+    appear only after a registration reference and approved invoice exist.
+  </p>
+  <noscript
+    ><p>JavaScript is required for registration. Contact admissions by email.</p></noscript
+  >
+</form>
+<script src="../../lib/client/campaign-registration.ts"></script>

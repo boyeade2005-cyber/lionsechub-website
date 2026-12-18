@@ -1,0 +1,36 @@
+---
+import { canPublish, type Person } from '../../data/people';
+const { person } = Astro.props as { person: Person };
+---
+
+{
+  canPublish(person) && (
+    <article class:list={['person-profile', { 'no-portrait': !person.portrait }]} id={person.id}>
+      <>
+        {person.portrait && (
+          <img
+            src={person.portrait}
+            alt={person.name}
+            width="480"
+            height="600"
+            loading="lazy"
+          />
+        )}
+        <div>
+          <>
+            <p class="eyebrow">{person.title}</p>
+            <h2>{person.name}</h2>
+            <p>{person.biography}</p>
+            {
+              person.id === 'scott-altiparmak' ? (
+                <a href="/faculty#scott-altiparmak">Faculty profile →</a>
+              ) : (
+                <a href={'/leadership/' + person.id}>Professional profile →</a>
+              )
+            }
+          </>
+        </div>
+      </>
+    </article>
+  )
+}

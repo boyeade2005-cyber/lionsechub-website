@@ -1,0 +1,93 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import IntroductionVideo from '../IntroductionVideo.astro';
+import classroom from '../../assets/global/classroom.jpg';
+---
+
+<section class="gateway-section academy-opening">
+  <div class="shell editorial-duo">
+    <div>
+      <p class="eyebrow">LionSec Academy</p><h1>
+        We Don't Just Teach Technology. We Build the People Who Secure Its
+        Future.
+      </h1><p class="lede">
+        Practical engineering. Realistic laboratories. Evidence of what you can
+        build and defend.
+      </p><div class="actions">
+        <a class="button primary" href="#catalogue">Find your programme</a><a
+          href="/academy/start-here">Start here →</a>
+      </div>
+    </div><figure>
+      <ResponsiveImage
+        src={classroom}
+        alt="A lecturer guiding a diverse group of learners"
+        priority
+      />
+    </figure>
+  </div>
+</section>
+<section class="gateway-section editorial">
+  <div class="shell editorial-duo">
+    <div>
+      <p class="eyebrow">Why LionSec Academy</p><h2>
+        Capability you can demonstrate.
+      </h2><ol class="learning-principles">
+        <li>
+          <div>
+            <h3>Build in realistic laboratories</h3><p>
+              Work through authorized scenarios, investigate failures and
+              explain the decisions behind your solution.
+            </p>
+          </div>
+        </li><li>
+          <div>
+            <h3>Develop with technical mentorship</h3><p>
+              Use guided review to turn questions into engineering habits,
+              clearer communication and stronger judgement.
+            </p>
+          </div>
+        </li><li>
+          <div>
+            <h3>Leave evidence of your progress</h3><p>
+              Capstones, documented experiments and portfolio work connect
+              learning to professional conversations.
+            </p>
+          </div>
+        </li>
+      </ol><a href="/academy/career-foundry">Explore Career Foundry →</a>
+      <p class="photo-disclosure">
+        Meet our approved faculty:{' '}
+        <a href="/leadership/scott-altiparmak">
+          Scott Altiparmak, Information Security &amp; Digital Engagement Lead
+        </a>.
+      </p>
+    </div><div id="introduction">
+      <IntroductionVideo /><p class="photo-disclosure">
+        The introduction presents career perspectives. Speakers are not
+        represented as LionSec faculty.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="shell gateway-section">
+  <div class="region-panels">
+    <article>
+      <p class="eyebrow">Choose a direction</p><h2>Start Here</h2><p>
+        Connect your current experience to a role-based pathway in defence,
+        engineering, governance or research.
+      </p><a href="/academy/start-here">Find your path →</a>
+    </article><article>
+      <p class="eyebrow">Build with others</p><h2>Global community</h2><p>
+        Explore collaborative practice, mentorship and the standards for
+        publishing real project evidence.
+      </p><a href="/academy/community">Learning community →</a>
+    </article><article>
+      <p class="eyebrow">Develop your organization</p><h2>
+        Corporate education
+      </h2><p>
+        Scope learning around your systems and skills gaps. Group proposals and
+        agreed payment schedules support planning.
+      </p><a href="/academy/corporate-training">Discuss corporate training →</a>
+    </article>
+  </div>
+</section>

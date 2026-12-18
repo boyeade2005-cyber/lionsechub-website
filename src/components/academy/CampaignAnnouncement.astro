@@ -1,0 +1,20 @@
+---
+import { campaignPhase, january2027Campaign } from '../../data/campaigns';
+const phase = campaignPhase(january2027Campaign);
+const label =
+  phase === 'early_bird'
+    ? 'January 2027 registration is open'
+    : phase === 'standard'
+      ? 'January 2027 standard registration is open'
+      : phase === 'before_open'
+        ? 'January 2027 registration opens soon'
+        : 'January 2027 intake information';
+---
+
+<aside class="campaign-announcement" data-campaign-announcement>
+  <div class="shell campaign-announcement-inner">
+    <span class="campaign-announcement-mark" aria-hidden="true">01·27</span>
+    <p><strong>{label}</strong> Confirmed programmes in cybersecurity, AI security, cloud security, ISO readiness and secure engineering.</p>
+    <a href="/academy/january-2027">Explore the intake <span aria-hidden="true">→</span></a>
+  </div>
+</aside>

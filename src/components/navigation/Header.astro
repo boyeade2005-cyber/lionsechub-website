@@ -1,0 +1,59 @@
+---
+import { navigation } from '../../data/navigation';
+import GlobalSelector from './GlobalSelector.astro';
+import BrandMark from './BrandMark.astro';
+import MegaMenu from './MegaMenu.astro';
+import MobileNavigation from './MobileNavigation.astro';
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="LionSec Hub home"
+      ><BrandMark /><span>LionSec <b>Hub</b></span></a
+    >
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {navigation.map((group) => <MegaMenu group={group} />)}
+    </nav>
+    <GlobalSelector /><a class="button header-action" href="/proposal"
+      >Request a Proposal</a
+    ><MobileNavigation />
+  </div>
+</header>
+<script>
+  const header = document.querySelector('.site-header');
+  header?.addEventListener(
+    'toggle',
+    (event) => {
+      if (!(event.target instanceof HTMLDetailsElement) || !event.target.open)
+        return;
+      const menu = event.target;
+      menu
+        .closest('nav')
+        ?.querySelectorAll('.nav-group[open]')
+        .forEach((item) => {
+          if (item !== menu) item.removeAttribute('open');
+        });
+    },
+    true,
+  );
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key !== 'Escape' ||
+      !(document.activeElement instanceof HTMLElement)
+    )
+      return;
+    const menu = document.activeElement.closest<HTMLDetailsElement>(
+      '.site-header details[open]',
+    );
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target instanceof Node && !header?.contains(event.target))
+      header
+        ?.querySelectorAll('details[open]')
+        .forEach((menu) => menu.removeAttribute('open'));
+  });
+</script>

@@ -1,0 +1,134 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AdmissionsExperience from '../components/academy/AdmissionsExperience.astro';
+import Corporate from '../layouts/Corporate.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Status from '../components/Status.astro';
+import Enquiry from '../components/forms/Enquiry.astro';
+import TechnologyExperience from '../components/enterprise/TechnologyExperience.astro';
+import HeritageSections from '../components/enterprise/HeritageSections.astro';
+import ResearchRoadmap from '../components/enterprise/ResearchRoadmap.astro';
+import CompanyStory from '../components/enterprise/CorporateOverview.astro';
+import GlobalExperience from '../components/enterprise/GlobalExperience.astro';
+import { globalPages } from '../data/global-pages';
+import type { Page } from '../content/site';
+import TechnologyEcosystem from '../components/visuals/TechnologyEcosystem.astro';
+import PortfolioLanding from '../components/enterprise/PortfolioLanding.astro';
+import ProposalExperience from '../components/enterprise/ProposalExperience.astro';
+import DivisionLanding from '../components/enterprise/DivisionLanding.astro';
+import TechnologyLandscape from '../components/enterprise/TechnologyLandscape.astro';
+import QuantumSecurityExperience from '../components/enterprise/QuantumSecurityExperience.astro';
+import AgenticAIExperience from '../components/enterprise/AgenticAIExperience.astro';
+import MonteviaExperience from '../components/enterprise/MonteviaExperience.astro';
+import { experiences } from '../content/experiences';
+import { pages } from '../content/site';
+export const getStaticPaths = (() =>
+  ([...pages, ...globalPages] as Page[]).map((page) => ({
+    params: { slug: page.path.slice(1) },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+const { page } = Astro.props;
+const globalPage = globalPages.find((p) => p.path === page.path);
+const enquiry = (
+  {
+    '/research/partnerships': [
+      'Discuss a partnership',
+      'Partnership or investment enquiry',
+    ],
+  } as Record<string, [string, string]>
+)[page.path];
+---
+
+<Corporate title={page.title} description={page.intro}>
+  {
+    globalPage ? (
+      <GlobalExperience page={globalPage} />
+    ) : page.path === '/about' ? (
+      <CompanyStory />
+    ) : page.path === '/academy/admissions' ? (
+      <AdmissionsExperience />
+    ) : page.path === '/proposal' ? (
+      <ProposalExperience />
+    ) : ['/services', '/industries'].includes(page.path) ? (
+      <PortfolioLanding page={page} />
+    ) : page.path === '/quantum-security' ? (
+      <QuantumSecurityExperience />
+    ) : page.path === '/agentic-ai-security' ? (
+      <AgenticAIExperience />
+    ) : page.path === '/ventures/montevia' ? (
+      <MonteviaExperience />
+    ) : experiences[page.path] ? (
+      <TechnologyExperience page={page} />
+    ) : page.path === '/technologies' ? (
+      <TechnologyLandscape />
+    ) : page.path === '/research' ? (
+      <DivisionLanding page={page} />
+    ) : (
+      <>
+        <header class="shell inner-hero">
+          <>
+            <Breadcrumbs current={page.title} />
+            <Hero
+              title={page.title}
+              label={page.group}
+              description={page.intro}
+            >
+              {page.status && <Status label={page.status} />}
+            </Hero>
+          </>
+        </header>
+        <div class="shell content-stack">
+          {page.sections?.map(([title, body]) => (
+            <section>
+              <>
+                <h2>{title}</h2>
+                <p>{body}</p>
+              </>
+            </section>
+          ))}
+          {page.path === '/services' && <span id="quantum" />}
+
+          {page.path === '/post-quantum-cryptography' && (
+            <a href="https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved">
+              Read NIST’s published standards ↗
+            </a>
+          )}
+          {page.path === '/curriculum' && (
+            <a href="/academy">View the Academy catalogue ↗</a>
+          )}
+          {page.links && (
+            <section>
+              <>
+                <h2>Explore</h2>
+                <ul class="link-list">
+                  {page.links.map(({ title, path }) => (
+                    <li>
+                      <a href={path}>
+                        {title}
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            </section>
+          )}
+          {enquiry && <Enquiry label={enquiry[0]} subject={enquiry[1]} />}
+          {['Solutions', 'Flagship discipline', 'Industries'].includes(
+            page.group,
+          ) && (
+            <div>
+              <a class="button primary" href="/proposal">
+                Discuss your security requirements ↗
+              </a>
+            </div>
+          )}
+        </div>
+      </>
+    )
+  }
+  {page.path === '/research' && <ResearchRoadmap />}
+  {page.path === '/technologies' && <TechnologyEcosystem />}
+  <HeritageSections path={page.path} />
+</Corporate>

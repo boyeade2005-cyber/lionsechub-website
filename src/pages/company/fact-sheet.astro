@@ -1,0 +1,25 @@
+---
+import Corporate from '../../layouts/Corporate.astro';
+import { organization, publicFacts } from '../../data/organization';
+const description = 'Verified public facts about LionSec Hub, its security engineering focus, delivery model and development initiatives.';
+---
+
+<Corporate title="Company fact sheet" description={description}>
+  <section class="portfolio-hero">
+    <div class="shell">
+      <p class="eyebrow">Public reference</p>
+      <h1>{organization.name} fact sheet</h1>
+      <p class="lede">A concise, reviewable source for journalists, partners, researchers and search systems.</p>
+    </div>
+  </section>
+  <section class="gateway-section editorial">
+    <div class="shell content-stack">
+      <h2>Verified organizational information</h2>
+      <dl class="fact-sheet">
+        {publicFacts.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <p>Capabilities and initiatives are described according to their current status. Proposed products, research directions and ventures are not represented as deployed services, formal partnerships or regulated financial products.</p>
+      <p><a href="/trust">Review trust and legal identity</a> · <a href="/about">About LionSec Hub</a> · <a href="/press">Media and announcements</a></p>
+    </div>
+  </section>
+</Corporate>

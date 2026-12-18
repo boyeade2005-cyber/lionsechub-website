@@ -1,0 +1,16 @@
+---
+import { industries } from '../../content/site';
+---
+
+<ul class="link-list">
+  {
+    industries.map(({ path, title }) => (
+      <li>
+        <a href={path}>
+          {title}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

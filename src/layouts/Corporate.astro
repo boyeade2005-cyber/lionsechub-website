@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { localeFromPath } from '../lib/i18n';
+import '../styles/experiences.css';
+import '../styles/heritage.css';
+import '../styles/global-experience.css';
+import Header from '../components/navigation/Header.astro';
+import Footer from '../components/navigation/Footer.astro';
+import Seo from '../components/Seo.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const draft =
+  locale !== 'en' &&
+  !(process.env.APPROVED_LOCALES ?? 'en').split(',').includes(locale);
+interface Props {
+  title: string;
+  description: string;
+}
+---
+
+<!doctype html>
+<html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><meta name="theme-color" content="#020A13" /><Seo
+      {...Astro.props}
+    /></head
+  ><body
+    ><a class="skip" href="#main">Skip to content</a><Header />{
+      draft && (
+        <aside class="translation-notice">
+          Translation review preview · Traduction en cours de validation · ترجمة
+          قيد المراجعة
+        </aside>
+      )
+    }<main id="main" tabindex="-1">
+      <slot />
+    </main><Footer /></body>
+</html>

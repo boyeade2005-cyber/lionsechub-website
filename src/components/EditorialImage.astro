@@ -1,0 +1,14 @@
+---
+import ResponsiveImage from './ResponsiveImage.astro';
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  priority?: boolean;
+}
+const { caption, ...image } = Astro.props;
+---
+
+<figure class="editorial-image">
+  <ResponsiveImage {...image} /><figcaption>{caption}</figcaption>
+</figure>

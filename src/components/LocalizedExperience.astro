@@ -1,0 +1,221 @@
+---
+import { t, localizedPath, type Locale } from '../lib/i18n';
+import ApplicationForm from './forms/ApplicationForm.astro';
+import CountryCurrency from './academy/CountryCurrency.astro';
+import descriptions from '../data/programme-translations.json';
+import { programmes } from '../data/academy';
+import { formatMoney } from '../lib/pricing';
+const { locale, path } = Astro.props as { locale: Locale; path: string };
+const copy = t(locale),
+  fr = locale === 'fr';
+const legal = fr
+  ? [
+      [
+        'Finalité',
+        'Nous traitons les informations fournies pour examiner les candidatures, les demandes commerciales et les propositions de partenariat. Ne transmettez aucun mot de passe, pièce d’identité ou document confidentiel.',
+      ],
+      [
+        'Traitement et conservation',
+        'L’architecture prévoit Supabase pour le stockage, Resend pour les confirmations et Cloudflare Turnstile pour la protection des formulaires. Les demandes non abouties sont prévues pour suppression après 90 jours, sous réserve d’une politique validée. Les dossiers acceptés nécessitent une politique de conservation distincte.',
+      ],
+      [
+        'Vos choix',
+        'Le pays, la devise et la langue sont indépendants. Les préférences peuvent être conservées dans votre navigateur. Aucune localisation GPS précise n’est demandée. Contactez lionsechub@gmail.com pour une demande relative à vos données.',
+      ],
+    ]
+  : [
+      [
+        'الغرض',
+        'نعالج المعلومات المقدمة لمراجعة طلبات القبول والاستفسارات التجارية ومقترحات الشراكة. لا ترسل كلمات مرور أو وثائق هوية أو مستندات سرية.',
+      ],
+      [
+        'المعالجة والاحتفاظ',
+        'تستخدم البنية المخططة Supabase للتخزين وResend للتأكيدات وCloudflare Turnstile لحماية النماذج. تُحذف الطلبات غير المكتملة بعد 90 يوماً وفق سياسة معتمدة. تتطلب السجلات المقبولة سياسة احتفاظ منفصلة.',
+      ],
+      [
+        'خياراتك',
+        'البلد والعملة واللغة إعدادات مستقلة. يمكن حفظ التفضيلات في متصفحك. لا نطلب موقع GPS دقيقاً. للتواصل بشأن بياناتك، استخدم lionsechub@gmail.com.',
+      ],
+    ];
+---
+
+<section class="shell inner-hero">
+  <p class="eyebrow">LionSec Hub</p><h1>
+    {
+      path === 'initiatives/gulf-technology'
+        ? 'LionSec Gulf Technology Initiative'
+        : path === 'academy/admissions'
+          ? fr
+            ? 'Candidature à l’Académie'
+            : 'التقديم للأكاديمية'
+          : path === 'academy'
+            ? fr
+              ? 'Former les personnes qui protègent notre avenir.'
+              : 'نبني قدرات من يحمون مستقبل التكنولوجيا.'
+            : path === 'privacy'
+              ? copy.privacy
+              : fr
+                ? 'L’ingénierie de sécurité au-delà du connu.'
+                : 'هندسة الأمن إلى ما وراء المألوف.'
+    }
+  </h1><p class="lede">
+    {
+      fr
+        ? 'Cybersécurité, assurance de l’IA et résilience cryptographique pour les systèmes qui comptent.'
+        : 'الأمن السيبراني وضمان الذكاء الاصطناعي والمرونة التشفيرية للأنظمة المهمة.'
+    }
+  </p>
+</section>
+{
+  path === 'academy/admissions' ? (
+    <section class="shell gateway-section">
+      <ApplicationForm />
+    </section>
+  ) : path === 'privacy' ? (
+    <div class="shell content-stack">
+      {legal.map(([title, body]) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+  ) : path === 'academy' ? (
+    <section class="shell content-stack">
+      <>
+        <CountryCurrency />
+        <p>
+          {fr
+            ? 'Les titres techniques sont conservés dans leur langue de référence. Les descriptions traduites sont en cours de validation académique.'
+            : 'تُحفظ العناوين التقنية بلغتها المرجعية. الأوصاف المترجمة قيد المراجعة الأكاديمية.'}
+        </p>
+        <div class="programme-grid">
+          {programmes.map((p) => (
+            <article class="programme" data-programme-card>
+              <h2 lang="en">{p.title}</h2>
+              <p>
+                {
+                  descriptions[p.id as keyof typeof descriptions][
+                    locale as 'fr' | 'ar'
+                  ]
+                }
+              </p>
+              <p>
+                {p.weeks} {copy.weeks}
+              </p>
+              <b
+                data-tuition={p.baseMinor}
+                data-programme={p.id}
+                data-default-tuition={formatMoney(p.baseMinor, 'NGN')}
+              >
+                {formatMoney(p.baseMinor, 'NGN')}
+              </b>
+              <a
+                href={
+                  localizedPath('/academy/admissions', locale) +
+                  '?programme=' +
+                  p.id
+                }
+              >
+                {p.status === 'available'
+                  ? copy.apply
+                  : p.status === 'upcoming'
+                    ? copy.interest
+                    : copy.researchEnquiry}
+              </a>
+            </article>
+          ))}
+        </div>
+      </>
+    </section>
+  ) : path === 'initiatives/gulf-technology' ? (
+    <section class="shell content-stack">
+      <p>
+        {fr
+          ? 'Une initiative proposée d’investissement et de partenariat pour les infrastructures résilientes, les compétences locales et la recherche appliquée. Aucune approbation gouvernementale, aucun contrat public et aucun bureau régional ne sont revendiqués.'
+          : 'مبادرة مقترحة للاستثمار والشراكة في البنية التحتية المرنة والمهارات المحلية والبحث التطبيقي. لا ندّعي تأييداً حكومياً أو عقوداً حكومية أو مكاتب إقليمية.'}
+      </p>
+      {(fr
+        ? [
+            [
+              'Infrastructure post-quantique',
+              'Découvrir les dépendances cryptographiques, hiérarchiser les données durables et organiser une migration progressive.',
+            ],
+            [
+              'IA souveraine et agents',
+              'Définir les frontières des données, les identités des agents, les permissions des outils et la supervision humaine.',
+            ],
+            [
+              'Compétences et propriété intellectuelle',
+              'Proposer des parcours de formation, du transfert de technologie et une recherche gouvernée conjointement. Les emplois et coentreprises restent soumis à financement et accords.',
+            ],
+          ]
+        : [
+            [
+              'البنية التحتية المقاومة للكم',
+              'اكتشاف الاعتماديات التشفيرية وتحديد أولوية البيانات طويلة الأجل والتخطيط لانتقال تدريجي.',
+            ],
+            [
+              'الذكاء الاصطناعي السيادي والوكلاء',
+              'تحديد حدود البيانات وهويات الوكلاء وصلاحيات الأدوات والموافقة البشرية وقابلية التدقيق.',
+            ],
+            [
+              'المهارات والملكية الفكرية',
+              'اقتراح مسارات تدريب ونقل تقني وبحث مشترك الحوكمة. تخضع فرص العمل والمشاريع المشتركة للتمويل والاتفاقيات.',
+            ],
+          ]
+      ).map(([title, text]) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+      <p>
+        {fr
+          ? 'La pertinence pour Vision 2030 concerne la résilience numérique et les talents nationaux, sous réserve des exigences locales.'
+          : 'ترتبط الصلة برؤية 2030 بالمرونة الرقمية وتنمية المواهب الوطنية، مع الالتزام بالمتطلبات المحلية.'}
+      </p>
+      <>
+        <a href="https://nca.gov.sa/ar/national-cybersecurity-strategy/">
+          {fr
+            ? 'Stratégie nationale saoudienne de cybersécurité'
+            : 'الاستراتيجية الوطنية السعودية للأمن السيبراني'}{' '}
+          ↗
+        </a>
+        <a class="button" href="/investors">
+          {fr ? 'Relations investisseurs' : 'علاقات المستثمرين'}
+        </a>
+      </>
+    </section>
+  ) : (
+    <section class="shell gateway-section">
+      <>
+        <div class="region-panels">
+          {[
+            [fr ? 'Sécurité quantique' : 'الأمن الكمي', '/quantum-security'],
+            [
+              fr ? 'Sécurité des agents IA' : 'أمن وكلاء الذكاء الاصطناعي',
+              '/agentic-ai-security',
+            ],
+            [copy.academy, localizedPath('/academy', locale)],
+          ].map(([name, url]) => (
+            <article>
+              <h2>{name}</h2>
+              <a href={url}>{fr ? 'Explorer' : 'استكشف'} →</a>
+            </article>
+          ))}
+        </div>
+        <div class="actions">
+          <>
+            <a class="button primary" href="/proposal">
+              {copy.proposal}
+            </a>
+            <a href={localizedPath('/initiatives/gulf-technology', locale)}>
+              LionSec Gulf Technology Initiative →
+            </a>
+          </>
+        </div>
+      </>
+    </section>
+  )
+}

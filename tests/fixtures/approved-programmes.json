@@ -1,0 +1,479 @@
+[
+  {
+    "id": "cybersecurity-foundations",
+    "title": "Cybersecurity Foundations",
+    "description": "Complete beginner pathway: IT, networking, Linux, security fundamentals and practical labs.",
+    "category": 0,
+    "weeks": 16,
+    "baseMinor": 35000000,
+    "status": "available"
+  },
+  {
+    "id": "cybersecurity-technical-fast-track",
+    "title": "Cybersecurity Technical Fast-Track",
+    "description": "Accelerated pathway for people who already understand computers, networking or Linux.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 25000000,
+    "status": "available"
+  },
+  {
+    "id": "soc-analyst-security-operations",
+    "title": "SOC Analyst & Security Operations",
+    "description": "Logs, detection workflow, SIEM foundations, alert triage and reporting discipline.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "ethical-hacking-penetration-testing",
+    "title": "Ethical Hacking & Penetration Testing",
+    "description": "Recon → exploitation → reporting → retest. Web/API + internal testing discipline in authorised lab environments.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "digital-forensics-incident-response",
+    "title": "Digital Forensics & Incident Response",
+    "description": "Evidence handling, timelines, triage and incident workflow - the discipline behind real investigations.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "siem-detection-engineering",
+    "title": "SIEM & Detection Engineering",
+    "description": "SIEM deployment, log pipelines, detection-as-code and alert quality engineering.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "threat-intelligence-osint",
+    "title": "Threat Intelligence & OSINT",
+    "description": "Actor tracking, reporting and open-source intelligence for security and investigation.",
+    "category": 0,
+    "weeks": 10,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "web-application-api-security",
+    "title": "Web Application & API Security",
+    "description": "OWASP-aligned web and API assessment, testing and remediation guidance.",
+    "category": 0,
+    "weeks": 10,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "malware-analysis",
+    "title": "Malware Analysis",
+    "description": "Static and dynamic analysis, behavioural inspection and reverse-engineering fundamentals.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 60000000,
+    "status": "available"
+  },
+  {
+    "id": "red-team-operations",
+    "title": "Red Team Operations",
+    "description": "Controlled adversary emulation for defence validation - scoped, authorised lab work only.",
+    "category": 0,
+    "weeks": 12,
+    "baseMinor": 65000000,
+    "status": "available"
+  },
+  {
+    "id": "network-security",
+    "title": "Network Security",
+    "description": "Networking fundamentals with a security lens - the backbone of every security career.",
+    "category": 0,
+    "weeks": 8,
+    "baseMinor": 30000000,
+    "status": "available"
+  },
+  {
+    "id": "threat-hunting-incident-detection",
+    "title": "Threat Hunting & Incident Detection",
+    "description": "Hypothesis-driven hunting across endpoints, logs and network telemetry.",
+    "category": 0,
+    "weeks": 10,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "ai-security-foundations",
+    "title": "AI Security Foundations",
+    "description": "AI system risks, threat modelling and security fundamentals.",
+    "category": 1,
+    "weeks": 8,
+    "baseMinor": 35000000,
+    "status": "available"
+  },
+  {
+    "id": "ai-red-teaming-adversarial-testing",
+    "title": "AI Red Teaming & Adversarial Testing",
+    "description": "Structured adversarial testing of AI systems.",
+    "category": 1,
+    "weeks": 10,
+    "baseMinor": 55000000,
+    "status": "available"
+  },
+  {
+    "id": "llm-security-prompt-injection-defence",
+    "title": "LLM Security & Prompt Injection Defence",
+    "description": "OWASP Top 10 for LLMs, prompt injection and leakage.",
+    "category": 1,
+    "weeks": 8,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "generative-ai-security-engineering",
+    "title": "Generative AI Security Engineering",
+    "description": "Secure deployment and monitoring of generative systems.",
+    "category": 1,
+    "weeks": 10,
+    "baseMinor": 55000000,
+    "status": "available"
+  },
+  {
+    "id": "machine-learning-security",
+    "title": "Machine Learning Security",
+    "description": "Adversarial ML, poisoning and model integrity.",
+    "category": 1,
+    "weeks": 10,
+    "baseMinor": 55000000,
+    "status": "available"
+  },
+  {
+    "id": "secure-ai-development-mlops",
+    "title": "Secure AI Development & MLOps",
+    "description": "Secure pipelines, model supply-chain and deployment security.",
+    "category": 1,
+    "weeks": 12,
+    "baseMinor": 60000000,
+    "status": "available"
+  },
+  {
+    "id": "ai-threat-modelling-risk-assessment",
+    "title": "AI Threat Modelling & Risk Assessment",
+    "description": "Systematic AI risk identification and treatment.",
+    "category": 1,
+    "weeks": 8,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "ai-governance-risk-compliance",
+    "title": "AI Governance, Risk & Compliance",
+    "description": "AI governance frameworks and regulatory readiness.",
+    "category": 1,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "agentic-ai-ai-agent-security",
+    "title": "Agentic AI & AI Agent Security",
+    "description": "Tool permissions, autonomy risks and agent security.",
+    "category": 1,
+    "weeks": 8,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "ai-supply-chain-model-integrity-security",
+    "title": "AI Supply Chain & Model Integrity Security",
+    "description": "Model provenance, datasets and supply-chain risk.",
+    "category": 1,
+    "weeks": 8,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "cloud-security-engineering-aws-azure",
+    "title": "Cloud Security Engineering (AWS/Azure)",
+    "description": "IAM, logging, misconfiguration prevention and hardening playbooks.",
+    "category": 2,
+    "weeks": 12,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "network-defence-infrastructure-hardening",
+    "title": "Network Defence & Infrastructure Hardening",
+    "description": "Segmentation, hardening baselines and exposure reduction.",
+    "category": 2,
+    "weeks": 10,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "identity-access-management-iam",
+    "title": "Identity & Access Management (IAM)",
+    "description": "Identity architecture, MFA/SSO and access governance.",
+    "category": 2,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "devsecops-secure-ci-cd-pipelines",
+    "title": "DevSecOps & Secure CI/CD Pipelines",
+    "description": "Pipeline security, secrets, SAST/DAST workflow, secure deploy.",
+    "category": 2,
+    "weeks": 12,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "container-kubernetes-security",
+    "title": "Container & Kubernetes Security",
+    "description": "Container hardening, runtime and orchestration security.",
+    "category": 2,
+    "weeks": 8,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "zero-trust-security-architecture",
+    "title": "Zero Trust Security Architecture",
+    "description": "Zero Trust principles and implementation patterns.",
+    "category": 2,
+    "weeks": 10,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "industrial-control-systems-ot-security",
+    "title": "Industrial Control Systems & OT Security",
+    "description": "OT/ICS risk, segmentation and resilience.",
+    "category": 2,
+    "weeks": 12,
+    "baseMinor": 55000000,
+    "status": "available"
+  },
+  {
+    "id": "linux-systems-security-administration",
+    "title": "Linux Systems & Security Administration",
+    "description": "Linux administration and hardening for security work.",
+    "category": 2,
+    "weeks": 8,
+    "baseMinor": 30000000,
+    "status": "available"
+  },
+  {
+    "id": "security-operations-automation",
+    "title": "Security Operations Automation",
+    "description": "SOAR concepts, playbooks and automation discipline.",
+    "category": 2,
+    "weeks": 10,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "quantum-computing-security-foundations",
+    "title": "Quantum Computing & Security Foundations",
+    "description": "Quantum concepts, threats to cryptography and security impact.",
+    "category": 3,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "post-quantum-cryptography-foundations",
+    "title": "Post-Quantum Cryptography Foundations",
+    "description": "NIST standards: ML-KEM, ML-DSA, SLH-DSA and migration concepts.",
+    "category": 3,
+    "weeks": 8,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "pqc-engineering-migration",
+    "title": "PQC Engineering & Migration",
+    "description": "Cryptographic inventory, migration planning, implementation testing and hybrid architecture.",
+    "category": 3,
+    "weeks": 12,
+    "baseMinor": 65000000,
+    "status": "available"
+  },
+  {
+    "id": "applied-cryptography-cryptographic-engineering",
+    "title": "Applied Cryptography & Cryptographic Engineering",
+    "description": "Classical cryptography, implementation and engineering discipline.",
+    "category": 3,
+    "weeks": 12,
+    "baseMinor": 65000000,
+    "status": "available"
+  },
+  {
+    "id": "qkd-fundamentals-architecture",
+    "title": "QKD Fundamentals & Architecture",
+    "description": "Theory, simulation and architecture of quantum key distribution.",
+    "category": 3,
+    "weeks": 10,
+    "baseMinor": 55000000,
+    "status": "research"
+  },
+  {
+    "id": "quantum-communications-network-security",
+    "title": "Quantum Communications & Network Security",
+    "description": "Quantum network security architecture and integration.",
+    "category": 3,
+    "weeks": 10,
+    "baseMinor": 60000000,
+    "status": "research"
+  },
+  {
+    "id": "cryptographic-agility-enterprise-migration",
+    "title": "Cryptographic Agility & Enterprise Migration",
+    "description": "Enterprise transition to post-quantum cryptography.",
+    "category": 3,
+    "weeks": 8,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "hardware-security-secure-key-management",
+    "title": "Hardware Security & Secure Key Management",
+    "description": "HSMs, secure elements and key lifecycle security.",
+    "category": 3,
+    "weeks": 10,
+    "baseMinor": 60000000,
+    "status": "available"
+  },
+  {
+    "id": "quantum-safe-infrastructure-architecture",
+    "title": "Quantum-Safe Infrastructure Architecture",
+    "description": "Designing infrastructure for the quantum era.",
+    "category": 3,
+    "weeks": 10,
+    "baseMinor": 65000000,
+    "status": "research"
+  },
+  {
+    "id": "governance-risk-compliance-grc",
+    "title": "Governance, Risk & Compliance (GRC)",
+    "description": "GRC fundamentals for security and business teams.",
+    "category": 4,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "iso-27001-implementation-readiness",
+    "title": "ISO 27001 Implementation & Readiness",
+    "description": "ISMS implementation and certification readiness.",
+    "category": 4,
+    "weeks": 10,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "cybersecurity-risk-management",
+    "title": "Cybersecurity Risk Management",
+    "description": "Risk assessment, treatment and governance.",
+    "category": 4,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "data-protection-privacy-security",
+    "title": "Data Protection & Privacy Security",
+    "description": "NDPR/GDPR-aware privacy and data protection.",
+    "category": 4,
+    "weeks": 8,
+    "baseMinor": 35000000,
+    "status": "available"
+  },
+  {
+    "id": "digital-financial-fraud-cybercrime-intelligence",
+    "title": "Digital Financial Fraud & Cybercrime Intelligence",
+    "description": "Fraud patterns, cybercrime intelligence and investigation basics.",
+    "category": 4,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "third-party-supply-chain-security",
+    "title": "Third-Party & Supply Chain Security",
+    "description": "Vendor risk and supply-chain assurance.",
+    "category": 4,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "business-continuity-cyber-resilience",
+    "title": "Business Continuity & Cyber Resilience",
+    "description": "BC/DR readiness for cyber events.",
+    "category": 4,
+    "weeks": 8,
+    "baseMinor": 40000000,
+    "status": "available"
+  },
+  {
+    "id": "cybersecurity-for-non-technical-professionals",
+    "title": "Cybersecurity for Non-Technical Professionals",
+    "description": "Risk literacy, phishing defence and secure habits for every role.",
+    "category": 4,
+    "weeks": 6,
+    "baseMinor": 20000000,
+    "status": "available"
+  },
+  {
+    "id": "python-for-cybersecurity-automation",
+    "title": "Python for Cybersecurity & Automation",
+    "description": "Python for security tooling, scripting and automation.",
+    "category": 5,
+    "weeks": 8,
+    "baseMinor": 30000000,
+    "status": "available"
+  },
+  {
+    "id": "secure-software-development",
+    "title": "Secure Software Development",
+    "description": "Secure SDLC practices for engineering teams.",
+    "category": 5,
+    "weeks": 10,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "application-security-secure-code-review",
+    "title": "Application Security & Secure Code Review",
+    "description": "Secure review discipline for engineering teams.",
+    "category": 5,
+    "weeks": 8,
+    "baseMinor": 50000000,
+    "status": "available"
+  },
+  {
+    "id": "mobile-application-security",
+    "title": "Mobile Application Security",
+    "description": "Android/iOS assessment fundamentals and secure storage.",
+    "category": 5,
+    "weeks": 10,
+    "baseMinor": 45000000,
+    "status": "available"
+  },
+  {
+    "id": "hardware-embedded-systems-security",
+    "title": "Hardware & Embedded Systems Security",
+    "description": "Firmware, embedded and hardware security basics.",
+    "category": 5,
+    "weeks": 10,
+    "baseMinor": 55000000,
+    "status": "available"
+  }
+]

@@ -1,0 +1,30 @@
+---
+---
+
+<section class="campaign-payment" data-campaign-payment>
+  <div class="payment-state" data-payment-state role="status">
+    Checking the registration and invoice state…
+  </div>
+  <div class="payment-details" data-payment-details hidden>
+    <p class="eyebrow">Manual bank transfer · NGN settlement only</p>
+    <h2>Transfer only to the approved details below.</h2>
+    <dl class="bank-details">
+      <div><dt>Bank</dt><dd data-bank-name>—</dd></div>
+      <div><dt>Account name</dt><dd data-bank-account-name>—</dd></div>
+      <div><dt>Account number</dt><dd><span data-bank-account-number>—</span> <button type="button" class="copy-button" data-copy-account>Copy account number</button></dd></div>
+      <div><dt>Currency</dt><dd data-bank-currency>NGN</dd></div>
+      <div><dt>Payment reference</dt><dd><span data-payment-reference>—</span> <button type="button" class="copy-button" data-copy-reference>Copy payment reference</button></dd></div>
+      <div><dt>Invoice amount</dt><dd data-invoice-amount>—</dd></div>
+    </dl>
+    <p class="payment-warning">Confirm the account name before transferring. Never send a PIN, OTP, password or card credentials. A receipt image alone never confirms payment or grants course access.</p>
+    <form class="receipt-form" data-receipt-form>
+      <input type="hidden" name="registration" data-registration-reference />
+      <label>Transaction reference<input name="transactionReference" maxlength="100" required /></label>
+      <label>Amount transferred (NGN)<input name="amount" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required /></label>
+      <label>Receipt file <small>JPEG, PNG or PDF · maximum 5 MB</small><input type="file" name="receipt" accept="image/jpeg,image/png,application/pdf" required /></label>
+      <label class="consent"><input type="checkbox" name="receiptAcknowledgement" required /> I confirm this receipt does not contain a PIN, OTP, password or card credentials.</label>
+      <button class="button primary" type="submit">Submit receipt for review</button>
+    </form>
+  </div>
+</section>
+<script src="../../lib/client/campaign-payment.ts"></script>

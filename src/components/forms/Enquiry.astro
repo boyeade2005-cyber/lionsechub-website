@@ -1,0 +1,94 @@
+---
+const { subject, label } = Astro.props as { subject: string; label: string };
+const proposal = subject === 'Enterprise proposal';
+const topics = [
+  'Cybersecurity and resilience',
+  'Quantum readiness',
+  'AI security',
+  'Governance and assurance',
+  'Corporate training',
+  'Other',
+];
+---
+
+<form class="enquiry" aria-label={label}>
+  {
+    proposal && (
+      <div class="field-row">
+        <label>
+          Organization{' '}
+          <input
+            name="organization"
+            autocomplete="organization"
+            maxlength="100"
+          />
+        </label>
+        <label>
+          Engagement type{' '}
+          <select name="engagement">
+            <option value="">Select a topic</option>
+            {topics.map((topic) => (
+              <option>{topic}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+    )
+  }
+  <label for="brief">Brief context (optional)</label>
+  <textarea
+    id="brief"
+    name="brief"
+    maxlength="800"
+    rows="4"
+    aria-describedby="brief-help"></textarea>
+  <p id="brief-help">
+    Leave out credentials, student records and confidential attachments. The
+    form prepares a draft in your email application.
+  </p>
+  <button type="submit" class="button primary" hidden data-subject={subject}
+    >Prepare email</button
+  >
+  <a href={'mailto:lionsechub@gmail.com?subject=' + encodeURIComponent(subject)}
+    >{label} by email</a
+  >
+</form>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.enquiry')) {
+    const button = form.querySelector('button');
+    if (!button) continue;
+    button.hidden = false;
+    const engagement = form.querySelector<HTMLSelectElement>(
+      '[name="engagement"]',
+    );
+    if (
+      engagement &&
+      new URLSearchParams(location.search).get('engagement') ===
+        'corporate-training'
+    )
+      engagement.value = 'Corporate training';
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const organization = String(fields.get('organization') ?? '')
+        .trim()
+        .slice(0, 100);
+      const topic = engagement?.selectedOptions[0]?.value ?? '';
+      const brief = String(fields.get('brief') ?? '')
+        .trim()
+        .slice(0, 800);
+      const body = [
+        organization && 'Organization: ' + organization,
+        topic && 'Engagement: ' + topic,
+        brief,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+      window.location.href =
+        'mailto:lionsechub@gmail.com?subject=' +
+        encodeURIComponent(button.dataset.subject ?? '') +
+        '&body=' +
+        encodeURIComponent(body);
+    });
+  }
+</script>

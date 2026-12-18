@@ -1,0 +1,89 @@
+---
+import type { Page } from '../../content/site';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import EditorialImage from '../EditorialImage.astro';
+import EnterpriseCTA from './EnterpriseCTA.astro';
+import electronics from '../../assets/electronics-lab.jpg';
+import collaboration from '../../assets/collaboration.jpg';
+const { page } = Astro.props as { page: Page };
+const sector = page.path === '/industries';
+---
+
+<header class="portfolio-hero">
+  <div class="shell">
+    <Breadcrumbs current={page.title} />
+    <div class="split">
+      <div>
+        <p class="eyebrow">
+          {sector ? 'Sector expertise' : 'Enterprise security'}
+        </p><h1>{page.title}</h1><p class="lede">{page.intro}</p><a
+          class="button primary"
+          href="/proposal">Request a Proposal</a
+        >
+      </div>
+      <EditorialImage
+        src={sector ? collaboration : electronics}
+        alt={sector
+          ? 'Professionals reviewing work together'
+          : 'A technician examining a printed circuit board'}
+        caption={sector
+          ? 'Editorial photography · Tima Miroshnichenko'
+          : 'Editorial photography · Willquezada'}
+        priority
+      />
+    </div>
+  </div>
+</header>
+<section
+  class="gateway-section editorial"
+  id={sector ? 'industries' : 'divisions'}
+>
+  <div class="shell">
+    {!sector && <span id="quantum" />}
+    <h2>{sector ? 'Sector-specific security' : 'Security disciplines'}</h2>
+    <div class="portfolio-index">
+      {
+        page.links?.map(({ path, title, intro }) => (
+          <article>
+            <>
+              <h3>
+                <a href={path}>
+                  {title} <span aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <p>{intro}</p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+{
+  !sector && (
+    <div class="shell gateway-section split" id="industries">
+      <>
+        <div>
+          <>
+            <h2>Security where failure matters.</h2>
+            <p class="lede">
+              Explore the regulatory and operational requirements that shape
+              enterprise security work.
+            </p>
+          </>
+        </div>
+        <div class="actions">
+          <>
+            <a class="button" href="/industries">
+              Explore industries
+            </a>
+            <a class="button" href="/academy/corporate-training">
+              Corporate training
+            </a>
+          </>
+        </div>
+      </>
+    </div>
+  )
+}
+<EnterpriseCTA />

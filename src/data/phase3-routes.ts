@@ -1,0 +1,7 @@
+import { programmes } from './academy';
+export const phase3Routes = [
+  '/settings',
+  '/academy/tuition',
+  '/academy/corporate-training',
+  ...programmes.map(({ id }) => '/academy/programmes/' + id),
+];

@@ -1,0 +1,260 @@
+.heritage-section {
+  border-block-start: 1px solid var(--line);
+}
+.heritage-body {
+  overflow-wrap: anywhere;
+}
+.heritage-body > p,
+.heritage-body > ul,
+.heritage-body > ol {
+  max-width: 75ch;
+}
+.heritage-body h2 {
+  margin-block: 0 0.5em;
+}
+.heritage-body h3 {
+  margin-block: 0.65em 0.4em;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}
+.heritage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem 2rem;
+  margin-block: 1.6rem;
+}
+.heritage-card {
+  border-block-start: 1px solid var(--line);
+  padding-block: 0.85rem;
+}
+.editorial .heritage-card {
+  border-color: #bcc7d3;
+}
+.heritage-card > :last-child,
+.heritage-body > :last-child {
+  margin-block-end: 0;
+}
+.heritage-body table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+.heritage-body a {
+  font-weight: 700;
+}
+.heritage-curriculum details,
+.intro-video details {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  margin-block: 0.75rem;
+}
+.heritage-curriculum summary,
+.intro-video summary {
+  font-weight: 700;
+}
+.intro-video {
+  margin: 0;
+}
+.intro-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--ink);
+}
+.intro-video details p:first-of-type {
+  margin-block-start: 0.8rem;
+}
+.founder-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.65fr) 1.1fr;
+  align-items: center;
+  gap: clamp(1.4rem, 6vw, 6rem);
+}
+.founder-layout.no-portrait {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 72rem;
+}
+.founder-photo,
+.company-signature {
+  margin: 0;
+}
+.founder-photo img {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: auto;
+  border: 1px solid var(--muted-gold);
+}
+.company-signature img {
+  width: min(100%, 16rem);
+  height: auto;
+}
+.company-signature figcaption {
+  color: var(--paper-muted);
+}
+.brand-mark {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 48px;
+  overflow: hidden;
+  clip-path: polygon(
+    0 15%,
+    11% 7%,
+    27% 2%,
+    46% 0,
+    54% 0,
+    74% 3%,
+    90% 8%,
+    100% 15%,
+    100% 43%,
+    97% 57%,
+    88% 74%,
+    75% 88%,
+    50% 100%,
+    25% 88%,
+    12% 74%,
+    3% 57%,
+    0 43%
+  );
+}
+.brand-mark img {
+  position: absolute;
+  width: 104px;
+  height: 104px;
+  max-width: none;
+  left: -30px;
+  top: -16px;
+}
+.delivery-globe {
+  margin: 0;
+  min-width: 0;
+}
+.globe-art {
+  position: relative;
+  background: #071826;
+  border: 1px solid var(--line);
+  aspect-ratio: 8 / 5;
+  isolation: isolate;
+  overflow: hidden;
+}
+.globe-art canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  visibility: hidden;
+}
+[data-ready] canvas {
+  visibility: visible;
+}
+.globe-fallback {
+  position: absolute;
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #496777;
+  background: radial-gradient(circle at 30% 28%, #285467, #102c42 57%, #091b31);
+}
+[data-ready] .globe-fallback {
+  display: none;
+}
+.globe-locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.globe-locations button,
+.delivery-globe > button {
+  background: transparent;
+  color: var(--text);
+  min-height: 2.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid #748799;
+  padding-inline: 0.8rem;
+}
+.globe-locations button[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.with-atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+.with-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #173950aa, transparent 68%);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: atmosphere 14s ease-in-out infinite alternate;
+}
+@keyframes atmosphere {
+  to {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .with-atmosphere::before {
+    animation: none;
+  }
+}
+@media (max-width: 767px) {
+  .founder-layout {
+    grid-template-columns: 1fr;
+  }
+  .founder-photo img {
+    max-width: 16rem;
+  }
+  .brand-mark {
+    scale: 0.88;
+    transform-origin: left center;
+  }
+}
+
+.enquiry input {
+  width: 100%;
+  border: 1px solid #8291a0;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.55rem;
+  font: inherit;
+}
+
+/* Sampled from the existing LionSec Hub logo. */
+:root {
+  --brand-navy: #042850;
+  --brand-gold: #ddae4a;
+  --brand-ivory: #f6f1ea;
+}
+.brand b {
+  color: var(--brand-gold);
+}
+.company-signature {
+  color: var(--brand-navy);
+}
+.company-signature img {
+  background: var(--brand-ivory);
+}
+.with-atmosphere::before {
+  animation-play-state: paused;
+}
+.with-atmosphere[data-ambient-active]::before {
+  animation-play-state: running;
+}
+
+.delivery-globe:not([data-ready]) .globe-locations button,
+.delivery-globe[data-ready] .globe-city-label {
+  display: none;
+}
+

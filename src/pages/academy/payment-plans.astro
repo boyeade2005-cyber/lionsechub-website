@@ -1,0 +1,74 @@
+---
+import Corporate from '../../layouts/Corporate.astro';
+import Hero from '../../components/Hero.astro';
+import CountryCurrency from '../../components/academy/CountryCurrency.astro';
+import { plans, programmes } from '../../data/academy';
+import { formatMoney, type Installment } from '../../lib/pricing';
+const intro =
+  'Compare the two established schedules for the flagship programmes.';
+---
+
+<Corporate title="Academy payment plans" description={intro}
+  ><div class="shell inner-hero">
+    <Hero title="Academy payment plans" description={intro} />
+  </div><div class="shell content-stack">
+    <CountryCurrency />{
+      Object.entries(plans).map(([id, options]) => {
+        const programme = programmes.find((item) => item.id === id)!;
+        return (
+          <section>
+            <>
+              <h2>{programme.title}</h2>
+              <p>
+                Total tuition{' '}
+                <b
+                  data-programme={programme.id}
+                  data-tuition={programme.baseMinor}
+                  data-default-tuition={formatMoney(programme.baseMinor, 'NGN')}
+                >
+                  {formatMoney(programme.baseMinor, 'NGN')}
+                </b>
+              </p>
+              <div class="field-row">
+                {Object.entries(options).map(([label, schedule]) => (
+                  <table
+                    data-programme={programme.id}
+                    data-schedule={label}
+                    data-plan={programme.id}
+                  >
+                    <caption>{label} schedule</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Due</th>
+                        <th scope="col">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {schedule.map(({ week, amount }: Installment) => (
+                        <tr>
+                          <th scope="row">
+                            {week === 0 ? 'Registration' : 'Week ' + week}
+                          </th>
+                          <td
+                            data-week={week}
+                            data-installment={amount}
+                            data-default-tuition={formatMoney(amount, 'NGN')}
+                          >
+                            {formatMoney(amount, 'NGN')}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ))}
+              </div>
+            </>
+          </section>
+        );
+      })
+    }<p>
+      Confirm programme eligibility, cohort timing and billing country with
+      admissions before paying.
+    </p><a href="/academy/admissions">Contact admissions</a>
+  </div></Corporate
+>

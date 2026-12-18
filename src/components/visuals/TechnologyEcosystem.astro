@@ -1,0 +1,118 @@
+---
+const platforms = [
+  [
+    'Microsoft',
+    'Identity and enterprise cloud security',
+    'https://learn.microsoft.com/security/',
+  ],
+  [
+    'Google',
+    'Cloud architecture and model security',
+    'https://cloud.google.com/security',
+  ],
+  [
+    'AWS',
+    'Cloud permissions and workload protection',
+    'https://aws.amazon.com/security/',
+  ],
+  [
+    'IBM',
+    'Cryptographic research and enterprise computing',
+    'https://www.ibm.com/quantum',
+  ],
+  [
+    'Cisco',
+    'Network segmentation and infrastructure',
+    'https://www.cisco.com/site/us/en/products/security/index.html',
+  ],
+  [
+    'NVIDIA',
+    'Accelerated computing and AI infrastructure',
+    'https://www.nvidia.com/en-us/security/',
+  ],
+  ['Fortinet', 'Network security architecture', 'https://www.fortinet.com/'],
+  [
+    'Cloudflare',
+    'Edge, application and identity controls',
+    'https://www.cloudflare.com/',
+  ],
+  [
+    'Linux',
+    'Open-source operating systems and secure engineering',
+    'https://www.kernel.org/',
+  ],
+  [
+    'NIST',
+    'Security guidance and post-quantum standards',
+    'https://csrc.nist.gov/',
+  ],
+  ['OWASP', 'Open application and AI security guidance', 'https://owasp.org/'],
+  [
+    'MITRE',
+    'Adversary techniques and defensive knowledge',
+    'https://attack.mitre.org/',
+  ],
+];
+---
+
+<section class="ecosystem shell gateway-section" data-ecosystem>
+  <div class="split">
+    <div>
+      <p class="eyebrow">Technology &amp; security ecosystem</p><h2>
+        Understand the relationships.<br />Engineer the boundaries.
+      </h2><p>
+        Explore platforms and standards relevant to enterprise security. These
+        are reference technologies, not a client list, partnership register or
+        endorsement.
+      </p><button class="button" data-launch type="button"
+        >Explore the orbital model</button
+      ><button class="button" data-pause type="button" hidden
+        >Pause motion</button
+      ><p data-scene-status role="status">
+        The reference map is available below without WebGL.
+      </p>
+    </div><div class="ecosystem-stage" data-stage>
+      <div class="orbital-fallback" aria-hidden="true">
+        <span>PLATFORMS</span><span>ENGINEERING</span><span>STANDARDS</span>
+      </div>
+    </div>
+  </div>
+  <ul class="ecosystem-list">
+    {
+      platforms.map(([name, description, url], index) => (
+        <li>
+          <>
+            <button type="button" data-node={index} aria-pressed="false">
+              {name}
+            </button>
+            <p>{description}</p>
+            <a href={url}>Official reference ↗</a>
+          </>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(
+    '[data-ecosystem]',
+  )) {
+    const launch = root.querySelector<HTMLButtonElement>('[data-launch]')!;
+    launch.addEventListener(
+      'click',
+      async () => {
+        launch.disabled = true;
+        try {
+          const { mountEcosystem } = await import('./ecosystem-scene');
+          mountEcosystem(root);
+          launch.hidden = true;
+        } catch {
+          root.querySelector('[data-scene-status]')!.textContent =
+            'The 3D view is unavailable. All platform information remains available below.';
+          launch.disabled = false;
+        }
+      },
+      { once: true },
+    );
+  }
+</script>

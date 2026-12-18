@@ -1,0 +1,47 @@
+---
+import BrandMark from './BrandMark.astro';
+import { navigation } from '../../data/navigation';
+---
+
+<footer class="footer">
+  <div class="shell footer-grid">
+    <div>
+      <a class="brand" href="/"><BrandMark />LionSec Hub</a><p>
+        Global cybersecurity &amp; advanced technology.
+      </p>
+    </div>
+    <div>
+      <h2>Explore</h2><ul>
+        {
+          navigation.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Engage</h2><ul>
+        <li><a href="/proposal">Request a Proposal</a></li><li>
+          <a href="/academy/admissions">Academy admissions</a>
+        </li><li>
+          <a href="/research/partnerships">Strategic enquiries</a>
+        </li><li><a href="/global">Global delivery</a></li><li>
+          <a href="/investors">Investors</a>
+        </li><li><a href="https://wa.me/2348107549232">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Policies</h2><ul>
+        <li><a href="/trust">Trust centre</a></li><li>
+          <a href="/privacy">Privacy</a>
+        </li><li><a href="/student-privacy">Student privacy</a></li><li>
+          <a href="/terms">Terms</a>
+        </li>
+      </ul>
+    </div>
+  </div><div class="shell footer-end">
+    <small>© {new Date().getFullYear()} LionSec Hub</small>
+  </div>
+</footer>

@@ -1,0 +1,387 @@
+.gateway-section {
+  padding-block: clamp(2.8rem, 6vw, 5rem);
+}
+.frontier-pair,
+.experience-grid,
+.experience-editorial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 5vw, 5rem);
+}
+.frontier-pair {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 1.25rem;
+}
+.frontier-link {
+  display: grid;
+  gap: 0.8rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  text-decoration: none;
+  background: var(--ink);
+}
+.frontier-link strong {
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+  letter-spacing: -0.04em;
+}
+.frontier-link > span:first-of-type {
+  color: var(--muted);
+}
+.frontier-link > span:last-child {
+  color: var(--gold);
+}
+.frontier-link:hover strong {
+  text-decoration: underline;
+}
+.frontier-link.agent-link {
+  background: var(--surface);
+}
+.home-hero .hero-image {
+  margin: 0;
+}
+.experience-hero,
+.division-hero {
+  padding-block: 2rem clamp(3rem, 7vw, 7rem);
+}
+.experience-grid,
+.experience-editorial {
+  align-items: center;
+}
+.experience-headline {
+  font-size: clamp(1.4rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--gold);
+  text-wrap: balance;
+}
+.experience-architecture {
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--surface);
+}
+.experience-architecture figcaption {
+  margin-bottom: 1rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+.experience-architecture ol {
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1.5rem;
+}
+.experience-architecture li {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.experience-standards .experience-architecture {
+  border-left: 0.3rem solid var(--gold);
+}
+.experience-agility .experience-architecture ol,
+.experience-finance .experience-architecture ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.experience-agent .experience-hero {
+  background: var(--surface);
+}
+.experience-agent .experience-architecture,
+.experience-migration .experience-architecture {
+  background: var(--ink);
+}
+.experience-finance .experience-hero {
+  background: #101d2e;
+}
+.experience-finance .experience-architecture {
+  border-color: var(--muted-gold);
+}
+.experience-editorial figure {
+  margin: 0;
+}
+.engineering-walkthrough {
+  max-width: 65rem;
+}
+.engineering-flow {
+  display: grid;
+  gap: 0.65rem;
+  padding-left: 1.5rem;
+}
+.engineering-flow details {
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.engineering-flow summary {
+  font-weight: 750;
+}
+.engineering-flow details p:first-of-type {
+  margin-top: 0.7rem;
+}
+.engineering-flow details p:last-child {
+  margin-bottom: 0;
+}
+.technology-index {
+  display: grid;
+  gap: 0.8rem;
+  align-self: end;
+}
+.technology-index a {
+  padding: 1rem;
+  border-top: 1px solid var(--muted-gold);
+  font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+}
+.research-hero {
+  background: var(--surface);
+}
+.research-hero img {
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.division-index article {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid currentColor;
+}
+@media (max-width: 767px) {
+  .frontier-pair,
+  .experience-grid,
+  .experience-editorial,
+  .division-index article {
+    grid-template-columns: 1fr;
+  }
+  .experience-finance .experience-architecture ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalogue-search label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.catalogue-search input {
+  display: block;
+  width: min(100%, 32rem);
+  padding: 0.8rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--muted);
+}
+.catalogue-search p {
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.desktop-settings {
+  font-size: 0.78rem;
+}
+@media (max-width: 1280px) {
+  .desktop-settings {
+    display: none;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.nav-title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.nav-title.active {
+  color: var(--gold);
+}
+.nav-item summary {
+  justify-content: center;
+  min-width: 1.15rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1160px) {
+  .mobile-nav .nav-item {
+    display: grid;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    gap: 0;
+  }
+  .mobile-nav .nav-group {
+    border: 0;
+  }
+  .mobile-nav .nav-group > summary {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 3rem;
+    min-height: 2.75rem;
+    justify-content: center;
+  }
+  .mobile-nav .nav-title {
+    width: calc(100% - 3rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .experience-standards .experience-grid {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+  }
+  .experience-agility .experience-grid {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .experience-migration .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+  .experience-migration .experience-architecture ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .experience-agent .experience-architecture {
+    min-height: 25rem;
+    display: grid;
+    align-content: center;
+  }
+  .experience-finance .experience-grid {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+
+.portfolio-hero {
+  padding-block: 2rem clamp(2.5rem, 6vw, 6rem);
+  background: var(--surface);
+}
+.portfolio-hero .split {
+  align-items: center;
+}
+.portfolio-hero figure {
+  border-inline-start: 2px solid var(--brand-gold);
+  padding-inline-start: 0.85rem;
+}
+.portfolio-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+.portfolio-index article {
+  padding: 1.35rem 0;
+  border-block-start: 1px solid #a5b1bc;
+}
+.portfolio-index article p {
+  max-width: 56ch;
+}
+.proposal-hero {
+  background:
+    radial-gradient(ellipse at 80% 0, var(--brand-navy), transparent 65%),
+    var(--surface);
+}
+.proposal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.proposal-grid h2 {
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+}
+.proposal-grid aside {
+  background: var(--surface);
+  border-block-start: 2px solid var(--brand-gold);
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+.proposal-grid li {
+  margin-block: 1rem;
+}
+@media (max-width: 767px) {
+  .portfolio-index,
+  .proposal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.company-hero .founder-layout {
+  margin-top: 1.25rem;
+}
+.company-hero .founder-photo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.company-hero .founder-layout > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+.company-hero .founder-layout {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+.company-hero .founder-layout.no-portrait {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 72rem;
+}
+.person-profile.no-portrait {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 72rem;
+}
+.company-hero h2 {
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  color: var(--brand-gold);
+}
+.admissions-note {
+  border-inline-start: 2px solid var(--brand-gold);
+  padding-inline-start: 1.1rem;
+  align-self: center;
+}
+.admissions-note h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+.experience-standards .experience-hero {
+  background: var(--brand-ivory);
+  color: var(--brand-navy);
+}
+.experience-standards
+  .experience-hero
+  :is(.eyebrow, .experience-headline, .breadcrumbs [aria-current]) {
+  color: #6f4c16;
+}
+.experience-standards .experience-hero :is(.lede, .breadcrumbs) {
+  color: #40516a;
+}
+.experience-standards .experience-architecture {
+  color: var(--text);
+}
+.experience-agent .experience-headline,
+.experience-agent .experience-architecture figcaption {
+  color: var(--security);
+}
+.experience-agent .experience-architecture {
+  border-inline-start: 2px solid var(--security);
+}
+.experience-agent .experience-architecture li {
+  border-block-end: 1px solid #2c6158;
+}
+.experience-finance .experience-hero {
+  background: #0b2131;
+}
+.experience-finance .experience-architecture li {
+  border: 1px solid #496377;
+  padding: 0.8rem;
+}
+@media (max-width: 767px) {
+  .company-hero .founder-layout {
+    grid-template-columns: 1fr;
+  }
+  .company-hero .founder-photo {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}

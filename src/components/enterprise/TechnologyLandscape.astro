@@ -1,0 +1,180 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+
+const disciplines = [
+  {
+    id: 'quantum',
+    number: '01',
+    title: 'Quantum Security',
+    problem: 'Long-lived data and public-key dependencies may outlast the cryptography protecting them.',
+    approach: 'Inventory first, prioritize by confidentiality lifetime and replacement lead time, then pilot controlled transitions.',
+    architecture: ['Data lifetime', 'Crypto inventory', 'Agility layer', 'Migration gate'],
+    applications: 'Enterprise TLS, certificates, software signing and supplier planning.',
+    beneficiaries: 'Security, infrastructure, risk and technology leaders.',
+    maturity: 'Operational method · public education',
+    route: '/quantum-security',
+  },
+  {
+    id: 'pqc',
+    number: '02',
+    title: 'Post-Quantum Cryptography',
+    problem: 'Replacing algorithms without mapping protocols, libraries and operational owners creates new failure modes.',
+    approach: 'Separate key establishment from signatures and validate standards in the protocol context where they will run.',
+    architecture: ['FIPS 203 / ML-KEM', 'FIPS 204 / ML-DSA', 'FIPS 205 / SLH-DSA', 'Profile validation'],
+    applications: 'Trust services, secure updates, identity and hybrid TLS migration planning.',
+    beneficiaries: 'Platform, PKI, product security and compliance teams.',
+    maturity: 'Standards-led analysis · no deployment claim',
+    route: '/post-quantum-cryptography',
+  },
+  {
+    id: 'agentic',
+    number: '03',
+    title: 'Agentic AI Security',
+    problem: 'Autonomous systems can combine untrusted context with tools that have real operational consequences.',
+    approach: 'Keep identity, policy, approvals, tool boundaries and audit evidence outside the model.',
+    architecture: ['Agent identity', 'Policy engine', 'Human checkpoint', 'Audit trail'],
+    applications: 'Assistants, workflow agents, retrieval pipelines and high-impact decision support.',
+    beneficiaries: 'AI product, security, legal and operations teams.',
+    maturity: 'Educational architecture · synthetic demonstrations',
+    route: '/agentic-ai-security',
+  },
+  {
+    id: 'montevia',
+    number: '04',
+    title: 'Montevia',
+    problem: 'Financial workflows need transaction integrity, beneficiary protection and explainable risk decisions.',
+    approach: 'Model identity assurance, policy evaluation, staged authorization and audit boundaries before any live service claim.',
+    architecture: ['Identity', 'Risk review', 'Authorization', 'Ledger boundary'],
+    applications: 'Synthetic multi-currency flows, fraud controls and financial intelligence research.',
+    beneficiaries: 'Fintech builders, security architects and regulated partners in future review.',
+    maturity: 'Venture concept · under development',
+    route: '/ventures/montevia',
+  },
+  {
+    id: 'sovereignty',
+    number: '05',
+    title: 'Digital Sovereignty',
+    problem: 'Dependence on opaque suppliers, jurisdictions and identity boundaries can weaken accountable control.',
+    approach: 'Map ownership, jurisdiction, supplier assurance, language, data location and operational exit paths.',
+    architecture: ['Jurisdiction', 'Ownership', 'Data boundary', 'Exit plan'],
+    applications: 'Cloud strategy, public institutions, critical services and cross-border operating models.',
+    beneficiaries: 'Government, enterprise and technology strategy teams.',
+    maturity: 'Research direction · scope-led engagements',
+    route: '/global',
+  },
+  {
+    id: 'intelligence',
+    number: '06',
+    title: 'Cyber Intelligence',
+    problem: 'Signals without provenance, asset context or reviewable judgement are difficult to act on safely.',
+    approach: 'Keep source observations, analyst interpretation and approved public outputs distinct.',
+    architecture: ['Source', 'Normalise', 'Assess', 'Publish boundary'],
+    applications: 'Defensive intelligence, vulnerability context and incident prioritization.',
+    beneficiaries: 'SOC, risk, engineering and leadership teams.',
+    maturity: 'Private Atlas boundary · external ingestion disabled by default',
+    route: '/research/security-intelligence',
+  },
+  {
+    id: 'financial',
+    number: '07',
+    title: 'Financial Security',
+    problem: 'Payments, identity and fraud controls fail when transaction decisions cannot be reconciled to evidence.',
+    approach: 'Design authorization, beneficiary controls, detection and audit as one security system.',
+    architecture: ['Identity', 'Transaction', 'Controls', 'Reconciliation'],
+    applications: 'Financial crime resilience, transaction integrity and secure payment operations.',
+    beneficiaries: 'Banks, fintech teams and regulated technology operators.',
+    maturity: 'Enterprise capability · authorized scope required',
+    route: '/service-financial-intelligence',
+  },
+  {
+    id: 'critical',
+    number: '08',
+    title: 'Critical Infrastructure Security',
+    problem: 'Operational systems must balance safety, continuity, segmentation, supplier dependencies and recovery.',
+    approach: 'Model consequence, trust boundaries and recovery paths across IT/OT and supporting suppliers.',
+    architecture: ['Process', 'Control boundary', 'Safety', 'Recovery'],
+    applications: 'Energy, telecoms, industrial systems and essential services.',
+    beneficiaries: 'Operators, engineering, resilience and public-sector teams.',
+    maturity: 'Enterprise capability · authorized scope required',
+    route: '/industry-energy',
+  },
+] as const;
+---
+
+<div class="technology-landscape">
+  <header class="technology-landscape-hero">
+    <div class="shell">
+      <Breadcrumbs current="Technologies" />
+      <div class="technology-landscape-intro">
+        <div>
+          <p class="eyebrow">LionSec Hub · technology and research</p>
+          <h1>Engineering the Future of Digital Security.</h1>
+          <p class="lede">Cybersecurity, quantum resilience, autonomous systems, financial security and digital sovereignty are connected engineering problems. Explore the boundaries, evidence and maturity behind each direction.</p>
+          <div class="actions"><a class="button primary" href="/proposal">Discuss an authorised scope</a><a class="button" href="#landscape">Explore the landscape</a></div>
+        </div>
+        <div class="technology-network" aria-label="Interactive technology landscape map">
+          <svg viewBox="0 0 520 420" role="img" aria-labelledby="network-title network-desc">
+            <title id="network-title">Connected security disciplines</title>
+            <desc id="network-desc">A non-operational editorial map connecting technology disciplines around evidence, trust and consequence.</desc>
+            <g class="network-lines"><path d="M260 210 L94 74 M260 210 L426 74 M260 210 L66 222 M260 210 L454 222 M260 210 L116 354 M260 210 L404 354" /><path d="M94 74 L426 74 M66 222 L454 222 M116 354 L404 354" /></g>
+            <circle class="network-core" cx="260" cy="210" r="54" /><text x="260" y="204" text-anchor="middle">EVIDENCE</text><text x="260" y="224" text-anchor="middle">× TRUST</text>
+            {disciplines.slice(0, 6).map((discipline, index) => {
+              const positions = [[94, 74], [426, 74], [66, 222], [454, 222], [116, 354], [404, 354]];
+              const [x, y] = positions[index];
+              return <g class="network-node"><circle cx={x} cy={y} r="24" /><text x={x} y={y + 4} text-anchor="middle">{discipline.number}</text></g>;
+            })}
+          </svg>
+          <p>Illustrative architecture · not a live operational map</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="technology-landscape-section gateway-section" id="landscape" aria-labelledby="landscape-title">
+    <div class="shell">
+      <div class="section-heading"><p class="eyebrow">Select a discipline</p><h2 id="landscape-title">See the problem, the approach and the current maturity.</h2></div>
+      <div class="technology-landscape-layout">
+        <div class="technology-landscape-tabs" role="tablist" aria-label="Technology disciplines">
+          {disciplines.map((discipline, index) => (
+            <button type="button" role="tab" aria-selected={index === 0} aria-controls={'technology-panel-' + discipline.id} id={'technology-tab-' + discipline.id} data-landscape-tab={discipline.id}>
+              <span>{discipline.number}</span><strong>{discipline.title}</strong><small>{discipline.maturity}</small>
+            </button>
+          ))}
+        </div>
+        <div class="technology-landscape-panels">
+          {disciplines.map((discipline, index) => (
+            <article class="technology-landscape-panel" role="tabpanel" id={'technology-panel-' + discipline.id} aria-labelledby={'technology-tab-' + discipline.id} data-landscape-panel={discipline.id} hidden={index !== 0}>
+              <p class="eyebrow">{discipline.number} · {discipline.maturity}</p>
+              <h3>{discipline.title}</h3>
+              <div class="technology-detail-grid"><div><strong>The problem</strong><p>{discipline.problem}</p></div><div><strong>Our approach</strong><p>{discipline.approach}</p></div><div><strong>Potential applications</strong><p>{discipline.applications}</p></div><div><strong>Intended beneficiaries</strong><p>{discipline.beneficiaries}</p></div></div>
+              <div class="technology-architecture"><strong>Technical architecture</strong><ol>{discipline.architecture.map((item) => <li>{item}</li>)}</ol></div>
+              <a class="button" href={discipline.route}>Explore this direction →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-landscape-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-landscape-panel]')];
+  const activate = (id: string) => {
+    for (const tab of tabs) {
+      const active = tab.dataset.landscapeTab === id;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    }
+    for (const panel of panels) panel.hidden = panel.dataset.landscapePanel !== id;
+  };
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => activate(tab.dataset.landscapeTab ?? 'quantum'));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      const next = (index + (event.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus();
+      activate(tabs[next].dataset.landscapeTab ?? 'quantum');
+    });
+  }
+</script>

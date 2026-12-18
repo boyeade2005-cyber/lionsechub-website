@@ -1,0 +1,96 @@
+---
+import CountryCurrency from '../academy/CountryCurrency.astro';
+import { localeFromPath, localizedPath, t } from '../../lib/i18n';
+const locale = localeFromPath(Astro.url.pathname),
+  copy = t(locale);
+const enabled =
+  import.meta.env.ENABLE_TRANSLATION_PREVIEW === 'true' ||
+  process.env.ENABLE_TRANSLATION_PREVIEW === 'true';
+const approved = (process.env.APPROVED_LOCALES ?? 'en').split(',');
+const languages = [
+  ['en', 'English'],
+  ['fr', 'Français'],
+  ['ar', 'العربية'],
+] as const;
+const path = Astro.url.pathname.replace(/^\/(fr|ar)(?=\/|$)/, '') || '/';
+const supported = [
+  '/',
+  '/academy',
+  '/academy/admissions',
+  '/privacy',
+  '/initiatives/gulf-technology',
+];
+---
+
+<details class="global-selector">
+  <summary aria-label="Country and language"
+    ><svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+      ><circle cx="12" cy="12" r="10"></circle><ellipse
+        cx="12"
+        cy="12"
+        rx="4"
+        ry="10"></ellipse><path d="M2 12h20M4 6h16M4 18h16"></path></svg
+    ><span data-country-label>NG</span></summary
+  ><div class="global-panel">
+    <CountryCurrency compact /><label
+      >{copy.language}<select data-language aria-label={copy.language}
+        >{
+          languages
+            .filter(([code]) => code === 'en' || enabled || approved.includes(code))
+            .map(([code, label]) => (
+            <option
+              data-locale={code}
+              value={localizedPath(supported.includes(path) ? path : '/', code)}
+              selected={locale === code}
+            >
+              {label}
+            </option>
+            ))
+        }</select
+      ></label
+    ><a data-language-suggestion hidden href="/">Suggested language</a><a
+      href="/settings">Regional preferences</a>
+  </div>
+</details>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-language]');
+  if (select) {
+    let preferred: string | undefined;
+    try {
+      preferred = localStorage.getItem('lionsec-language') ?? undefined;
+    } catch {
+      /* Storage optional. */
+    }
+    preferred ??= navigator.languages
+      .map((value) => value.split('-')[0])
+      .find((value) => ['en', 'fr', 'ar'].includes(value));
+    const option = [...select.options].find(
+      (option) => option.dataset.locale === preferred && !option.disabled,
+    );
+    const suggestion = document.querySelector<HTMLAnchorElement>(
+      '[data-language-suggestion]',
+    );
+    if (option && option !== select.selectedOptions[0] && suggestion) {
+      suggestion.href = option.value;
+      suggestion.textContent = 'Suggested language: ' + option.text;
+      suggestion.hidden = false;
+    }
+    select.addEventListener('change', () => {
+      try {
+        localStorage.setItem(
+          'lionsec-language',
+          select.selectedOptions[0].dataset.locale ?? 'en',
+        );
+      } catch {
+        /* Storage optional. */
+      }
+      location.assign(select.value);
+    });
+  }
+</script>

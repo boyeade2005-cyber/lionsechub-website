@@ -1,0 +1,25 @@
+---
+import heritage from '../../content/heritage.json';
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const sections =
+  (heritage.editorial as Record<string, { id: string; html: string }[]>)[
+    path
+  ] ?? [];
+---
+
+{
+  sections.map(({ id, html }, index) => (
+    <section
+      id={id || undefined}
+      class:list={[
+        'gateway-section heritage-section',
+        { editorial: index % 2 === 0 },
+      ]}
+    >
+      <div class="shell heritage-body" set:html={html} />
+    </section>
+  ))
+}

@@ -1,0 +1,214 @@
+{
+  "cybersecurity-foundations": {
+    "fr": "Parcours débutant complet : informatique, réseaux, Linux, fondamentaux de sécurité et travaux pratiques.",
+    "ar": "مسار متكامل للمبتدئين يشمل تقنية المعلومات والشبكات وLinux وأساسيات الأمن والمختبرات العملية."
+  },
+  "cybersecurity-technical-fast-track": {
+    "fr": "Parcours accéléré pour les personnes connaissant déjà l’informatique, les réseaux ou Linux.",
+    "ar": "مسار مكثف لمن لديهم معرفة بالحواسيب أو الشبكات أو Linux."
+  },
+  "soc-analyst-security-operations": {
+    "fr": "Journaux, détection, bases SIEM, qualification des alertes et rigueur du reporting.",
+    "ar": "السجلات وسير الكشف وأساسيات SIEM وفرز التنبيهات وإعداد التقارير."
+  },
+  "ethical-hacking-penetration-testing": {
+    "fr": "Reconnaissance, exploitation, rapport et contre-vérification des applications web, API et réseaux internes dans des laboratoires autorisés.",
+    "ar": "الاستطلاع والاستغلال وإعداد التقارير وإعادة الاختبار لتطبيقات الويب وواجهات API والأنظمة الداخلية ضمن مختبرات مصرح بها."
+  },
+  "digital-forensics-incident-response": {
+    "fr": "Gestion des preuves, chronologies, triage et processus de réponse pour des investigations rigoureuses.",
+    "ar": "التعامل مع الأدلة والجداول الزمنية والفرز وسير الاستجابة للحوادث لدعم التحقيقات."
+  },
+  "siem-detection-engineering": {
+    "fr": "Déploiement SIEM, pipelines de journaux, détection sous forme de code et qualité des alertes.",
+    "ar": "نشر SIEM ومسارات السجلات والكشف البرمجي وهندسة جودة التنبيهات."
+  },
+  "threat-intelligence-osint": {
+    "fr": "Suivi des acteurs, reporting et renseignement de sources ouvertes pour la sécurité et l’investigation.",
+    "ar": "تتبع الجهات وإعداد التقارير واستخبارات المصادر المفتوحة للأمن والتحقيق."
+  },
+  "web-application-api-security": {
+    "fr": "Évaluation web et API alignée sur l’OWASP, tests et recommandations de remédiation.",
+    "ar": "تقييم الويب وواجهات API وفق OWASP والاختبارات وإرشادات المعالجة."
+  },
+  "malware-analysis": {
+    "fr": "Analyse statique et dynamique, observation des comportements et bases de rétro-ingénierie.",
+    "ar": "التحليل الساكن والديناميكي وفحص السلوك وأساسيات الهندسة العكسية."
+  },
+  "red-team-operations": {
+    "fr": "Émulation contrôlée d’adversaires pour valider la défense, uniquement dans un cadre autorisé et délimité.",
+    "ar": "محاكاة خصوم بصورة منضبطة للتحقق من الدفاع ضمن عمل مختبري محدد ومصرح به."
+  },
+  "network-security": {
+    "fr": "Fondamentaux des réseaux appliqués à la sécurité.",
+    "ar": "أساسيات الشبكات من منظور أمني."
+  },
+  "threat-hunting-incident-detection": {
+    "fr": "Recherche guidée par hypothèses sur les terminaux, les journaux et la télémétrie réseau.",
+    "ar": "صيد التهديدات القائم على الفرضيات عبر الأجهزة الطرفية والسجلات وقياسات الشبكة."
+  },
+  "ai-security-foundations": {
+    "fr": "Risques des systèmes d’IA, modélisation des menaces et fondamentaux de sécurité.",
+    "ar": "مخاطر أنظمة الذكاء الاصطناعي ونمذجة التهديدات وأساسيات الأمن."
+  },
+  "ai-red-teaming-adversarial-testing": {
+    "fr": "Tests adversariaux structurés des systèmes d’IA.",
+    "ar": "اختبارات خصومية منظمة لأنظمة الذكاء الاصطناعي."
+  },
+  "llm-security-prompt-injection-defence": {
+    "fr": "OWASP Top 10 pour les LLM, injection de prompts et fuites d’informations.",
+    "ar": "أهم مخاطر OWASP للنماذج اللغوية الكبيرة وحقن التعليمات وتسرب المعلومات."
+  },
+  "generative-ai-security-engineering": {
+    "fr": "Déploiement sécurisé et surveillance des systèmes génératifs.",
+    "ar": "النشر الآمن ومراقبة الأنظمة التوليدية."
+  },
+  "machine-learning-security": {
+    "fr": "Apprentissage automatique adversarial, empoisonnement et intégrité des modèles.",
+    "ar": "التعلم الآلي الخصومي وتسميم البيانات وسلامة النماذج."
+  },
+  "secure-ai-development-mlops": {
+    "fr": "Pipelines sécurisés, chaîne d’approvisionnement des modèles et sécurité du déploiement.",
+    "ar": "مسارات آمنة وسلسلة إمداد النماذج وأمن النشر."
+  },
+  "ai-threat-modelling-risk-assessment": {
+    "fr": "Identification et traitement systématiques des risques liés à l’IA.",
+    "ar": "تحديد مخاطر الذكاء الاصطناعي ومعالجتها بصورة منهجية."
+  },
+  "ai-governance-risk-compliance": {
+    "fr": "Cadres de gouvernance de l’IA et préparation réglementaire.",
+    "ar": "أطر حوكمة الذكاء الاصطناعي والاستعداد التنظيمي."
+  },
+  "agentic-ai-ai-agent-security": {
+    "fr": "Permissions des outils, risques de l’autonomie et sécurité des agents.",
+    "ar": "صلاحيات الأدوات ومخاطر الاستقلالية وأمن الوكلاء."
+  },
+  "ai-supply-chain-model-integrity-security": {
+    "fr": "Provenance des modèles, jeux de données et risques de chaîne d’approvisionnement.",
+    "ar": "مصدر النماذج ومجموعات البيانات ومخاطر سلسلة الإمداد."
+  },
+  "cloud-security-engineering-aws-azure": {
+    "fr": "IAM, journalisation, prévention des mauvaises configurations et procédures de durcissement.",
+    "ar": "إدارة الهوية والوصول والتسجيل ومنع أخطاء الإعداد وإجراءات التقوية."
+  },
+  "network-defence-infrastructure-hardening": {
+    "fr": "Segmentation, référentiels de durcissement et réduction de l’exposition.",
+    "ar": "التقسيم وخطوط أساس التقوية وتقليل التعرض."
+  },
+  "identity-access-management-iam": {
+    "fr": "Architecture des identités, MFA/SSO et gouvernance des accès.",
+    "ar": "هندسة الهوية والمصادقة متعددة العوامل والدخول الموحد وحوكمة الوصول."
+  },
+  "devsecops-secure-ci-cd-pipelines": {
+    "fr": "Sécurité des pipelines, secrets, processus SAST/DAST et déploiement sécurisé.",
+    "ar": "أمن المسارات والأسرار وفحوص SAST/DAST والنشر الآمن."
+  },
+  "container-kubernetes-security": {
+    "fr": "Durcissement des conteneurs, sécurité d’exécution et d’orchestration.",
+    "ar": "تقوية الحاويات وأمن وقت التشغيل والتنسيق."
+  },
+  "zero-trust-security-architecture": {
+    "fr": "Principes Zero Trust et modèles de mise en œuvre.",
+    "ar": "مبادئ انعدام الثقة وأنماط التطبيق."
+  },
+  "industrial-control-systems-ot-security": {
+    "fr": "Risques OT/ICS, segmentation et résilience.",
+    "ar": "مخاطر أنظمة التحكم الصناعي والتقنيات التشغيلية والتقسيم والمرونة."
+  },
+  "linux-systems-security-administration": {
+    "fr": "Administration et durcissement Linux pour les métiers de la sécurité.",
+    "ar": "إدارة Linux وتقويته للعمل الأمني."
+  },
+  "security-operations-automation": {
+    "fr": "Concepts SOAR, procédures opérationnelles et rigueur de l’automatisation.",
+    "ar": "مفاهيم SOAR وإجراءات العمل وممارسات الأتمتة."
+  },
+  "quantum-computing-security-foundations": {
+    "fr": "Concepts quantiques, menaces cryptographiques et effets sur la sécurité.",
+    "ar": "المفاهيم الكمية والتهديدات للتشفير وآثارها الأمنية."
+  },
+  "post-quantum-cryptography-foundations": {
+    "fr": "Normes NIST : ML-KEM, ML-DSA, SLH-DSA et concepts de migration.",
+    "ar": "معايير NIST: ‏ML-KEM وML-DSA وSLH-DSA ومفاهيم الانتقال."
+  },
+  "pqc-engineering-migration": {
+    "fr": "Inventaire cryptographique, planification de migration, tests d’implémentation et architecture hybride.",
+    "ar": "حصر التشفير والتخطيط للانتقال واختبار التنفيذ والهندسة الهجينة."
+  },
+  "applied-cryptography-cryptographic-engineering": {
+    "fr": "Cryptographie classique, implémentation et pratiques d’ingénierie.",
+    "ar": "التشفير التقليدي والتنفيذ وممارسات الهندسة."
+  },
+  "qkd-fundamentals-architecture": {
+    "fr": "Théorie, simulation et architecture de la distribution quantique de clés.",
+    "ar": "نظرية توزيع المفاتيح الكمومية ومحاكاتها وهندستها."
+  },
+  "quantum-communications-network-security": {
+    "fr": "Architecture de sécurité des réseaux quantiques et intégration.",
+    "ar": "هندسة أمن الشبكات الكمومية والتكامل."
+  },
+  "cryptographic-agility-enterprise-migration": {
+    "fr": "Transition des entreprises vers la cryptographie post-quantique.",
+    "ar": "انتقال المؤسسات إلى التشفير ما بعد الكمي."
+  },
+  "hardware-security-secure-key-management": {
+    "fr": "HSM, éléments sécurisés et sécurité du cycle de vie des clés.",
+    "ar": "وحدات HSM والعناصر الآمنة وأمن دورة حياة المفاتيح."
+  },
+  "quantum-safe-infrastructure-architecture": {
+    "fr": "Conception d’infrastructures pour l’ère quantique.",
+    "ar": "تصميم البنية التحتية للعصر الكمي."
+  },
+  "governance-risk-compliance-grc": {
+    "fr": "Fondamentaux GRC pour les équipes de sécurité et les métiers.",
+    "ar": "أساسيات الحوكمة والمخاطر والامتثال لفرق الأمن والأعمال."
+  },
+  "iso-27001-implementation-readiness": {
+    "fr": "Mise en œuvre d’un SMSI et préparation à la certification.",
+    "ar": "تطبيق نظام إدارة أمن المعلومات والاستعداد للشهادة."
+  },
+  "cybersecurity-risk-management": {
+    "fr": "Évaluation, traitement et gouvernance des risques.",
+    "ar": "تقييم المخاطر ومعالجتها وحوكمتها."
+  },
+  "data-protection-privacy-security": {
+    "fr": "Confidentialité et protection des données tenant compte du NDPR et du RGPD.",
+    "ar": "الخصوصية وحماية البيانات مع مراعاة NDPR وGDPR."
+  },
+  "digital-financial-fraud-cybercrime-intelligence": {
+    "fr": "Schémas de fraude, renseignement sur la cybercriminalité et bases d’investigation.",
+    "ar": "أنماط الاحتيال واستخبارات الجرائم الإلكترونية وأساسيات التحقيق."
+  },
+  "third-party-supply-chain-security": {
+    "fr": "Risques fournisseurs et assurance de la chaîne d’approvisionnement.",
+    "ar": "مخاطر الموردين وضمان سلسلة الإمداد."
+  },
+  "business-continuity-cyber-resilience": {
+    "fr": "Préparation à la continuité et à la reprise après un événement cyber.",
+    "ar": "الاستعداد لاستمرارية الأعمال والتعافي من الأحداث السيبرانية."
+  },
+  "cybersecurity-for-non-technical-professionals": {
+    "fr": "Culture du risque, protection contre l’hameçonnage et habitudes sûres pour chaque rôle.",
+    "ar": "الوعي بالمخاطر والدفاع ضد التصيد والعادات الآمنة لكل دور."
+  },
+  "python-for-cybersecurity-automation": {
+    "fr": "Python pour les outils de sécurité, les scripts et l’automatisation.",
+    "ar": "Python لأدوات الأمن والبرامج النصية والأتمتة."
+  },
+  "secure-software-development": {
+    "fr": "Pratiques de cycle de développement sécurisé pour les équipes d’ingénierie.",
+    "ar": "ممارسات دورة تطوير آمنة لفرق الهندسة."
+  },
+  "application-security-secure-code-review": {
+    "fr": "Revue de code sécurisée pour les équipes d’ingénierie.",
+    "ar": "ممارسات مراجعة الشيفرة الآمنة لفرق الهندسة."
+  },
+  "mobile-application-security": {
+    "fr": "Bases d’évaluation Android/iOS et stockage sécurisé.",
+    "ar": "أساسيات تقييم Android وiOS والتخزين الآمن."
+  },
+  "hardware-embedded-systems-security": {
+    "fr": "Fondamentaux de sécurité des micrologiciels, systèmes embarqués et matériels.",
+    "ar": "أساسيات أمن البرامج الثابتة والأنظمة المضمنة والعتاد."
+  }
+}

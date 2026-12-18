@@ -1,0 +1,161 @@
+---
+import { localeFromPath, localizedPath } from '../lib/i18n';
+import { organization } from '../data/organization';
+const locale = localeFromPath(Astro.url.pathname);
+const approved = (process.env.APPROVED_LOCALES ?? 'en').split(',');
+const translated = [
+  '/',
+  '/academy',
+  '/academy/admissions',
+  '/privacy',
+  '/initiatives/gulf-technology',
+];
+const original = localizedPath(Astro.url.pathname, 'en');
+const privatePage = ['/academy/january-2027/register', '/academy/january-2027/payment'].includes(original);
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const metadata: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'LionSec Hub | Cybersecurity, AI Security & Quantum Resilience',
+    description:
+      'Cybersecurity and advanced security engineering across cyber defence, AI security, quantum-safe cryptography, secure infrastructure and applied research.',
+  },
+  '/about': {
+    title: 'About LionSec Hub | Advanced Security Engineering',
+    description:
+      "Explore LionSec Hub's mission, leadership, authorized engineering approach, research direction and verified company information.",
+  },
+  '/services': {
+    title: 'Enterprise Security Services | LionSec Hub',
+    description:
+      'Authorized security assessments, cyber defence, secure engineering, AI security and cryptographic readiness for organizations.',
+  },
+  '/quantum-security': {
+    title: 'Post-Quantum Security & Cryptographic Agility | LionSec Hub',
+    description:
+      'Understand cryptographic inventory, post-quantum migration planning, ML-KEM, ML-DSA and resilient trust architecture.',
+  },
+  '/agentic-ai-security': {
+    title: 'Agentic AI & LLM Security | LionSec Hub',
+    description:
+      'Secure autonomous agents, tools, permissions, retrieval pipelines and high-impact AI workflows with auditable controls.',
+  },
+  '/research': {
+    title: 'Security Research & Intelligence | LionSec Hub',
+    description:
+      'Explore evidence-led research on cybercrime, AI security, quantum resilience, critical infrastructure and digital trust.',
+  },
+  '/academy': {
+    title: 'Cybersecurity & Advanced Technology Academy | LionSec Hub',
+    description:
+      'Explore practical cybersecurity, AI security, ISO, secure engineering and post-quantum training pathways and admissions.',
+  },
+  '/academy/january-2027': {
+    title: 'January 2027 Cybersecurity Academy Intake | LionSec Hub',
+    description:
+      'Register for confirmed LionSec Academy January 2027 programmes across cybersecurity, AI security, cloud security, ISO readiness and secure engineering.',
+  },
+  '/technologies': {
+    title: 'Engineering the Future of Digital Security | LionSec Hub',
+    description:
+      'Explore LionSec Hub technology directions across quantum security, agentic AI, financial security, digital sovereignty and critical infrastructure.',
+  },
+  '/ventures/montevia': {
+    title: 'Montevia | Security-First Financial Technology Venture',
+    description:
+      'Discover an in-development financial technology concept focused on transaction integrity, payment controls and compromise resilience.',
+  },
+  '/global': {
+    title: 'International Collaboration & Security Initiatives | LionSec Hub',
+    description:
+      "Learn about LionSec Hub's international remote-first engagement model, research ambitions and strategic collaboration opportunities.",
+  },
+  '/trust': {
+    title: 'Trust, Legal Identity & Responsible Practice | LionSec Hub',
+    description:
+      'Review verified company registration, authorization-first engagements, privacy, responsible disclosure and governance commitments.',
+  },
+};
+const selected = metadata[original] ?? {
+  title: `${title} | LionSec Hub`,
+  description,
+};
+const siteUrl = new URL('/', Astro.site ?? Astro.url).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
+{
+  (privatePage || (locale !== 'en' && !approved.includes(locale))) && (
+    <meta name="robots" content="noindex,nofollow" />
+  )
+}
+{
+  translated.includes(original) &&
+    (['en', 'fr', 'ar'] as const)
+      .filter((code) => approved.includes(code))
+      .map((code) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={new URL(localizedPath(original, code), Astro.site)}
+        />
+      ))
+}
+<title>{selected.title}</title><meta
+  name="description"
+  content={selected.description}
+/><link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" /><meta
+  property="og:site_name"
+  content="LionSec Hub"
+/><meta property="og:title" content={selected.title} /><meta
+  property="og:description"
+  content={selected.description}
+/><meta property="og:url" content={canonical} /><meta
+  property="og:image"
+  content={new URL('/assets/og.png', Astro.site)}
+/><meta name="twitter:card" content="summary_large_image" /><link
+  rel="icon"
+  href="/assets/logo.png"
+/><script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': siteUrl + '#organization',
+    name: organization.name,
+    url: organization.url,
+    logo: new URL(organization.logoPath, siteUrl).href,
+    description: organization.description,
+    sameAs: [organization.linkedin],
+    founder: {
+      '@type': 'Person',
+      name: organization.founder.name,
+      jobTitle: organization.founder.title,
+      url: new URL(organization.founder.profilePath, siteUrl).href,
+    },
+    areaServed: 'International',
+  })}
+/>
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': siteUrl + '#website',
+  name: organization.name,
+  url: siteUrl,
+  publisher: { '@id': siteUrl + '#organization' },
+})} />
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': pageUrl + '#webpage',
+  url: pageUrl,
+  name: selected.title,
+  description: selected.description,
+  isPartOf: { '@id': siteUrl + '#website' },
+  about: { '@id': siteUrl + '#organization' },
+})} />

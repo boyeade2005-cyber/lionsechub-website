@@ -1,0 +1,55 @@
+---
+import Status from '../Status.astro';
+import { formatMoney } from '../../lib/pricing';
+import type { Programme } from '../../data/academy';
+import { january2027Campaign } from '../../data/campaigns';
+const { programme, detail = false } = Astro.props as {
+  programme: Programme;
+  detail?: boolean;
+};
+const status = {
+  available: 'Available · confirm cohort',
+  upcoming: 'Upcoming',
+  research: 'Research programme',
+}[programme.status];
+const action = {
+  available: 'Apply Now',
+  upcoming: 'Register interest',
+  research: 'Research enquiry',
+}[programme.status];
+const januaryProgrammeIds = new Set<string>(january2027Campaign.confirmedProgrammeIds);
+const january2027Confirmed =
+  programme.status === 'available' && januaryProgrammeIds.has(programme.id);
+---
+
+<article class="programme" id={programme.id} data-programme-card>
+  <Status label={status} />
+  {
+    !detail && (
+      <h3>
+        <a href={'/academy/programmes/' + programme.id}>{programme.title}</a>
+      </h3>
+    )
+  }
+  <p>{programme.description}</p>
+  <p>
+    <b
+      data-programme={programme.id}
+      data-tuition={programme.baseMinor}
+      data-default-tuition={formatMoney(programme.baseMinor, 'NGN')}
+    >
+      {formatMoney(programme.baseMinor, 'NGN')}
+    </b>{' '}
+    · {programme.weeks} weeks
+  </p>
+  <a
+    href={
+      january2027Confirmed
+        ? '/academy/january-2027/register?programme=' + programme.id
+        : '/academy/admissions?programme=' + programme.id
+    }
+  >{january2027Confirmed ? 'Register for January 2027' : action} →</a>
+  <p class="programme-availability" data-availability={programme.id}>
+    Country availability updates with your selected country; cohort capacity is confirmed by admissions.
+  </p>
+</article>

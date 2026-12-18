@@ -1,0 +1,3 @@
+[allowlist]
+description = "Snapshot SHA-256 values are release provenance, not credentials."
+paths = ['''docs/SOURCE_SNAPSHOT_MANIFEST\.json$''']

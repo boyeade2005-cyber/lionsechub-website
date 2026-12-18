@@ -1,0 +1,19 @@
+---
+import Corporate from '../../../layouts/Corporate.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CampaignRegistrationForm from '../../../components/academy/CampaignRegistrationForm.astro';
+import { campaignRegistrationOpen, january2027Campaign } from '../../../data/campaigns';
+const open = campaignRegistrationOpen(january2027Campaign);
+---
+
+<Corporate title="Register for January 2027" description="Express registration for confirmed LionSec Academy January 2027 programmes.">
+  <header class="shell inner-hero">
+    <Breadcrumbs current="Register" parent={{ href: '/academy/january-2027', label: 'January 2027 intake' }} />
+    <p class="eyebrow">LionSec Academy · January 2027</p>
+    <h1>{open ? 'Register without creating an account.' : 'January 2027 registration'}</h1>
+    <p class="lede">{open ? 'Complete the guest registration below. Payment instructions follow only after a registration reference and approved invoice.' : 'This intake is no longer accepting registrations. Contact admissions for the next confirmed campaign.'}</p>
+  </header>
+  <div class="shell content-stack">
+    {open ? <CampaignRegistrationForm /> : <p class="campaign-closed-note">Registration is closed. No payment is due.</p>}
+  </div>
+</Corporate>

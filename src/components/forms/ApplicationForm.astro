@@ -1,0 +1,175 @@
+---
+import { programmes } from '../../data/academy';
+import CountryCurrency from '../academy/CountryCurrency.astro';
+import { localeFromPath, t, localizedPath } from '../../lib/i18n';
+import { formatMoney } from '../../lib/pricing';
+const { kind = 'admission' } = Astro.props as {
+  kind?: 'admission' | 'investor' | 'enterprise';
+};
+const locale = localeFromPath(Astro.url.pathname),
+  copy = t(locale);
+---
+
+<form
+  class="application-form"
+  data-application-form
+  data-kind={kind}
+  data-language={locale}
+>
+  <p class="form-status" data-form-status role="status" tabindex="-1">
+    {copy.unavailable}
+  </p>
+  {
+    kind === 'admission' && (
+      <fieldset>
+        <>
+          <legend>01 · {copy.programme}</legend>
+          <label>
+            {copy.programme}
+            <select name="programme" required>
+              {programmes.map((p) => (
+                <option
+                  value={p.id}
+                  data-status={p.status}
+                  data-base-tuition={p.baseMinor}
+                >
+                  {p.title} —{' '}
+                  {p.status === 'available'
+                    ? copy.apply
+                    : p.status === 'upcoming'
+                      ? copy.interest
+                      : copy.researchEnquiry}
+                </option>
+              ))}
+            </select>
+          </label>
+          <a data-programme-link href="/academy">
+            Review programme
+          </a>
+        </>
+      </fieldset>
+    )
+  }
+  <fieldset>
+    <legend
+      >{kind === 'admission' ? '02 · ' : ''}{copy.name} &amp; {
+        copy.country
+      }</legend
+    ><div class="field-row">
+      <label
+        >{copy.name}<input
+          name="name"
+          autocomplete="name"
+          maxlength="100"
+          required
+        /></label
+      ><label
+        >{copy.email}<input
+          type="email"
+          name="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        /></label
+      >
+    </div><CountryCurrency />
+  </fieldset>
+  {
+    kind === 'admission' && (
+      <fieldset>
+        <>
+          <legend>03 · {copy.mode}</legend>
+          <div class="field-row">
+            <>
+              <label>
+                {copy.experience}
+                <select name="experience" required>
+                  <>
+                    <option value="beginner">{copy.beginner}</option>
+                    <option value="intermediate">{copy.intermediate}</option>
+                    <option value="professional">{copy.professional}</option>
+                  </>
+                </select>
+              </label>
+              <label>
+                {copy.mode}
+                <select name="mode" required>
+                  <>
+                    <option value="remote-live">{copy.remote}</option>
+                    <option value="corporate-cohort">{copy.corporate}</option>
+                  </>
+                </select>
+              </label>
+            </>
+          </div>
+          <label>
+            {copy.cohort}
+            <input
+              name="cohort"
+              maxlength="100"
+              required
+              placeholder="e.g. evenings, UTC+1"
+            />
+          </label>
+        </>
+      </fieldset>
+    )
+  }
+  <fieldset>
+    <legend>{kind === 'admission' ? '04 · ' : ''}{copy.review}</legend>{
+      kind === 'admission' && (
+        <>
+          <>
+            <p
+              class="tuition-review"
+              data-selected-tuition
+              data-default-tuition={formatMoney(programmes[0].baseMinor, 'NGN')}
+            >
+              {formatMoney(programmes[0].baseMinor, 'NGN')}
+            </p>
+            <p data-application-availability role="status">
+              Country availability is checked with your selected programme and billing country.
+            </p>
+            <label>
+              {copy.plan}
+              <select name="plan">
+                <>
+                  <option value="Full payment">{copy.full}</option>
+                  <option value="Request a custom schedule">
+                    {copy.custom}
+                  </option>
+                </>
+              </select>
+            </label>
+            <ol data-plan-review />
+            <p>{copy.estimate}</p>
+          </>
+        </>
+      )
+    }<label
+      >{copy.message}<textarea name="message" maxlength="2000" rows="4"
+      ></textarea></label
+    ><p>
+      Do not include passwords, identity documents, financial records or
+      confidential technical details.
+    </p><label class="consent"
+      ><input name="consent" type="checkbox" required />{copy.consent}</label
+    ><a href={localizedPath('/privacy', locale)}>{copy.privacy}</a>
+  </fieldset>
+  <div data-turnstile></div><button
+    class="button primary"
+    type="submit"
+    disabled>{kind === 'admission' ? copy.submit : copy.submitEnquiry}</button
+  >
+  <p>
+    Applications are reviewed before admission. Payment and onboarding follow an
+    approved offer. No online payment is collected here.
+  </p>
+  <p><a href="mailto:lionsechub@gmail.com">Contact LionSec Hub by email</a></p>
+  <noscript
+    ><p>
+      Use <a href="mailto:lionsechub@gmail.com">email</a> to discuss your enquiry.
+    </p></noscript
+  >
+</form>
+<script src="../../lib/client/application.ts"></script>

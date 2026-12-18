@@ -1,0 +1,41 @@
+---
+import Corporate from '../../layouts/Corporate.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import EditorialImage from '../../components/EditorialImage.astro';
+import collaboration from '../../assets/collaboration.jpg';
+const description =
+  'Scope organization-specific training around role requirements and practical security outcomes.';
+---
+
+<Corporate title="Corporate training" description={description}>
+  <div class="shell hero-grid">
+    <div>
+      <Breadcrumbs current="Corporate training" /><Hero
+        title="Corporate training"
+        label="LionSec Academy"
+        description={description}
+        ><a
+          class="button primary"
+          href="/proposal?engagement=corporate-training"
+          >Discuss a training proposal</a
+        ></Hero
+      >
+    </div><EditorialImage
+      src={collaboration}
+      alt="Professionals preparing work together"
+      caption="Editorial photography · Tima Miroshnichenko"
+    />
+  </div>
+  <section class="editorial gateway-section">
+    <div class="shell split">
+      <h2>From role requirements to training scope.</h2><ol>
+        <li>Identify participant roles and baseline experience.</li><li>
+          Define learning outcomes, delivery constraints and assessment needs.
+        </li><li>
+          Confirm a proposal, cohort plan and terms before enrollment.
+        </li>
+      </ol>
+    </div>
+  </section>
+</Corporate>

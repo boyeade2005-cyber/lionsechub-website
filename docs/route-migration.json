@@ -1,0 +1,264 @@
+{
+  "routes": [
+    {
+      "legacyHtml": "/index.html",
+      "route": "/",
+      "disposition": "Homepage prototype"
+    },
+    {
+      "legacyHtml": "/academy.html",
+      "route": "/academy",
+      "disposition": "Canonical catalogue"
+    },
+    {
+      "legacyHtml": "/services.html",
+      "route": "/services",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/quantum-security.html",
+      "route": "/quantum-security",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/data-protection.html",
+      "route": "/data-protection",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-cyber-defence.html",
+      "route": "/service-cyber-defence",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-ai-security.html",
+      "route": "/service-ai-security",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-offensive-security.html",
+      "route": "/service-offensive-security",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-defence.html",
+      "route": "/service-defence",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-financial-intelligence.html",
+      "route": "/service-financial-intelligence",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-grc.html",
+      "route": "/service-grc",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/service-secure-engineering.html",
+      "route": "/service-secure-engineering",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industries.html",
+      "route": "/industries",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-banking.html",
+      "route": "/industry-banking",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-defence.html",
+      "route": "/industry-defence",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-government.html",
+      "route": "/industry-government",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-telecoms.html",
+      "route": "/industry-telecoms",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-energy.html",
+      "route": "/industry-energy",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-healthcare.html",
+      "route": "/industry-healthcare",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/industry-enterprise.html",
+      "route": "/industry-enterprise",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/proposal.html",
+      "route": "/proposal",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/careers.html",
+      "route": "/careers",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/research.html",
+      "route": "/research",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/about.html",
+      "route": "/about",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/curriculum.html",
+      "route": "/curriculum",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/trust.html",
+      "route": "/trust",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/privacy.html",
+      "route": "/privacy",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/terms.html",
+      "route": "/terms",
+      "disposition": "Astro route foundation; full legacy source retained"
+    },
+    {
+      "legacyHtml": "/student-privacy.html",
+      "route": "/student-privacy",
+      "disposition": "Astro route foundation; full legacy source retained"
+    }
+  ],
+  "strategic": [
+    "/post-quantum-cryptography",
+    "/quantum-security/cryptographic-agility",
+    "/quantum-security/migration",
+    "/research/quantum",
+    "/agentic-ai-security",
+    "/technologies",
+    "/technologies/quantumguard",
+    "/technologies/agentshield",
+    "/technologies/cryptosight",
+    "/technologies/sentinel",
+    "/technologies/nexus",
+    "/ventures",
+    "/ventures/montevia",
+    "/research/labs",
+    "/research/publications",
+    "/research/demonstrations",
+    "/research/open-source",
+    "/research/security-intelligence",
+    "/research/partnerships",
+    "/research/insights",
+    "/academy/admissions",
+    "/academy/payment-plans"
+  ],
+  "verification": [
+    "/BingSiteAuth.xml",
+    "/googlee69dc095c295b312.html"
+  ],
+  "deferredFragments": [
+    "/#careers",
+    "/#trust",
+    "/academy#student-proof"
+  ],
+  "discovery": {
+    "/robots.txt": "Generated",
+    "/sitemap.xml": "Generated",
+    "/llms.txt": "Generated from current content",
+    "/llms-full.txt": "Generated from current content"
+  },
+  "phase3": [
+    "/settings",
+    "/academy/tuition",
+    "/academy/corporate-training",
+    "/academy/programmes/cybersecurity-foundations",
+    "/academy/programmes/cybersecurity-technical-fast-track",
+    "/academy/programmes/soc-analyst-security-operations",
+    "/academy/programmes/ethical-hacking-penetration-testing",
+    "/academy/programmes/digital-forensics-incident-response",
+    "/academy/programmes/siem-detection-engineering",
+    "/academy/programmes/threat-intelligence-osint",
+    "/academy/programmes/web-application-api-security",
+    "/academy/programmes/malware-analysis",
+    "/academy/programmes/red-team-operations",
+    "/academy/programmes/network-security",
+    "/academy/programmes/threat-hunting-incident-detection",
+    "/academy/programmes/ai-security-foundations",
+    "/academy/programmes/ai-red-teaming-adversarial-testing",
+    "/academy/programmes/llm-security-prompt-injection-defence",
+    "/academy/programmes/generative-ai-security-engineering",
+    "/academy/programmes/machine-learning-security",
+    "/academy/programmes/secure-ai-development-mlops",
+    "/academy/programmes/ai-threat-modelling-risk-assessment",
+    "/academy/programmes/ai-governance-risk-compliance",
+    "/academy/programmes/agentic-ai-ai-agent-security",
+    "/academy/programmes/ai-supply-chain-model-integrity-security",
+    "/academy/programmes/cloud-security-engineering-aws-azure",
+    "/academy/programmes/network-defence-infrastructure-hardening",
+    "/academy/programmes/identity-access-management-iam",
+    "/academy/programmes/devsecops-secure-ci-cd-pipelines",
+    "/academy/programmes/container-kubernetes-security",
+    "/academy/programmes/zero-trust-security-architecture",
+    "/academy/programmes/industrial-control-systems-ot-security",
+    "/academy/programmes/linux-systems-security-administration",
+    "/academy/programmes/security-operations-automation",
+    "/academy/programmes/quantum-computing-security-foundations",
+    "/academy/programmes/post-quantum-cryptography-foundations",
+    "/academy/programmes/pqc-engineering-migration",
+    "/academy/programmes/applied-cryptography-cryptographic-engineering",
+    "/academy/programmes/qkd-fundamentals-architecture",
+    "/academy/programmes/quantum-communications-network-security",
+    "/academy/programmes/cryptographic-agility-enterprise-migration",
+    "/academy/programmes/hardware-security-secure-key-management",
+    "/academy/programmes/quantum-safe-infrastructure-architecture",
+    "/academy/programmes/governance-risk-compliance-grc",
+    "/academy/programmes/iso-27001-implementation-readiness",
+    "/academy/programmes/cybersecurity-risk-management",
+    "/academy/programmes/data-protection-privacy-security",
+    "/academy/programmes/digital-financial-fraud-cybercrime-intelligence",
+    "/academy/programmes/third-party-supply-chain-security",
+    "/academy/programmes/business-continuity-cyber-resilience",
+    "/academy/programmes/cybersecurity-for-non-technical-professionals",
+    "/academy/programmes/python-for-cybersecurity-automation",
+    "/academy/programmes/secure-software-development",
+    "/academy/programmes/application-security-secure-code-review",
+    "/academy/programmes/mobile-application-security",
+    "/academy/programmes/hardware-embedded-systems-security"
+  ],
+  "globalExperience": [
+    "/global",
+    "/leadership",
+    "/leadership/adeboye-alade",
+    "/leadership/scott-altiparmak",
+    "/faculty",
+    "/community",
+    "/academy/community",
+    "/academy/start-here",
+    "/academy/career-foundry",
+    "/global/middle-east",
+    "/global/saudi-arabia",
+    "/global/uae",
+    "/initiatives/gulf-technology",
+    "/investors",
+    "/partnerships",
+    "/technologies/ecosystem"
+  ]
+}
