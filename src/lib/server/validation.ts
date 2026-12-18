@@ -3,7 +3,7 @@ import { countryCodes } from '../../data/regions.js';
 import {
   campaignProgrammes,
   january2027Campaign,
-} from '../../data/campaigns';
+} from '../../data/campaigns.js';
 export class HttpError extends Error {
   constructor(
     public status: number,
