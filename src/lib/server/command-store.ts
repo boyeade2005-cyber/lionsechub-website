@@ -1,5 +1,5 @@
-import { HttpError } from './validation';
-import type { Environment } from './providers';
+import { HttpError } from './validation.js';
+import type { Environment } from './providers.js';
 
 const tableNames = new Set([
   'command_vacancies',

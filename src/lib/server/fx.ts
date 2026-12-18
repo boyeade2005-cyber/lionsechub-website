@@ -1,4 +1,4 @@
-import { MAX_RATE_AGE, type Currency, type Rate } from '../pricing';
+import { MAX_RATE_AGE, type Currency, type Rate } from '../pricing.js';
 export interface ExchangeSnapshot {
   timestamp: number;
   rates: Record<string, number>;
@@ -48,7 +48,7 @@ export class ExchangeRateApi implements ExchangeProvider {
   private cached?: ExchangeSnapshot;
   private pending?: Promise<ExchangeSnapshot>;
   constructor(
-    private request: typeof fetch = (...args) => fetch(...args),
+    private request: typeof fetch = (...args: Parameters<typeof fetch>) => fetch(...args),
     private clock = Date.now,
   ) {}
   async latest(): Promise<ExchangeSnapshot> {

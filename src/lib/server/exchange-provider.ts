@@ -1,5 +1,5 @@
-import type { Currency, Rate } from '../pricing';
-import { exchangeProvider, conversionRate } from './fx';
+import type { Currency, Rate } from '../pricing.js';
+import { exchangeProvider, conversionRate } from './fx.js';
 export interface ExchangeRateProvider {
   rateFor(currency: Currency): Promise<Rate | undefined>;
 }

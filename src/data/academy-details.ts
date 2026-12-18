@@ -1,4 +1,4 @@
-import type { Programme } from './academy';
+import type { Programme } from './academy.js';
 
 export interface AcademyProgrammeDetails {
   delivery: string;

@@ -1,4 +1,4 @@
-import { programmes } from './academy';
+import { programmes } from './academy.js';
 export const phase3Routes = [
   '/settings',
   '/academy/tuition',

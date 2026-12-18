@@ -1,4 +1,4 @@
-import { navigation as original } from '../content/site';
+import { navigation as original } from '../content/site.js';
 const link = (path: string, title: string) => ({
   path,
   title,

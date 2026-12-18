@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { HttpError } from './validation';
-import type { Environment } from './providers';
+import { HttpError } from './validation.js';
+import type { Environment } from './providers.js';
 export function verifyPaystackSignature(
   raw: Uint8Array,
   header: string,

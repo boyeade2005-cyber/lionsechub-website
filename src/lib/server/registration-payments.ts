@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { HttpError } from './validation';
-import type { Environment } from './providers';
+import { HttpError } from './validation.js';
+import type { Environment } from './providers.js';
 
 export interface BankTransferDetails {
   bank: string;

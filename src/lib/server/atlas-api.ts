@@ -1,9 +1,9 @@
-import { authorizeCommand, verifyCommandSession } from './command-auth';
-import { CommandStore } from './command-store';
-import { atlasSources, ingestAtlasSource } from './atlas';
-import type { Environment } from './providers';
-import { json, limitedBody } from './api';
-import { HttpError } from './validation';
+import { authorizeCommand, verifyCommandSession } from './command-auth.js';
+import { CommandStore } from './command-store.js';
+import { atlasSources, ingestAtlasSource } from './atlas.js';
+import type { Environment } from './providers.js';
+import { json, limitedBody } from './api.js';
+import { HttpError } from './validation.js';
 
 export async function handleAtlasApi(request: Request, env: Environment = process.env) {
   if (env.COMMAND_API_ENABLED !== 'true') return json({ code: 'not_found' }, 404);

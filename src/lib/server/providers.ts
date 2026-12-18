@@ -1,6 +1,6 @@
 import { createCipheriv, createHmac, randomBytes } from 'node:crypto';
-import type { Submission } from './validation';
-import { HttpError } from './validation';
+import type { Submission } from './validation.js';
+import { HttpError } from './validation.js';
 export type Environment = Record<string, string | undefined>;
 export function fingerprint(value: string, key: string) {
   return createHmac('sha256', key).update(value).digest('hex');

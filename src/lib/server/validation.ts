@@ -1,5 +1,5 @@
-import { programmes, plans } from '../../data/academy';
-import { countryCodes } from '../../data/regions';
+import { programmes, plans } from '../../data/academy.js';
+import { countryCodes } from '../../data/regions.js';
 import {
   campaignProgrammes,
   january2027Campaign,

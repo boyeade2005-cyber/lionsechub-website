@@ -1,5 +1,5 @@
-import type { CampaignRegistration } from './validation';
-import type { Environment } from './providers';
+import type { CampaignRegistration } from './validation.js';
+import type { Environment } from './providers.js';
 
 async function send(
   to: string[],

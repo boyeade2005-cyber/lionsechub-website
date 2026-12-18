@@ -1,4 +1,4 @@
-import { regionalPolicy } from '../data/regions';
+import { regionalPolicy } from '../data/regions.js';
 export const MAX_RATE_AGE = 48 * 60 * 60 * 1000;
 export const currencies = [
   'NGN',

@@ -1,8 +1,8 @@
-import { commandCapabilities, authorizeCommand, verifyCommandSession } from './command-auth';
-import { CommandStore } from './command-store';
-import { HttpError } from './validation';
-import type { Environment } from './providers';
-import { json, limitedBody } from './api';
+import { commandCapabilities, authorizeCommand, verifyCommandSession } from './command-auth.js';
+import { CommandStore } from './command-store.js';
+import { HttpError } from './validation.js';
+import type { Environment } from './providers.js';
+import { json, limitedBody } from './api.js';
 
 async function checkedJson(request: Request) {
   if (!request.headers.get('content-type')?.startsWith('application/json'))

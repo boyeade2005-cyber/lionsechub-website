@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleApi } from '../src/lib/server/api';
+import { handleApi } from '../src/lib/server/api.js';
 export const config = { api: { bodyParser: false } };
 export default async function handler(
   req: IncomingMessage,
