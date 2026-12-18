@@ -53,7 +53,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-campaign-paymen
     .catch((error: unknown) => {
       state.textContent =
         error instanceof Error && error.message === 'invoice_awaiting_approval'
-          ? 'Your registration was received. Payment instructions will appear after the invoice is approved by LionSec Hub.'
+          ? 'Your registration reference is not ready for payment. Please retry or contact admissions.'
           : 'Payment instructions are not available yet. No payment is due. Please contact admissions if you need assistance.';
     });
   form.addEventListener('submit', async (event) => {

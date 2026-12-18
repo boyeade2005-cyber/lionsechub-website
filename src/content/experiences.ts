@@ -106,7 +106,7 @@ export const experiences: Record<string, Experience | undefined> = {
     steps: [
       [
         'Discover a dependency chain',
-        'An internal service relies on certificates, an ingress layer and application libraries. Capture each owner and protocol boundary.',
+        'A representative service relies on certificates, an ingress layer and application libraries. Capture each owner and protocol boundary.',
         'A dependency map and current configuration baseline.',
       ],
       [
@@ -154,7 +154,7 @@ export const experiences: Record<string, Experience | undefined> = {
     ],
   },
   '/ventures/montevia': {
-    kicker: 'Venture under development',
+    kicker: 'Development-stage venture concept',
     headline: 'Design security into financial infrastructure.',
     theme: 'finance',
     diagram: [

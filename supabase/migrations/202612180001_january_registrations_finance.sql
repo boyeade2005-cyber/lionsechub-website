@@ -76,8 +76,8 @@ begin
   on conflict(idempotency_key) do nothing;
   select * into saved from public.lionsec_registrations where idempotency_key = p_key for update;
   if saved.fingerprint <> p_fingerprint then raise sqlstate '23505' using message = 'idempotency conflict'; end if;
-  insert into public.lionsec_registration_invoices(reference, registration_reference, amount, currency, expires_at)
-  values(p_invoice_reference, saved.reference, saved.tuition_minor, 'NGN', now() + interval '30 days')
+  insert into public.lionsec_registration_invoices(reference, registration_reference, amount, currency, state, expires_at)
+  values(p_invoice_reference, saved.reference, saved.tuition_minor, 'NGN', 'approved', now() + interval '30 days')
   on conflict(registration_reference) do nothing;
   if saved.reference = p_reference then insert into public.lionsec_audit(reference, event) values(saved.reference, 'registration_stored'); end if;
   return jsonb_build_object('reference', saved.reference, 'invoice_reference', (select reference from public.lionsec_registration_invoices where registration_reference = saved.reference), 'email_status', saved.email_status);

@@ -1,8 +1,19 @@
+---
+import Enquiry from '../forms/Enquiry.astro';
+---
+
 <section class="enterprise-cta">
   <div class="shell">
     <h2>Discuss your security requirements.</h2><a
       class="button"
       href="/proposal">Request a Proposal <span aria-hidden="true">↗</span></a
     >
+    <p>
+      Tell us how we can help with cybersecurity, secure engineering, training
+      or research collaboration.
+    </p>
+    <div class="enterprise-contact-form">
+      <Enquiry label="Send a contact enquiry" subject="General contact enquiry" />
+    </div>
   </div>
 </section>

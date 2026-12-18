@@ -28,5 +28,5 @@ export const publicFacts = [
   ['Registration', organization.legalDescription],
   ['Delivery model', 'Remote-first engagements scoped to authorization, jurisdiction and contractual requirements.'],
   ['Academy', 'Professional cybersecurity and advanced technology education with 53 catalogue programmes.'],
-  ['Montevia', 'Security-first financial technology venture under development; no live financial services are offered on this website.'],
+  ['Montevia', 'Security-first financial technology venture in development; no live financial services are offered on this website.'],
 ] as const;

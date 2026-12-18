@@ -512,6 +512,28 @@ td {
 .enquiry button {
   justify-self: start;
 }
+.enquiry .form-status {
+  padding: 0.8rem 1rem;
+  border-inline-start: 3px solid var(--gold);
+  background: var(--surface);
+}
+.enquiry .consent {
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+}
+.enquiry .consent input {
+  width: 1.3rem;
+  flex: 0 0 auto;
+}
+.form-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 [hidden] {
   display: none !important;
 }

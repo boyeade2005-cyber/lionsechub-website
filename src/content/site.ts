@@ -246,7 +246,7 @@ export const montevia = {
   ...page(
     '/ventures/montevia',
     'Montevia',
-    'Security-native financial infrastructure under development.',
+    'Security-native financial infrastructure in development.',
     'Venture',
     [
       [
@@ -341,7 +341,7 @@ export const pages: Page[] = [
   index(
     '/technologies',
     'Technologies',
-    'Proposed technologies with distinct research and development objectives.',
+    'Technology directions with distinct research and development objectives.',
     [...technologies, montevia],
   ),
   index(

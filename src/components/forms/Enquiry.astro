@@ -11,7 +11,25 @@ const topics = [
 ];
 ---
 
-<form class="enquiry" aria-label={label}>
+<form
+  class="enquiry"
+  aria-label={label}
+  data-formspree-enquiry
+  data-subject={subject}
+>
+  <p class="form-status" data-enquiry-status role="status" tabindex="-1">
+    Complete the details and we will respond by email.
+  </p>
+  <div class="field-row">
+    <label>
+      Full name
+      <input name="name" autocomplete="name" maxlength="100" required />
+    </label>
+    <label>
+      Email address
+      <input type="email" name="email" autocomplete="email" maxlength="254" required />
+    </label>
+  </div>
   {
     proposal && (
       <div class="field-row">
@@ -43,52 +61,21 @@ const topics = [
     rows="4"
     aria-describedby="brief-help"></textarea>
   <p id="brief-help">
-    Leave out credentials, student records and confidential attachments. The
-    form prepares a draft in your email application.
+    Leave out credentials, student records, banking screenshots and confidential
+    attachments. Use an approved secure channel for sensitive material.
   </p>
-  <button type="submit" class="button primary" hidden data-subject={subject}
-    >Prepare email</button
+  <label class="consent"
+    ><input name="consent" type="checkbox" required /> I agree to the
+    <a href="/privacy">privacy notice</a>.</label
+  >
+  <div class="form-trap" aria-hidden="true">
+    <label>Leave this field empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <button type="submit" class="button primary" data-subject={subject}
+    >Send enquiry</button
   >
   <a href={'mailto:lionsechub@gmail.com?subject=' + encodeURIComponent(subject)}
-    >{label} by email</a
+    >Prefer email? Contact LionSec Hub directly.</a
   >
 </form>
-<script>
-  for (const form of document.querySelectorAll<HTMLFormElement>('.enquiry')) {
-    const button = form.querySelector('button');
-    if (!button) continue;
-    button.hidden = false;
-    const engagement = form.querySelector<HTMLSelectElement>(
-      '[name="engagement"]',
-    );
-    if (
-      engagement &&
-      new URLSearchParams(location.search).get('engagement') ===
-        'corporate-training'
-    )
-      engagement.value = 'Corporate training';
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const fields = new FormData(form);
-      const organization = String(fields.get('organization') ?? '')
-        .trim()
-        .slice(0, 100);
-      const topic = engagement?.selectedOptions[0]?.value ?? '';
-      const brief = String(fields.get('brief') ?? '')
-        .trim()
-        .slice(0, 800);
-      const body = [
-        organization && 'Organization: ' + organization,
-        topic && 'Engagement: ' + topic,
-        brief,
-      ]
-        .filter(Boolean)
-        .join('\n\n');
-      window.location.href =
-        'mailto:lionsechub@gmail.com?subject=' +
-        encodeURIComponent(button.dataset.subject ?? '') +
-        '&body=' +
-        encodeURIComponent(body);
-    });
-  }
-</script>
+<script src="../../lib/client/enquiry.ts"></script>

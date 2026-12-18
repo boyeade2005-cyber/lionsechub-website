@@ -1,20 +1,20 @@
 import { randomUUID } from 'node:crypto';
-import { programmes, plans } from '../../data/academy.js';
+import { programmes, plans } from '../../data/academy';
 import {
   quoteTuition,
   allocateInstallments,
   type Currency,
   type Rate,
-} from '../pricing.js';
+} from '../pricing';
 import {
   countryCodes,
   programmeAvailable,
   region,
   regionalPriceMatrix,
-} from '../../data/regions.js';
-import { exchangeProvider, conversionRate } from './fx.js';
-import { HttpError, validateSubmission } from './validation.js';
-import { validateRegistration } from './validation.js';
+} from '../../data/regions';
+import { exchangeProvider, conversionRate } from './fx';
+import { HttpError, validateSubmission } from './validation';
+import { validateRegistration } from './validation';
 import {
   configured,
   encrypt,
@@ -23,25 +23,25 @@ import {
   SupabaseStore,
   verifyChallenge,
   type Environment,
-} from './providers.js';
-import { verifyPaystackSignature, verifyTransaction } from './payments.js';
-import { handleCommandApi } from './command-api.js';
-import { handleAtlasApi } from './atlas-api.js';
+} from './providers';
+import { verifyPaystackSignature, verifyTransaction } from './payments';
+import { handleCommandApi } from './command-api';
+import { handleAtlasApi } from './atlas-api';
 import {
   campaignProgrammes,
   campaignRegistrationOpen,
   january2027Campaign,
-} from '../../data/campaigns.js';
+} from '../../data/campaigns';
 import {
   bankTransferConfiguration,
   deletePrivateReceipt,
   parseNairaAmount,
   validateAndUploadReceipt,
-} from './registration-payments.js';
+} from './registration-payments';
 import {
   sendReceiptReviewNotification,
   sendRegistrationEmails,
-} from './registration-mail.js';
+} from './registration-mail';
 export const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -252,7 +252,7 @@ export async function handleApi(
           registrationReference: stored.reference,
           invoiceReference: stored.invoice_reference,
           email: email ? 'sent' : 'pending',
-          payment: 'awaiting_invoice_approval',
+          payment: 'ready_for_payment',
           access: 'not_granted',
         },
         201,

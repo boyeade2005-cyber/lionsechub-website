@@ -633,6 +633,7 @@
 .receipt-form { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .receipt-form small { display: block; color: var(--muted); font-weight: 400; }
 .campaign-registration button:disabled, .receipt-form button:disabled { opacity: 0.65; cursor: not-allowed; }
+.enterprise-contact-form { margin-top: 2rem; }
 
 /* Interactive technology and research surfaces */
 .technology-landscape-hero { padding-block: 2rem clamp(3rem, 7vw, 7rem); background: radial-gradient(circle at 83% 15%, #16445b, transparent 35%), var(--ink); }

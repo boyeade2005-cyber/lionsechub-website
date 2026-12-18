@@ -1,4 +1,4 @@
-import { programmes, type Programme } from './academy.js';
+import { programmes, type Programme } from './academy';
 
 /**
  * Campaign configuration is intentionally explicit. A programme is included
@@ -27,7 +27,7 @@ export const january2027Campaign = {
   ],
   earlyBird: {
     enabled: false,
-    label: 'Early-bird incentives are awaiting founder approval.',
+    label: 'Early-bird pricing is not active; the approved invoice confirms the amount payable.',
   },
 } as const;
 

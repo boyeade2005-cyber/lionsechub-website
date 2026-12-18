@@ -1,5 +1,6 @@
 import { getPreferences, updateTuition } from './region-controls';
 import { formatMoney, type Currency } from '../pricing';
+import { submitToFormspree } from './formspree';
 
 type Quote = {
   id: string;
@@ -26,7 +27,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
   let token = '';
   let widget: string | undefined;
   let busy = false;
+  let formspreeMode = true;
   let id = crypto.randomUUID();
+  let completedSubmission = '';
 
   const selectedQuote = () => quotes.find((quote) => quote.id === programme.value);
 
@@ -87,7 +90,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
       planReview.append(item);
     }
     if (quote && !quote.eligible) button.disabled = true;
-    else if (!busy) button.disabled = false;
+    else if (!busy && formspreeMode) button.disabled = false;
   }
 
   const selected = new URLSearchParams(location.search).get('programme');
@@ -109,7 +112,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
   fetch('/api/config')
     .then((response) => response.json())
     .then(async (config: { admissions?: boolean; siteKey?: string | null }) => {
-      if (!config.admissions || !config.siteKey) return;
+      if (!config.admissions || !config.siteKey) {
+        status.textContent =
+          'Registration enquiry is ready. Payment is not verified or collected on this form.';
+        button.disabled = false;
+        return;
+      }
+      formspreeMode = false;
+      button.disabled = true;
       if (!window.turnstile)
         await new Promise<void>((resolve, reject) => {
           const script = document.createElement('script');
@@ -128,68 +138,91 @@ for (const form of document.querySelectorAll<HTMLFormElement>(
           callback: (value: string) => {
             token = value;
             status.textContent = 'Verification complete. You can submit your registration.';
+            button.disabled = false;
           },
           'expired-callback': () => {
             token = '';
             status.textContent = 'Verification expired. Please complete it again.';
+            button.disabled = true;
           },
         },
       );
     })
     .catch(() => {
-      status.textContent = 'Registration service configuration is currently unavailable.';
+      formspreeMode = true;
+      button.disabled = false;
+      status.textContent =
+        'Registration enquiry is ready. Payment is not verified or collected on this form.';
     });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy || !form.reportValidity()) return;
+    if (busy || !form.reportValidity() || (!formspreeMode && !token)) return;
+    const values = Object.fromEntries(new FormData(form));
+    const preferences = getPreferences();
+    const identity = JSON.stringify({ ...values, country: preferences.country });
+    if (identity === completedSubmission) return;
     busy = true;
     button.disabled = true;
-    const values = Object.fromEntries(new FormData(form));
-    const payload = {
-      ...values,
-      kind: 'registration',
-      country: getPreferences().country,
-      consent: values.consent === 'on',
-      campaign: form.dataset.campaignId,
-      token,
-    };
-    const identity = JSON.stringify({ ...payload, token: undefined });
-    if (id && identity !== form.dataset.lastSubmission) id = crypto.randomUUID();
-    form.dataset.lastSubmission = identity;
+    if (formspreeMode)
+      status.textContent = 'Sending your registration enquiry…';
     try {
-      const response = await fetch('/api/registrations', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Idempotency-Key': id,
-        },
-        body: JSON.stringify(payload),
-      });
-      const data = (await response.json()) as {
-        registrationReference?: string;
-        invoiceReference?: string;
-        email?: string;
-        code?: string;
-      };
-      if (!response.ok || !data.registrationReference)
-        throw Error(data.code ?? 'registration_unavailable');
-      status.innerHTML =
-        '<strong>Registration received.</strong> Your reference is <strong>' +
-        data.registrationReference +
-        '</strong>. Payment has not been verified and course access has not been granted.' +
-        (data.invoiceReference
-          ? ' <a href="/academy/january-2027/payment?registration=' +
-            encodeURIComponent(data.registrationReference) +
-            '">Review payment instructions</a>.'
-          : '');
+      if (formspreeMode) {
+        const formData = new FormData(form);
+        formData.set('_subject', 'January 2027 intake registration');
+        formData.set('form_type', 'January 2027 intake registration');
+        formData.set('country', preferences.country);
+        formData.set('currency', preferences.currency);
+        formData.set('payment_plan', plan.value);
+        formData.set('tuition_estimate', tuition.textContent?.trim() ?? '');
+        await submitToFormspree(formData);
+        completedSubmission = identity;
+        status.innerHTML =
+          '<strong>Registration enquiry received.</strong> Your programme, country and payment plan were sent successfully. Payment has not been verified and course access has not been granted. LionSec Hub will respond by email.';
+      } else {
+        const payload = {
+          ...values,
+          kind: 'registration',
+          country: preferences.country,
+          consent: values.consent === 'on',
+          campaign: form.dataset.campaignId,
+          token,
+        };
+        const response = await fetch('/api/registrations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': id,
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = (await response.json()) as {
+          registrationReference?: string;
+          invoiceReference?: string;
+          code?: string;
+        };
+        if (!response.ok || !data.registrationReference)
+          throw Error(data.code ?? 'registration_unavailable');
+        completedSubmission = identity;
+        status.innerHTML =
+          '<strong>Registration received.</strong> Your reference is <strong>' +
+          data.registrationReference +
+          '</strong>. Payment has not been verified and course access has not been granted.' +
+          (data.invoiceReference
+            ? ' <a href="/academy/january-2027/payment?registration=' +
+              encodeURIComponent(data.registrationReference) +
+              '">Review payment instructions</a>.'
+            : '');
+      }
       form.querySelectorAll('fieldset').forEach((field) => (field.disabled = true));
       button.hidden = true;
     } catch (error) {
       status.textContent =
-        error instanceof Error && error.message === 'registration_closed'
-          ? 'January 2027 registration is closed.'
-          : 'Registration could not be stored. No payment is due. Please retry or contact admissions.';
+        error instanceof Error && error.message === 'spam_rejected'
+          ? 'Please leave the hidden verification field empty and retry.'
+          : error instanceof Error && error.message === 'registration_closed'
+            ? 'January 2027 registration is closed.'
+            : 'Registration could not be sent. No payment is due. Please retry or contact admissions.';
       button.disabled = false;
     } finally {
       busy = false;
