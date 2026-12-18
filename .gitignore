@@ -18,3 +18,6 @@ test-results/
 .review-private/
 audit-*.json
 gitleaks-*.json
+
+.vercel
+.env*
