@@ -1,4 +1,4 @@
-import { programmes, type Programme } from './academy';
+import { programmes, type Programme } from './academy.js';
 
 /**
  * Campaign configuration is intentionally explicit. A programme is included
