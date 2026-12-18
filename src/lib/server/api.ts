@@ -1,20 +1,20 @@
 import { randomUUID } from 'node:crypto';
-import { programmes, plans } from '../../data/academy';
+import { programmes, plans } from '../../data/academy.js';
 import {
   quoteTuition,
   allocateInstallments,
   type Currency,
   type Rate,
-} from '../pricing';
+} from '../pricing.js';
 import {
   countryCodes,
   programmeAvailable,
   region,
   regionalPriceMatrix,
-} from '../../data/regions';
-import { exchangeProvider, conversionRate } from './fx';
-import { HttpError, validateSubmission } from './validation';
-import { validateRegistration } from './validation';
+} from '../../data/regions.js';
+import { exchangeProvider, conversionRate } from './fx.js';
+import { HttpError, validateSubmission } from './validation.js';
+import { validateRegistration } from './validation.js';
 import {
   configured,
   encrypt,
@@ -23,25 +23,25 @@ import {
   SupabaseStore,
   verifyChallenge,
   type Environment,
-} from './providers';
-import { verifyPaystackSignature, verifyTransaction } from './payments';
-import { handleCommandApi } from './command-api';
-import { handleAtlasApi } from './atlas-api';
+} from './providers.js';
+import { verifyPaystackSignature, verifyTransaction } from './payments.js';
+import { handleCommandApi } from './command-api.js';
+import { handleAtlasApi } from './atlas-api.js';
 import {
   campaignProgrammes,
   campaignRegistrationOpen,
   january2027Campaign,
-} from '../../data/campaigns';
+} from '../../data/campaigns.js';
 import {
   bankTransferConfiguration,
   deletePrivateReceipt,
   parseNairaAmount,
   validateAndUploadReceipt,
-} from './registration-payments';
+} from './registration-payments.js';
 import {
   sendReceiptReviewNotification,
   sendRegistrationEmails,
-} from './registration-mail';
+} from './registration-mail.js';
 export const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
