@@ -92,11 +92,11 @@ const january2027Confirmed =
         {january2027Confirmed && (
           <li>
             <a href={'/academy/january-2027/register?programme=' + programme.id}>
-              Register for the January 2027 intake
+              Register now for January 2027
             </a>
           </li>
         )}
-        <li><a href="/academy/admissions">Admissions guidance</a></li><li>
+        {programme.status !== 'available' && <li><a href="/academy/admissions">Admissions guidance</a></li>}<li>
           <a href="/academy/tuition">Tuition policy</a>
         </li>{
           Object.hasOwn(plans, programme.id) && (

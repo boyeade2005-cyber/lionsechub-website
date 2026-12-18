@@ -13,7 +13,7 @@ const status = {
   research: 'Research programme',
 }[programme.status];
 const action = {
-  available: 'Apply Now',
+  available: 'Enquire about next cohort',
   upcoming: 'Register interest',
   research: 'Research enquiry',
 }[programme.status];
@@ -50,6 +50,8 @@ const january2027Confirmed =
     }
   >{january2027Confirmed ? 'Register for January 2027' : action} →</a>
   <p class="programme-availability" data-availability={programme.id}>
-    Country availability updates with your selected country; cohort capacity is confirmed by admissions.
+    {january2027Confirmed
+      ? 'Open enrolment for this intake; no account or manual admission approval is required.'
+      : 'Country availability and the next confirmed cohort are provided after your enquiry.'}
   </p>
 </article>
