@@ -209,36 +209,36 @@ export const technologies = [
   [
     'quantumguard',
     'QuantumGuard',
-    'Proposed cryptographic intelligence for enterprise migration.',
+    'Concept-stage cryptographic intelligence for enterprise migration.',
     'Combine dependency discovery, traceable evidence and risk prioritization.',
   ],
   [
     'agentshield',
     'AgentShield',
-    'Proposed runtime controls for accountable AI agents.',
+    'Concept-stage runtime controls for accountable AI agents.',
     'Separate agent identity, authorization, human approvals and audit events from model decisions.',
   ],
   [
     'cryptosight',
     'CryptoSight',
-    'Proposed inventory of cryptographic dependencies.',
+    'Concept-stage inventory of cryptographic dependencies.',
     'Normalize observations from software and infrastructure into traceable inventory records.',
   ],
   [
     'sentinel',
     'Sentinel',
-    'Proposed operational security evidence and triage.',
+    'Concept-stage operational security evidence and triage.',
     'Correlate defensive signals with asset context and reviewable incident evidence.',
   ],
   [
     'nexus',
     'Nexus',
-    'Proposed dependency intelligence for complex infrastructure.',
+    'Concept-stage dependency intelligence for complex infrastructure.',
     'Represent assets, ownership and trust relationships in an evidence-linked graph.',
   ],
 ].map(([slug, title, intro, design]) => ({
   ...page('/technologies/' + slug, title, intro, 'Technology initiative', [
-    ['Proposed architecture', design],
+    ['Concept architecture', design],
   ]),
   status: 'Concept',
 }));
@@ -265,27 +265,27 @@ export const research = [
   [
     'labs',
     'Research labs',
-    'Proposed investigations in resilient infrastructure, AI assurance and quantum readiness.',
+    'Research directions in resilient infrastructure, AI assurance and quantum readiness.',
   ],
   [
     'publications',
     'Technical publications',
-    'This index is reserved for reviewed publications.',
+    'Technical publications are added with a defined scope, sources, authorship and publication date.',
   ],
   [
     'demonstrations',
     'Engineering demonstrations',
-    'This index is reserved for reviewed technical demonstrations.',
+    'Engineering demonstrations explain their assumptions, synthetic data and operating boundaries.',
   ],
   [
     'open-source',
     'Open-source projects',
-    'This index is reserved for verified projects with published licensing.',
+    'Open-source projects are listed with their licence, repository and maintenance status.',
   ],
   [
     'security-intelligence',
     'Security intelligence',
-    'This index is reserved for source-checked defensive analysis.',
+    'Security intelligence is presented with source context, confidence and clear defensive use.',
   ],
   [
     'partnerships',
@@ -295,7 +295,7 @@ export const research = [
   [
     'insights',
     'Emerging technology insights',
-    'This index is reserved for reviewed emerging technology analysis.',
+    'Emerging technology analysis separates established evidence from future research questions.',
   ],
 ].map(([slug, title, intro]) =>
   page('/research/' + slug, title, intro, 'Research'),

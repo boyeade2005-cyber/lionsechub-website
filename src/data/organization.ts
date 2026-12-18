@@ -1,15 +1,15 @@
 export const organization = {
   name: 'LionSec Hub',
   legalDescription:
-    'Independent cybersecurity and advanced security engineering organization registered in Nigeria.',
+    'Independent cybersecurity and advanced security engineering organisation registered in Nigeria.',
   description:
-    'Independent cybersecurity and advanced security engineering organization working across cyber defence, AI security, quantum-safe resilience, secure engineering and applied research.',
+    'Independent cybersecurity and advanced security engineering organisation working across cyber defence, AI security, quantum-safe resilience, secure engineering and applied research.',
   url: 'https://lionsechub.com/',
   logoPath: '/assets/logo.png',
   linkedin: 'https://www.linkedin.com/company/lionsec-hub/',
   founder: {
     name: 'Adeboye Alade',
-    title: 'Founder & Curriculum & Training Lead',
+    title: 'Founder, Curriculum and Training Lead',
     profilePath: '/leadership/adeboye-alade',
   },
   areas: [

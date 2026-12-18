@@ -16,7 +16,8 @@
     "test:browser": "playwright test",
     "dev:api": "node --import tsx tools/preview-redirects.mjs",
     "dev:private-platform": "node --import tsx tools/private-platform-preview.ts",
-    "verify:commercial": "node tools/verify-commercial-preservation.mjs"
+    "verify:commercial": "node tools/verify-commercial-preservation.mjs",
+    "validate:editorial": "node tools/validate-editorial.mjs"
   },
   "private": true,
   "devDependencies": {

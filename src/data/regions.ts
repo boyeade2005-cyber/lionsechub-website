@@ -65,9 +65,9 @@ export function region(country: string) {
           IN: 'Asia/Kolkata',
           JP: 'Asia/Tokyo',
         } as Record<string, string>
-      )[country] ?? 'Confirm your time zone during admissions',
+      )[country] ?? 'Confirm your time zone before registration',
     payment:
-      'Payment instructions follow an approved admission offer or invoice. Online payment is not enabled.',
+      'Payment instructions follow a confirmed registration and invoice. Online payment is not enabled.',
   };
 }
 export function countryFromTimeZone(timeZone?: string) {
@@ -97,10 +97,10 @@ export function suggestCountry(
 export const regionalPolicy: Readonly<Record<string, number>> = {
   NG: 100,
   FR: 130,
-}; // New markets require founder approval.
+};
 
 /**
- * Founder-approved fixed tuition overrides. It is intentionally empty until
+ * Fixed tuition overrides can be added here when a regional price is published.
  * an individual programme/country amount is approved; the existing regional
  * policy remains the only active non-Nigeria rule.
  */

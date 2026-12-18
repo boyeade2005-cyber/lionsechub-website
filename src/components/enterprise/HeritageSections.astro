@@ -8,10 +8,31 @@ const sections =
   (heritage.editorial as Record<string, { id: string; html: string }[]>)[
     path
   ] ?? [];
+const editorialCorrections: readonly [string, string][] = [
+  [
+    "Shor's algorithm breaks RSA, ECC and Diffie-Hellman.",
+    "A sufficiently powerful, cryptographically relevant quantum computer could use Shor's algorithm against RSA, ECC and Diffie-Hellman.",
+  ],
+  [
+    'Three FIPS standards define the first generation of quantum-resistant cryptography.',
+    'Three FIPS standards define the first generation of post-quantum cryptography for classical computing environments.',
+  ],
+  [
+    'Research Programmes delivered through research partnerships.',
+    'Research programmes use supervised study, simulation and documented technical outputs.',
+  ],
+];
+const correctedSections = sections.map((section) => ({
+  ...section,
+  html: editorialCorrections.reduce(
+    (html, [incorrect, correction]) => html.replaceAll(incorrect, correction),
+    section.html,
+  ),
+}));
 ---
 
 {
-  sections.map(({ id, html }, index) => (
+  correctedSections.map(({ id, html }, index) => (
     <section
       id={id || undefined}
       class:list={[

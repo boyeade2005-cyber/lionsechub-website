@@ -161,7 +161,7 @@ export async function handleApi(
         chargeCurrency: 'NGN',
         estimated: currency !== 'NGN',
         taxes:
-          'Tax treatment and final payment terms are confirmed in your admission offer.',
+          'Tax treatment and final payment terms are confirmed in your invoice.',
         source: currency === 'NGN' ? null : 'https://www.frankfurter.app/',
       });
     }

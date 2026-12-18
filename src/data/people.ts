@@ -26,9 +26,9 @@ export function canPublish(person: Person) {
 export const founder: Person = {
   id: 'adeboye-alade',
   name: 'Adeboye Alade',
-  title: 'Founder & Curriculum & Training Lead',
+  title: 'Founder, Curriculum and Training Lead',
   biography:
-    'Founder and Curriculum & Training Lead. Adeboye combines security operations, secure engineering and applied technology leadership with a practical, evidence-led approach to professional education.',
+    'Founder, Curriculum and Training Lead. Adeboye combines security operations, secure engineering and applied technology leadership with a practical, evidence-led approach to professional education.',
   portrait: '',
   portraitOptional: true,
   permissions: { identity: true, portrait: false, biography: true, title: true },
@@ -43,7 +43,6 @@ export const scott: Person = {
   permissions: { identity: true, portrait: true, biography: true, title: true },
 };
 export const faculty: Person[] = [founder, scott];
-// Keep this collection for future personnel records awaiting approval.
 export const personnelDrafts: Person[] = [];
 export const facultyDisciplines = [
   'Cyber Defence',

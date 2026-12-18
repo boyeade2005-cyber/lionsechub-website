@@ -13,14 +13,14 @@ import { campaignRegistrationOpen, january2027Campaign } from '../data/campaigns
 const availableProgrammes = programmes.filter(({ status }) => status === 'available').length;
 const januaryRegistrationOpen = campaignRegistrationOpen(january2027Campaign);
 const intro =
-  'LionSec Hub is an independent cybersecurity and advanced security engineering practice working across cyber defence, AI security, quantum-safe resilience, secure digital infrastructure and applied research. We support authorized security engagements and collaborate with organizations addressing complex digital trust challenges internationally.';
+  'LionSec Hub is an independent cybersecurity and advanced technology organisation helping businesses and institutions protect digital infrastructure, strengthen cyber defence and prepare for emerging technological risks. Our work spans cybersecurity engineering, artificial intelligence security, cryptographic resilience, financial security, applied research and professional workforce development.';
 ---
 
-<Corporate title="Engineering Security Beyond the Known" description={intro}>
+<Corporate title="Securing Critical Systems. Engineering Digital Resilience." description={intro}>
   <section class="home-hero with-atmosphere" id="home">
     <div class="shell hero-grid">
       <Hero
-        title="Engineering Security Beyond the Known."
+        title="Securing Critical Systems. Engineering Digital Resilience."
         label="Global cybersecurity & advanced technology"
         description={intro}
       >
@@ -50,14 +50,14 @@ const intro =
       <div>
         <p class="eyebrow">LionSec Academy · January 2027</p>
         <h2 id="january-intake-title">Start the year with capability you can demonstrate.</h2>
-        <p class="lede">A confirmed selection of professional programmes, with clear dates and guest registration. No artificial enrolment claims and no payment request on the registration form.</p>
+          <p class="lede">A confirmed selection of professional programmes with clear dates and guest registration. Submit an enquiry or registration without creating an account; payment is handled separately and only when applicable.</p>
         <div class="actions"><a class="button primary" href="/academy/january-2027">View January 2027 intake</a>{januaryRegistrationOpen ? <a href="/academy/january-2027/register">Register without an account →</a> : <a href="/academy/january-2027">Review intake status →</a>}</div>
       </div>
       <div class="campaign-home-panel">
         <span class="campaign-home-panel-number">01</span>
         <strong>Monday · 11 January 2027</strong>
         <span>Classes commence · Africa/Lagos</span>
-        <small>Early-bird incentives remain disabled pending founder approval.</small>
+        <small>Registration and class dates are published in Africa/Lagos time.</small>
       </div>
     </div>
   </section>

@@ -47,7 +47,7 @@ const en = {
   rateLimited: 'Too many attempts. Please wait 15 minutes before trying again.',
   review: 'Tuition and study preferences',
   estimate:
-    'Select a country to update the displayed tuition currency. Your admission offer confirms taxes, payment terms and the final charge.',
+    'Select a country to update the displayed tuition currency. Your confirmed invoice states taxes, payment terms and the final charge.',
   fxUnavailable: 'Tuition quote unavailable',
   available: 'Available for applications · cohort confirmation required',
   upcoming: 'Upcoming · register interest',

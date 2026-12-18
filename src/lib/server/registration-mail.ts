@@ -39,7 +39,7 @@ export async function sendRegistrationEmails(
       'Invoice reference: ' + invoiceReference,
       '',
       'This acknowledgement does not confirm payment, admission or course access.',
-      'Payment instructions follow only after an approved invoice. Never send a PIN, OTP, password or card credentials.',
+      'Payment instructions follow only after a confirmed invoice. Never send a PIN, OTP, password or card credentials.',
     ].join('\n'),
     env,
     request,

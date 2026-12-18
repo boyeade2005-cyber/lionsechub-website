@@ -103,7 +103,7 @@ export async function sendConfirmation(
     en: [
       'LionSec Hub enquiry received',
       'We have securely recorded your enquiry. Your reference is ',
-      'This is an acknowledgement, not an admission offer or payment request.',
+      'This is an acknowledgement, not a payment request or enrolment confirmation.',
     ],
     fr: [
       'Demande reçue — LionSec Hub',
