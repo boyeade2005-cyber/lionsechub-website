@@ -19,7 +19,13 @@ async function send(
       'Content-Type': 'application/json',
       'Idempotency-Key': key,
     },
-    body: JSON.stringify({ from: env.RESEND_FROM_EMAIL, to, subject, text, html: preview?.html, reply_to: preview?.reply_to }),
+    body: JSON.stringify({
+      from: env.RESEND_FROM_EMAIL,
+      to,
+      subject,
+      text,
+      ...(preview ? { html: preview.html, reply_to: preview.reply_to } : {}),
+    }),
     signal: AbortSignal.timeout(8000),
   });
   return response.ok;
@@ -32,10 +38,18 @@ export async function sendRegistrationEmails(
   env: Environment,
   request: typeof fetch = fetch,
 ) {
-  const reply = academyReply(registration, registrationReference, invoiceReference);
+  const reply = academyReply(registration, registrationReference, invoiceReference, {
+    origin: env.PUBLIC_SITE_URL ?? env.APP_ORIGIN,
+    replyTo: env.RESEND_REPLY_TO_EMAIL,
+  });
   const student = await send(
-    [registration.email], reply.subject, reply.text, env, request,
-    'academy-student-' + registrationReference, reply,
+    [registration.email],
+    reply.subject,
+    reply.text,
+    env,
+    request,
+    'academy-student-' + registrationReference,
+    reply,
   );
   const recipients = (env.REGISTRATION_ADMIN_EMAIL ?? env.FINANCE_NOTIFICATION_EMAIL ?? '')
     .split(',')
@@ -43,7 +57,7 @@ export async function sendRegistrationEmails(
     .filter(Boolean);
   const admin = await send(
     recipients,
-    'LionSec registration requires review · ' + registrationReference,
+    'LionSec registration requires review Â· ' + registrationReference,
     [
       'A January 2027 registration was received.',
       'Registration reference: ' + registrationReference,
@@ -74,7 +88,7 @@ export async function sendReceiptReviewNotification(
     .filter(Boolean);
   return send(
     recipients,
-    'LionSec payment submission requires review · ' + paymentReference,
+    'LionSec payment submission requires review Â· ' + paymentReference,
     [
       'A payment submission is ready for protected review.',
       'Registration reference: ' + registrationReference,
@@ -90,3 +104,4 @@ export async function sendReceiptReviewNotification(
     'receipt-review-' + paymentReference,
   );
 }
+
