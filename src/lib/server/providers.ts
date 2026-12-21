@@ -1,3 +1,4 @@
+import { academyReply } from './academy-reply.js';
 import { createCipheriv, createHmac, randomBytes } from 'node:crypto';
 import type { Submission } from './validation.js';
 import { HttpError } from './validation.js';
@@ -116,6 +117,9 @@ export async function sendConfirmation(
       'هذا إشعار استلام وليس قبولاً أو طلب دفع.',
     ],
   }[submission.language];
+  const message = submission.kind === 'admission' && submission.programme
+    ? academyReply(submission, reference)
+    : { subject: copy[0], text: copy[1] + reference + '\n\n' + copy[2] };
   const response = await request('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -126,8 +130,7 @@ export async function sendConfirmation(
     body: JSON.stringify({
       from: env.RESEND_FROM_EMAIL,
       to: [submission.email],
-      subject: copy[0],
-      text: copy[1] + reference + '\n\n' + copy[2],
+      ...message,
     }),
     signal: AbortSignal.timeout(8000),
   });

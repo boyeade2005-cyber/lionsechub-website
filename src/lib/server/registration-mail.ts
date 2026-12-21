@@ -1,3 +1,4 @@
+import { academyReply } from './academy-reply.js';
 import type { CampaignRegistration } from './validation.js';
 import type { Environment } from './providers.js';
 
@@ -7,6 +8,8 @@ async function send(
   text: string,
   env: Environment,
   request: typeof fetch,
+  key: string,
+  preview?: { html: string; reply_to: string },
 ) {
   if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !to.length) return false;
   const response = await request('https://api.resend.com/emails', {
@@ -14,9 +17,9 @@ async function send(
     headers: {
       Authorization: 'Bearer ' + env.RESEND_API_KEY,
       'Content-Type': 'application/json',
-      'Idempotency-Key': 'lionsec-' + subject.slice(0, 20) + '-' + to.join(','),
+      'Idempotency-Key': key,
     },
-    body: JSON.stringify({ from: env.RESEND_FROM_EMAIL, to, subject, text }),
+    body: JSON.stringify({ from: env.RESEND_FROM_EMAIL, to, subject, text, html: preview?.html, reply_to: preview?.reply_to }),
     signal: AbortSignal.timeout(8000),
   });
   return response.ok;
@@ -29,20 +32,10 @@ export async function sendRegistrationEmails(
   env: Environment,
   request: typeof fetch = fetch,
 ) {
+  const reply = academyReply(registration, registrationReference, invoiceReference);
   const student = await send(
-    [registration.email],
-    'LionSec Hub registration received · ' + registrationReference,
-    [
-      'Your LionSec Academy January 2027 registration has been received.',
-      '',
-      'Registration reference: ' + registrationReference,
-      'Invoice reference: ' + invoiceReference,
-      '',
-      'This acknowledgement does not confirm payment, admission or course access.',
-      'Payment instructions follow only after a confirmed invoice. Never send a PIN, OTP, password or card credentials.',
-    ].join('\n'),
-    env,
-    request,
+    [registration.email], reply.subject, reply.text, env, request,
+    'academy-student-' + registrationReference, reply,
   );
   const recipients = (env.REGISTRATION_ADMIN_EMAIL ?? env.FINANCE_NOTIFICATION_EMAIL ?? '')
     .split(',')
@@ -64,6 +57,7 @@ export async function sendRegistrationEmails(
     ].join('\n'),
     env,
     request,
+    'academy-admin-' + registrationReference,
   );
   return { student, admin };
 }
@@ -93,5 +87,6 @@ export async function sendReceiptReviewNotification(
     ].join('\n'),
     env,
     request,
+    'receipt-review-' + paymentReference,
   );
 }
