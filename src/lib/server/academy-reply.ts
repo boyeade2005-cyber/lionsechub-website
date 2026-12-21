@@ -24,22 +24,22 @@ const copy = {
     invoice: 'Invoice reference', practice: 'Practical exercise',
   },
   fr: {
-    hello: 'Bonjour', application: 'Candidature reÃ§ue', registration: 'Demande dâ€™inscription reÃ§ue pour janvier 2027',
-    interest: 'Demande reÃ§ue', research_enquiry: 'Demande de recherche reÃ§ue',
-    thanks: 'Merci de votre intÃ©rÃªt pour LionSec Hub Academy.',
-    next: 'Notre Ã©quipe vous Ã©crira pour prÃ©ciser les disponibilitÃ©s, les dates et les prochaines Ã©tapes. Vous pouvez rÃ©pondre Ã  ce message.',
-    note: 'Aucun paiement nâ€™est demandÃ© dans ce message. Il ne confirme ni votre place ni votre paiement.',
-    preview: 'AperÃ§u du programme en anglais', link: 'Consulter le programme', weeks: 'semaines', ref: 'RÃ©fÃ©rence',
-    invoice: 'RÃ©fÃ©rence de facture', practice: 'Exercice pratique',
+    hello: 'Bonjour', application: 'Candidature re\u00c3\u00a7ue', registration: 'Demande d\u00e2\u20ac\u2122inscription re\u00c3\u00a7ue pour janvier 2027',
+    interest: 'Demande re\u00c3\u00a7ue', research_enquiry: 'Demande de recherche re\u00c3\u00a7ue',
+    thanks: 'Merci de votre int\u00c3\u00a9r\u00c3\u00aat pour LionSec Hub Academy.',
+    next: 'Notre \u00c3\u00a9quipe vous \u00c3\u00a9crira pour pr\u00c3\u00a9ciser les disponibilit\u00c3\u00a9s, les dates et les prochaines \u00c3\u00a9tapes. Vous pouvez r\u00c3\u00a9pondre \u00c3\u00a0 ce message.',
+    note: 'Aucun paiement n\u00e2\u20ac\u2122est demand\u00c3\u00a9 dans ce message. Il ne confirme ni votre place ni votre paiement.',
+    preview: 'Aper\u00c3\u00a7u du programme en anglais', link: 'Consulter le programme', weeks: 'semaines', ref: 'R\u00c3\u00a9f\u00c3\u00a9rence',
+    invoice: 'R\u00c3\u00a9f\u00c3\u00a9rence de facture', practice: 'Exercice pratique',
   },
   ar: {
-    hello: 'Ù…Ø±Ø­Ø¨Ø§Ù‹', application: 'ØªÙ„Ù‚ÙŠÙ†Ø§ Ø·Ù„Ø¨Ùƒ', registration: 'ØªÙ„Ù‚ÙŠÙ†Ø§ Ø·Ù„Ø¨ ØªØ³Ø¬ÙŠÙ„Ùƒ Ù„Ø¯ÙˆØ±Ø© ÙŠÙ†Ø§ÙŠØ± 2027',
-    interest: 'ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù‡ØªÙ…Ø§Ù…Ùƒ', research_enquiry: 'ØªÙ„Ù‚ÙŠÙ†Ø§ Ø§Ø³ØªÙØ³Ø§Ø±Ùƒ Ø§Ù„Ø¨Ø­Ø«ÙŠ',
-    thanks: 'Ø´ÙƒØ±Ø§Ù‹ Ù„Ø§Ø®ØªÙŠØ§Ø±Ùƒ Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© LionSec Hub.',
-    next: 'Ø³ÙŠØ±Ø§Ø³Ù„Ùƒ ÙØ±ÙŠÙ‚ Ø§Ù„Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ø¨Ø´Ø£Ù† Ø§Ù„ØªÙˆØ§ÙØ± ÙˆØ§Ù„Ù…ÙˆØ§Ø¹ÙŠØ¯ ÙˆØ§Ù„Ø®Ø·ÙˆØ§Øª Ø§Ù„ØªØ§Ù„ÙŠØ©. ÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ø±Ø¯ Ø¹Ù„Ù‰ Ù‡Ø°Ù‡ Ø§Ù„Ø±Ø³Ø§Ù„Ø© Ù„Ø·Ø±Ø­ Ø£ÙŠ Ø³Ø¤Ø§Ù„.',
-    note: 'Ù„Ø§ ÙŠÙ„Ø²Ù… Ø§Ù„Ø¯ÙØ¹ Ø¹Ø¨Ø± Ù‡Ø°Ù‡ Ø§Ù„Ø±Ø³Ø§Ù„Ø©ØŒ ÙˆÙ‡ÙŠ Ù„Ø§ ØªØ¤ÙƒØ¯ Ø­Ø¬Ø² Ù…Ù‚Ø¹Ø¯ Ø£Ùˆ Ø§Ø³ØªÙ„Ø§Ù… Ø¯ÙØ¹Ø©.',
-    preview: 'Ù„Ù…Ø­Ø© Ø¹Ù† Ø§Ù„Ù…Ù†Ù‡Ø¬ Ø¨Ø§Ù„Ø¥Ù†Ø¬Ù„ÙŠØ²ÙŠØ©', link: 'Ø¹Ø±Ø¶ ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬', weeks: 'Ø£Ø³Ø¨ÙˆØ¹Ø§Ù‹', ref: 'Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ù…Ø±Ø¬Ø¹ÙŠ',
-    invoice: 'Ù…Ø±Ø¬Ø¹ Ø§Ù„ÙØ§ØªÙˆØ±Ø©', practice: 'ØªØ¯Ø±ÙŠØ¨ Ø¹Ù…Ù„ÙŠ',
+    hello: '\u00d9\u2026\u00d8\u00b1\u00d8\u00ad\u00d8\u00a8\u00d8\u00a7\u00d9\u2039', application: '\u00d8\u00aa\u00d9\u201e\u00d9\u201a\u00d9\u0160\u00d9\u2020\u00d8\u00a7 \u00d8\u00b7\u00d9\u201e\u00d8\u00a8\u00d9\u0192', registration: '\u00d8\u00aa\u00d9\u201e\u00d9\u201a\u00d9\u0160\u00d9\u2020\u00d8\u00a7 \u00d8\u00b7\u00d9\u201e\u00d8\u00a8 \u00d8\u00aa\u00d8\u00b3\u00d8\u00ac\u00d9\u0160\u00d9\u201e\u00d9\u0192 \u00d9\u201e\u00d8\u00af\u00d9\u02c6\u00d8\u00b1\u00d8\u00a9 \u00d9\u0160\u00d9\u2020\u00d8\u00a7\u00d9\u0160\u00d8\u00b1 2027',
+    interest: '\u00d8\u00aa\u00d9\u2026 \u00d8\u00aa\u00d8\u00b3\u00d8\u00ac\u00d9\u0160\u00d9\u201e \u00d8\u00a7\u00d9\u2021\u00d8\u00aa\u00d9\u2026\u00d8\u00a7\u00d9\u2026\u00d9\u0192', research_enquiry: '\u00d8\u00aa\u00d9\u201e\u00d9\u201a\u00d9\u0160\u00d9\u2020\u00d8\u00a7 \u00d8\u00a7\u00d8\u00b3\u00d8\u00aa\u00d9\u0081\u00d8\u00b3\u00d8\u00a7\u00d8\u00b1\u00d9\u0192 \u00d8\u00a7\u00d9\u201e\u00d8\u00a8\u00d8\u00ad\u00d8\u00ab\u00d9\u0160',
+    thanks: '\u00d8\u00b4\u00d9\u0192\u00d8\u00b1\u00d8\u00a7\u00d9\u2039 \u00d9\u201e\u00d8\u00a7\u00d8\u00ae\u00d8\u00aa\u00d9\u0160\u00d8\u00a7\u00d8\u00b1\u00d9\u0192 \u00d8\u00a3\u00d9\u0192\u00d8\u00a7\u00d8\u00af\u00d9\u0160\u00d9\u2026\u00d9\u0160\u00d8\u00a9 LionSec Hub.',
+    next: '\u00d8\u00b3\u00d9\u0160\u00d8\u00b1\u00d8\u00a7\u00d8\u00b3\u00d9\u201e\u00d9\u0192 \u00d9\u0081\u00d8\u00b1\u00d9\u0160\u00d9\u201a \u00d8\u00a7\u00d9\u201e\u00d8\u00a3\u00d9\u0192\u00d8\u00a7\u00d8\u00af\u00d9\u0160\u00d9\u2026\u00d9\u0160\u00d8\u00a9 \u00d8\u00a8\u00d8\u00b4\u00d8\u00a3\u00d9\u2020 \u00d8\u00a7\u00d9\u201e\u00d8\u00aa\u00d9\u02c6\u00d8\u00a7\u00d9\u0081\u00d8\u00b1 \u00d9\u02c6\u00d8\u00a7\u00d9\u201e\u00d9\u2026\u00d9\u02c6\u00d8\u00a7\u00d8\u00b9\u00d9\u0160\u00d8\u00af \u00d9\u02c6\u00d8\u00a7\u00d9\u201e\u00d8\u00ae\u00d8\u00b7\u00d9\u02c6\u00d8\u00a7\u00d8\u00aa \u00d8\u00a7\u00d9\u201e\u00d8\u00aa\u00d8\u00a7\u00d9\u201e\u00d9\u0160\u00d8\u00a9. \u00d9\u0160\u00d9\u2026\u00d9\u0192\u00d9\u2020\u00d9\u0192 \u00d8\u00a7\u00d9\u201e\u00d8\u00b1\u00d8\u00af \u00d8\u00b9\u00d9\u201e\u00d9\u2030 \u00d9\u2021\u00d8\u00b0\u00d9\u2021 \u00d8\u00a7\u00d9\u201e\u00d8\u00b1\u00d8\u00b3\u00d8\u00a7\u00d9\u201e\u00d8\u00a9 \u00d9\u201e\u00d8\u00b7\u00d8\u00b1\u00d8\u00ad \u00d8\u00a3\u00d9\u0160 \u00d8\u00b3\u00d8\u00a4\u00d8\u00a7\u00d9\u201e.',
+    note: '\u00d9\u201e\u00d8\u00a7 \u00d9\u0160\u00d9\u201e\u00d8\u00b2\u00d9\u2026 \u00d8\u00a7\u00d9\u201e\u00d8\u00af\u00d9\u0081\u00d8\u00b9 \u00d8\u00b9\u00d8\u00a8\u00d8\u00b1 \u00d9\u2021\u00d8\u00b0\u00d9\u2021 \u00d8\u00a7\u00d9\u201e\u00d8\u00b1\u00d8\u00b3\u00d8\u00a7\u00d9\u201e\u00d8\u00a9\u00d8\u0152 \u00d9\u02c6\u00d9\u2021\u00d9\u0160 \u00d9\u201e\u00d8\u00a7 \u00d8\u00aa\u00d8\u00a4\u00d9\u0192\u00d8\u00af \u00d8\u00ad\u00d8\u00ac\u00d8\u00b2 \u00d9\u2026\u00d9\u201a\u00d8\u00b9\u00d8\u00af \u00d8\u00a3\u00d9\u02c6 \u00d8\u00a7\u00d8\u00b3\u00d8\u00aa\u00d9\u201e\u00d8\u00a7\u00d9\u2026 \u00d8\u00af\u00d9\u0081\u00d8\u00b9\u00d8\u00a9.',
+    preview: '\u00d9\u201e\u00d9\u2026\u00d8\u00ad\u00d8\u00a9 \u00d8\u00b9\u00d9\u2020 \u00d8\u00a7\u00d9\u201e\u00d9\u2026\u00d9\u2020\u00d9\u2021\u00d8\u00ac \u00d8\u00a8\u00d8\u00a7\u00d9\u201e\u00d8\u00a5\u00d9\u2020\u00d8\u00ac\u00d9\u201e\u00d9\u0160\u00d8\u00b2\u00d9\u0160\u00d8\u00a9', link: '\u00d8\u00b9\u00d8\u00b1\u00d8\u00b6 \u00d8\u00aa\u00d9\u0081\u00d8\u00a7\u00d8\u00b5\u00d9\u0160\u00d9\u201e \u00d8\u00a7\u00d9\u201e\u00d8\u00a8\u00d8\u00b1\u00d9\u2020\u00d8\u00a7\u00d9\u2026\u00d8\u00ac', weeks: '\u00d8\u00a3\u00d8\u00b3\u00d8\u00a8\u00d9\u02c6\u00d8\u00b9\u00d8\u00a7\u00d9\u2039', ref: '\u00d8\u00a7\u00d9\u201e\u00d8\u00b1\u00d9\u201a\u00d9\u2026 \u00d8\u00a7\u00d9\u201e\u00d9\u2026\u00d8\u00b1\u00d8\u00ac\u00d8\u00b9\u00d9\u0160',
+    invoice: '\u00d9\u2026\u00d8\u00b1\u00d8\u00ac\u00d8\u00b9 \u00d8\u00a7\u00d9\u201e\u00d9\u0081\u00d8\u00a7\u00d8\u00aa\u00d9\u02c6\u00d8\u00b1\u00d8\u00a9', practice: '\u00d8\u00aa\u00d8\u00af\u00d8\u00b1\u00d9\u0160\u00d8\u00a8 \u00d8\u00b9\u00d9\u2026\u00d9\u201e\u00d9\u0160',
   },
 } as const;
 
@@ -74,12 +74,12 @@ export function academyReply(
   const programmeUrl = origin + '/academy/programmes/' + encodeURIComponent(course.id);
   const replyTo = options.replyTo || DEFAULT_REPLY_TO;
   const greeting = t.hello + ' ' + data.name.trim().split(/\s+/)[0] + ',';
-  const references = [t.ref + ' Â· ' + reference, ...(invoice ? [t.invoice + ' Â· ' + invoice] : [])];
+  const references = [t.ref + ' \u00c2\u00b7 ' + reference, ...(invoice ? [t.invoice + ' \u00c2\u00b7 ' + invoice] : [])];
   const practicalExercise = modules[0]?.laboratory;
   const text = [
     'LionSec Hub Academy', title, greeting, t.thanks, t.next, ...references,
-    course.title + ' Â· ' + course.weeks + ' ' + t.weeks, t.preview,
-    ...modules.map((module, index) => `${index + 1}. ${module.title} â€” ${module.focus}`),
+    course.title + ' \u00c2\u00b7 ' + course.weeks + ' ' + t.weeks, t.preview,
+    ...modules.map((module, index) => `${index + 1}. ${module.title} \u00e2\u20ac\u201d ${module.focus}`),
     ...(practicalExercise ? [t.practice, practicalExercise] : []),
     t.link + ': ' + programmeUrl, t.note, replyTo, 'WhatsApp ' + DEFAULT_WHATSAPP,
   ].join('\n\n');
@@ -112,6 +112,8 @@ ${practicalExercise ? `<p style="font-size:15px"><strong>${escape(t.practice)}</
 <p style="font-size:13px;color:#49617a">${escape(t.note)}</p></td></tr>
 <tr><td dir="ltr" style="background:#081d35;padding:18px 24px;font-size:14px;color:#fff"><strong>LionSec Hub Academy</strong><br><a style="color:#f6ca65" href="mailto:${escape(replyTo)}">${escape(replyTo)}</a> &nbsp;<a style="color:#fff" href="https://wa.me/2348107549232">WhatsApp ${escape(DEFAULT_WHATSAPP)}</a></td></tr>
 </table></td></tr></table></body></html>`;
-  return { subject: title + ' Â· ' + course.title, html, text, reply_to: replyTo };
+  return { subject: title + ' \u00c2\u00b7 ' + course.title, html, text, reply_to: replyTo };
 }
+
+
 
