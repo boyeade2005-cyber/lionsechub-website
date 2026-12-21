@@ -107,19 +107,26 @@ export async function sendConfirmation(
       'This is an acknowledgement, not a payment request or enrolment confirmation.',
     ],
     fr: [
-      'Demande reçue — LionSec Hub',
-      'Votre demande a été enregistrée. Votre référence est ',
-      'Cet accusé de réception ne constitue ni une admission ni une demande de paiement.',
+      'Demande reÃ§ue â€” LionSec Hub',
+      'Votre demande a Ã©tÃ© enregistrÃ©e. Votre rÃ©fÃ©rence est ',
+      'Cet accusÃ© de rÃ©ception ne constitue ni une admission ni une demande de paiement.',
     ],
     ar: [
-      'تم استلام طلبك — LionSec Hub',
-      'تم تسجيل طلبك. الرقم المرجعي هو ',
-      'هذا إشعار استلام وليس قبولاً أو طلب دفع.',
+      'ØªÙ… Ø§Ø³ØªÙ„Ø§Ù… Ø·Ù„Ø¨Ùƒ â€” LionSec Hub',
+      'ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø·Ù„Ø¨Ùƒ. Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ù…Ø±Ø¬Ø¹ÙŠ Ù‡Ùˆ ',
+      'Ù‡Ø°Ø§ Ø¥Ø´Ø¹Ø§Ø± Ø§Ø³ØªÙ„Ø§Ù… ÙˆÙ„ÙŠØ³ Ù‚Ø¨ÙˆÙ„Ø§Ù‹ Ø£Ùˆ Ø·Ù„Ø¨ Ø¯ÙØ¹.',
     ],
   }[submission.language];
   const message = submission.kind === 'admission' && submission.programme
-    ? academyReply(submission, reference)
-    : { subject: copy[0], text: copy[1] + reference + '\n\n' + copy[2] };
+    ? academyReply(submission, reference, undefined, {
+        origin: env.PUBLIC_SITE_URL ?? env.APP_ORIGIN,
+        replyTo: env.RESEND_REPLY_TO_EMAIL,
+      })
+    : {
+        subject: copy[0],
+        text: copy[1] + reference + '\n\n' + copy[2],
+        reply_to: env.RESEND_REPLY_TO_EMAIL ?? 'lionsechub@gmail.com',
+      };
   const response = await request('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -136,3 +143,4 @@ export async function sendConfirmation(
   });
   return response.ok;
 }
+
